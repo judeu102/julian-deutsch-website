@@ -313,6 +313,7 @@ Die Seite muss drei Dinge gleichzeitig leisten:
   - NAP überall: „Julian Deutsch – SEO Freelancer“, Heisinger Str. 389, 45259 Essen, 0173 6133430, kontakt@juliandeutsch.de
   - ⏳ ProvenExpert (Konto angelegt 26.11.2026, Bestätigungslink offen; 30 Tage Premium-Test → danach automatisch Free)
   - ✅ freelancermap (live 26.11.2026: https://www.freelancermap.de/profil/julian-deutsch – Link auf juliandeutsch.de, 75 €/h, 600 €/Tag, verfügbar ab 01.01.2027; offen: CV, Projekthistorie, Abschluss)
+  - ⏳ ChatGPT-Unternehmensprofil (Business Hub, 29.11.2026): Domain per TXT `openai-business-profile` bei IONOS verifiziert (Eintrag stehen lassen), Telefon bestätigt, Kategorie Marketingagentur, Identitätsprüfung eingereicht – „Application in review“. Danach: Beschreibung prüfen, Leistungen unter „Produkte“ anlegen (Texte in chatgpt-unternehmensprofil-intern.md)
   - ⏳ malt (für 27.11.2026 geplant, mit CV; Tagessatz 600 €)
   - Bewusst NICHT gebucht: „Starteintrag“-Testabos (gehen nach 3 Monaten in 29,90 €/Monat über)
 - Plattformen: ProvenExpert, Trustpilot, Google Business, freelance.de, malt.de, freelancermap.de.
