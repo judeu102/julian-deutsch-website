@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>KI im Handwerk: 7 Automatisierungen mit n8n für Betriebe</title>
+  <meta name="description" content="KI im Handwerk praktisch: 7 Automatisierungen mit n8n, von der Anfrage bis zur Bewertungsanfrage. Mit Aufwand, Nutzen, Datenschutz und Einstiegsplan.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Julian Deutsch">
+  <link rel="canonical" href="https://juliandeutsch.de/blog/ki-automatisierung-handwerk/">
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0B1D3A">
+  <meta property="og:title" content="KI im Handwerk: 7 Automatisierungen mit n8n, die Betrieben jede Woche Stunden im Büro sparen">
+  <meta property="og:description" content="KI im Handwerk praktisch: 7 Automatisierungen mit n8n, von der Anfrage bis zur Bewertungsanfrage. Mit Aufwand, Nutzen, Datenschutz und Einstiegsplan.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliandeutsch.de/blog/ki-automatisierung-handwerk/">
+  <meta property="og:image" content="https://juliandeutsch.de/img/ki-handwerk-werkbank-og.jpg">
+  <meta property="og:locale" content="de_DE">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:author" content="Julian Deutsch">
+  <meta property="article:section" content="KI &amp; Automatisierung">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=20261204-ki">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "KI im Handwerk: 7 Automatisierungen mit n8n, die Betrieben jede Woche Stunden im Büro sparen",
+  "description": "KI im Handwerk praktisch: 7 Automatisierungen mit n8n, von der Anfrage-Vorqualifizierung bis zur Bewertungsanfrage. Mit Aufwand, Nutzen, Datenschutz und Einstiegsplan.",
+  "image": "https://juliandeutsch.de/img/ki-handwerk-werkbank-og.jpg",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de/ueber-mich/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://juliandeutsch.de/blog/ki-automatisierung-handwerk/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://juliandeutsch.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://juliandeutsch.de/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KI im Handwerk",
+      "item": "https://juliandeutsch.de/blog/ki-automatisierung-handwerk/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was bringt KI im Handwerk konkret?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Den größten Nutzen hat KI im Handwerk derzeit im Büro: Anfragen vorqualifizieren, Angebotsentwürfe erstellen, Termine bestätigen, Fotos in Berichte verwandeln, Rechnungen und Mahnungen anstoßen und nach Aufträgen um Bewertungen bitten. Auf der Baustelle selbst ersetzt KI keine Fachkraft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist n8n und brauche ich Programmierkenntnisse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "n8n ist eine Plattform, mit der sich Programme wie E-Mail, Kalender, WhatsApp und Buchhaltungssoftware zu automatischen Abläufen verbinden lassen. Workflows werden auf einer grafischen Oberfläche zusammengeklickt. Für einfache Workflows braucht es keine Programmierkenntnisse, für Schnittstellen zu Branchensoftware ist Hilfe sinnvoll."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kostet KI-Automatisierung für einen Handwerksbetrieb?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die laufenden Kosten setzen sich aus der n8n-Nutzung (Cloud-Tarif oder eigener Server) und den Kosten des KI-Anbieters zusammen, die für kleine Betriebe meist im niedrigen zweistelligen Euro-Bereich pro Monat liegen. Dazu kommt der einmalige Aufwand für Einrichtung und Schulung. Aktuelle Tarife stehen beim jeweiligen Anbieter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist das mit dem Datenschutz vereinbar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, wenn n8n selbst oder bei einem EU-Hoster betrieben wird, ein Auftragsverarbeitungsvertrag mit dem KI-Anbieter besteht und personenbezogene Daten nur dort verarbeitet werden, wo es nötig ist. Automatische Nachrichten brauchen eine Einwilligung der Kunden, etwa im Auftragsformular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welchen Workflow sollte ein Betrieb zuerst umsetzen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Terminbestätigung per WhatsApp oder SMS und die Bewertungsanfrage nach dem Auftrag. Beide sind an einem Nachmittag eingerichtet, brauchen keine KI und zeigen sofort Wirkung. Danach lohnt sich die Vorqualifizierung von Anfragen, weil dort die meiste Zeit steckt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Darf die KI Angebote und Mahnungen selbst verschicken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Technisch ja, empfehlenswert nein. Angebote, Mahnungen und fachliche Bewertungen sollten immer von einem Menschen freigegeben werden. Die KI liefert den Entwurf, der Betrieb trägt die Verantwortung und sollte das letzte Wort haben."
+      }
+    }
+  ]
+}
+  </script>
+  <script>
+    // GitHub-Pages Path-Rewriter: macht /foo/ zu /julian-deutsch-website/foo/
+    // Aktiviert sich NUR auf judeu102.github.io – bei localhost und custom domain passiert nichts
+    (function(){
+      if (location.hostname !== 'judeu102.github.io') return;
+      var base = '/julian-deutsch-website';
+      function fix(){
+        document.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach(function(a){
+          var h = a.getAttribute('href');
+          if (h && !h.startsWith(base + '/') && h !== base) a.setAttribute('href', base + h);
+        });
+        document.querySelectorAll('img[src^="/"]:not([src^="//"]), link[href^="/"]:not([href^="//"])').forEach(function(el){
+          var attr = el.hasAttribute('src') ? 'src' : 'href';
+          var v = el.getAttribute(attr);
+          if (v && !v.startsWith(base + '/') && v !== base) el.setAttribute(attr, base + v);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+      else fix();
+    })();
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <a href="/" class="logo">Julian Deutsch</a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Leistungen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu">
+              <a href="/seo-freelancer/">SEO Freelancer</a>
+              <a href="/seo-freelancer-essen/">SEO Freelancer Essen</a>
+              <a href="/seo-copywriting/">SEO Copywriting</a>
+              <a href="/ki-seo-geo/">KI &amp; GEO</a>
+              <a href="/chatgpt-ads/">ChatGPT Ads</a>
+              <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+            </div>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Regionen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu"><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+          </li>
+          <li><a href="/ueber-mich/">Über mich</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/glossar/">Glossar</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+        <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="nav-mobile" id="navMobile">
+      <details class="nav-mobile-group">
+        <summary>Leistungen</summary>
+        <a href="/seo-freelancer/">SEO Freelancer</a>
+        <a href="/seo-berater/">SEO-Berater</a>
+        <a href="/seo-beratung/">SEO Beratung</a>
+        <a href="/seo-experte/">SEO Experte</a>
+        <a href="/seo-texte/">SEO Texte</a>
+        <a href="/seo-copywriting/">SEO Copywriting</a>
+        <a href="/freelancer-suchmaschinenoptimierung/">Suchmaschinenoptimierung</a>
+        <a href="/ki-seo-geo/">KI &amp; GEO</a>
+        <a href="/chatgpt-ads/">ChatGPT Ads</a>
+        <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+      </details>
+      <details class="nav-mobile-group">
+        <summary>Regionen</summary>
+        <a href="/seo-freelancer-essen/">SEO Essen</a>
+        <a href="/local-seo-essen/">Local SEO Essen</a>
+        <a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a>
+        <a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a>
+        <a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a>
+        <a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a>
+      </details>
+      <a href="/ueber-mich/">Über mich</a>
+      <a href="/referenzen/">Referenzen</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossar/">Glossar</a>
+      <a href="/tools/">Tools</a>
+      <a href="/kontakt/">Kontakt</a>
+      <a href="/kontakt/" class="btn btn-primary" style="margin-top:16px;text-align:center;">Projekt besprechen</a>
+    </div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="/">Start</a><span class="breadcrumb-sep">/</span><a href="/blog/">Blog</a><span class="breadcrumb-sep">/</span><span>KI im Handwerk</span>
+    </div>
+  </div>
+
+  <section class="article-hero hero-visual">
+    <div class="hero-media">
+      <img class="hero-media-img" src="../../img/ki-handwerk-werkbank-1600.webp" srcset="../../img/ki-handwerk-werkbank-800.webp 800w, ../../img/ki-handwerk-werkbank-1600.webp 1600w" sizes="100vw" width="1600" height="914" alt="Werkbank mit Hammer, Zollstock und Schutzhelm, darüber ein Flussdiagramm aus verbundenen Knoten als Symbol für einen Automatisierungs-Workflow" loading="eager" fetchpriority="high" decoding="async">
+      <span class="hero-ai">KI-generierte Illustration</span>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="kicker">Blog · KI &amp; Automatisierung</span>
+        <h1>KI im Handwerk: 7 Automatisierungen mit n8n, die Betrieben jede Woche Stunden im Büro sparen</h1>
+        <div class="article-meta">
+          <span class="article-category">KI &amp; Automatisierung</span>
+          <span>Veröffentlicht: 4. Dezember 2026</span>
+          <span class="article-meta-sep">·</span>
+          <span>12 min Lesezeit</span>
+          <span class="article-meta-sep">·</span>
+          <span>von Julian Deutsch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-detail">
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-content">
+          <p>Jeder Handwerksbetrieb kennt das: Die Auftragsbücher sind voll, aber der Abend geht für Angebote, Terminabsprachen, Rechnungen und Mahnungen drauf. Genau in diesem Büro-Teil steckt das größte Potenzial für KI im Handwerk, nicht auf der Baustelle. Mit einem Werkzeug wie n8n lassen sich die wiederkehrenden Abläufe zwischen Posteingang, Kalender, Buchhaltung und Kundenkommunikation verbinden und zu großen Teilen automatisieren. In diesem Artikel zeige ich sieben konkrete Automatisierungen, die ich für Handwerksbetriebe umsetze oder empfehle, mit ehrlichen Hinweisen darauf, was sie bringen, was sie kosten und wo die Grenzen liegen.</p>
+          <p class="article-note"><strong>Für wen das ist:</strong> Betriebe mit 2 bis 50 Mitarbeitenden, die bereits digital arbeiten (E-Mail, ein Kalender, eine Software für Angebote oder Rechnungen). Wer noch alles auf Papier macht, sollte zuerst dort anfangen. Zeitangaben in diesem Artikel sind Erfahrungswerte aus Projekten, keine Garantie.</p>
+
+          <div class="article-toc">
+            <h4>Inhalt</h4>
+            <ol>
+              <li><a href="#warum">Warum KI im Handwerk vor allem im Büro ansetzt</a></li>
+              <li><a href="#n8n">Was n8n ist und warum es sich für Betriebe eignet</a></li>
+              <li><a href="#workflows">Sieben Automatisierungen, die sich lohnen</a></li>
+              <li><a href="#prioritaet">Welcher Workflow zuerst?</a></li>
+              <li><a href="#datenschutz">Datenschutz, Haftung und Grenzen</a></li>
+              <li><a href="#fehler">Typische Fehler beim Einstieg</a></li>
+              <li><a href="#ablauf">Wie der Einstieg bei mir abläuft</a></li>
+            </ol>
+          </div>
+          <h2 id="warum">Warum KI im Handwerk vor allem im Büro ansetzt</h2>
+          <p>Wenn über KI im Handwerk gesprochen wird, geht es oft um Roboter, Drohnen oder digitale Zwillinge. Das ist für die meisten Betriebe weit weg. Der Alltag sieht anders aus: Eine Anfrage kommt per E-Mail, wird am Abend gelesen, am nächsten Tag beantwortet, dann folgen Terminabsprachen per Telefon, das Angebot wird aus einer alten Vorlage zusammengebaut, nach dem Auftrag kommt die Rechnung, und drei Wochen später die Mahnung. Jeder dieser Schritte ist für sich klein. In Summe sind es bei vielen Betrieben mehrere Stunden pro Woche, die der Inhaber oder die Büro-Kraft mit Weiterleiten, Abtippen und Nachfassen verbringt.</p>
+          <p>Genau hier hilft Automatisierung: nicht, indem sie den Handwerker ersetzt, sondern indem sie die Verwaltungsarbeit zwischen den Systemen übernimmt. Die KI übernimmt dabei die Teile, die bisher nur ein Mensch konnte: eine unstrukturierte E-Mail verstehen, ein Foto beschreiben, einen höflichen Text formulieren. Die Automatisierungsplattform übernimmt das Verbinden: Trigger, Weiterleitung, Speichern, Erinnern.</p>
+
+          <h2 id="n8n">Was n8n ist und warum es sich für Betriebe eignet</h2>
+          <p><a href="https://n8n.io/" rel="noopener" target="_blank">n8n</a> ist eine Plattform für Workflow-Automatisierung, mit der sich Programme ohne Programmierung verbinden lassen. Man baut auf einer Oberfläche eine Kette aus Knoten: ein Auslöser (etwa „neue E-Mail“), dann Schritte („Text an KI schicken“, „Zeile in Tabelle anlegen“, „Nachricht senden“). Ähnliche Werkzeuge sind Zapier und Make. Drei Eigenschaften machen n8n für Handwerksbetriebe interessant:</p>
+          <ul>
+            <li><strong>Selbst betreibbar.</strong> n8n kann auf einem eigenen Server oder bei einem deutschen Hoster laufen. Kundendaten bleiben dann im eigenen Haus, was die DSGVO-Bewertung deutlich vereinfacht. Alternativ gibt es eine Cloud-Version des Herstellers.</li>
+            <li><strong>KI eingebaut.</strong> Es gibt fertige Knoten für Sprachmodelle von OpenAI, Anthropic, Google und anderen sowie für europäische Anbieter. Ein KI-Schritt ist damit ein Baustein wie jeder andere.</li>
+            <li><strong>Hunderte Anbindungen.</strong> E-Mail, Google Workspace und Microsoft 365, WhatsApp Business, Telegram, Kalender, Tabellen, CRM-Systeme, Buchhaltungssoftware und beliebige Schnittstellen per HTTP. Für Branchensoftware ohne eigene Schnittstelle bleibt oft der Umweg über E-Mail oder CSV-Export.</li>
+          </ul>
+          <p>Zu den Kosten: Die Cloud-Version wird nach Workflow-Ausführungen in Monatspaketen abgerechnet, die selbst gehostete Community-Version ist kostenlos, dafür zahlt man Server und Betreuung. Die aktuellen Tarife stehen auf der Preisseite des Herstellers; dazu kommen die Kosten des KI-Anbieters, die sich nach der verarbeiteten Textmenge richten und für einen kleinen Betrieb meist im niedrigen zweistelligen Euro-Bereich pro Monat liegen.</p>
+
+          <h2 id="workflows">Sieben Automatisierungen, die sich für Handwerksbetriebe lohnen</h2>
+          <p>Die Reihenfolge ist bewusst: Oben stehen die Workflows mit dem besten Verhältnis von Aufwand zu Nutzen. Wer nur einen umsetzt, sollte mit dem ersten anfangen.</p>
+
+          <h3 id="w1">1. Anfragen vorqualifizieren und Angebotsentwürfe erzeugen</h3>
+          <p>Der Klassiker. Jede Anfrage über Kontaktformular, E-Mail oder Portale wie MyHammer landet in n8n. Ein KI-Schritt liest den Text und zieht die wichtigen Angaben heraus: Gewerk, Leistung, Ort, gewünschter Zeitraum, Hinweise auf Budget, Dringlichkeit und fehlende Informationen. Daraus entsteht ein Eintrag im CRM oder in einer Tabelle und, bei passenden Anfragen, ein Angebotsentwurf aus einer Vorlage. Der Meister bekommt morgens eine Übersicht mit drei Zeilen pro Anfrage statt zehn E-Mails, prüft, passt an und gibt frei.</p>
+          <p>Zwei Regeln haben sich bewährt: Die KI darf Entwürfe schreiben, aber nie selbst verschicken. Und Anfragen, die nicht passen (falsches Gewerk, zu weit weg, Kleinstauftrag), bekommen automatisch eine freundliche Absage mit einer Empfehlung, statt unbeantwortet liegen zu bleiben. Das spart nicht nur Zeit, es verbessert auch den Ruf.</p>
+<figure class="article-figure">
+  <div class="figure-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="svg1t" font-family="Inter, Arial, sans-serif">
+  <title id="svg1t">Beispiel-Workflow in n8n: Anfrage aus dem Kontaktformular wird automatisch vorqualifiziert, ins CRM geschrieben und per WhatsApp bestätigt</title>
+  <rect width="960" height="420" rx="18" fill="#F4EFE6"/>
+  <text x="32" y="44" font-size="18" font-weight="700" fill="#0B1D3A">Beispiel: Anfrage → Vorqualifizierung → Angebot in 10 Minuten statt 2 Tagen</text>
+  <!-- row 1 -->
+  <g>
+    <rect x="32" y="90" width="170" height="70" rx="12" fill="#fff" stroke="#0B1D3A" stroke-width="2"/>
+    <text x="117" y="118" font-size="13" font-weight="700" fill="#0B1D3A" text-anchor="middle">Trigger</text>
+    <text x="117" y="140" font-size="12" fill="#0B1D3A" text-anchor="middle">Kontaktformular / E-Mail</text>
+  </g>
+  <path d="M202 125 H250" stroke="#1E40AF" stroke-width="2" marker-end="url(#ar)"/>
+  <g>
+    <rect x="254" y="90" width="190" height="70" rx="12" fill="#1E40AF"/>
+    <text x="349" y="118" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">KI-Schritt</text>
+    <text x="349" y="140" font-size="12" fill="#E8E2D6" text-anchor="middle">Gewerk, Ort, Dringlichkeit, Budget</text>
+  </g>
+  <path d="M444 125 H492" stroke="#1E40AF" stroke-width="2" marker-end="url(#ar)"/>
+  <g>
+    <rect x="496" y="90" width="170" height="70" rx="12" fill="#fff" stroke="#0B1D3A" stroke-width="2"/>
+    <text x="581" y="118" font-size="13" font-weight="700" fill="#0B1D3A" text-anchor="middle">Entscheidung</text>
+    <text x="581" y="140" font-size="12" fill="#0B1D3A" text-anchor="middle">passt zum Betrieb?</text>
+  </g>
+  <!-- branches -->
+  <path d="M666 110 C720 110 720 70 760 70" stroke="#1E40AF" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M666 140 C720 140 720 180 760 180" stroke="#1E40AF" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <text x="700" y="62" font-size="11" fill="#1E40AF">ja</text>
+  <text x="700" y="198" font-size="11" fill="#1E40AF">nein</text>
+  <g>
+    <rect x="764" y="40" width="164" height="60" rx="12" fill="#fff" stroke="#0B1D3A" stroke-width="2"/>
+    <text x="846" y="64" font-size="13" font-weight="700" fill="#0B1D3A" text-anchor="middle">CRM + Angebot</text>
+    <text x="846" y="84" font-size="12" fill="#0B1D3A" text-anchor="middle">Entwurf aus Vorlage</text>
+  </g>
+  <g>
+    <rect x="764" y="150" width="164" height="60" rx="12" fill="#fff" stroke="#0B1D3A" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="846" y="174" font-size="13" font-weight="700" fill="#0B1D3A" text-anchor="middle">Freundliche Absage</text>
+    <text x="846" y="194" font-size="12" fill="#0B1D3A" text-anchor="middle">+ Empfehlung</text>
+  </g>
+  <!-- row 2 -->
+  <path d="M846 100 V150" stroke="none"/>
+  <path d="M846 210 V250" stroke="none"/>
+  <path d="M764 70 C600 70 600 300 540 300" stroke="none"/>
+  <path d="M846 100 C846 130 760 130 760 300 L700 300" stroke="#1E40AF" stroke-width="2" fill="none" marker-end="url(#ar)" opacity="0"/>
+  <g>
+    <rect x="496" y="265" width="200" height="70" rx="12" fill="#fff" stroke="#0B1D3A" stroke-width="2"/>
+    <text x="596" y="293" font-size="13" font-weight="700" fill="#0B1D3A" text-anchor="middle">Mensch prüft</text>
+    <text x="596" y="315" font-size="12" fill="#0B1D3A" text-anchor="middle">Meister gibt Angebot frei</text>
+  </g>
+  <path d="M846 100 C846 240 740 240 700 300" stroke="#1E40AF" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M496 300 H448" stroke="#1E40AF" stroke-width="2" marker-end="url(#ar)"/>
+  <g>
+    <rect x="254" y="265" width="190" height="70" rx="12" fill="#1E40AF"/>
+    <text x="349" y="293" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">WhatsApp / E-Mail</text>
+    <text x="349" y="315" font-size="12" fill="#E8E2D6" text-anchor="middle">Angebot + Terminvorschlag</text>
+  </g>
+  <path d="M254 300 H206" stroke="#1E40AF" stroke-width="2" marker-end="url(#ar)"/>
+  <g>
+    <rect x="32" y="265" width="170" height="70" rx="12" fill="#fff" stroke="#0B1D3A" stroke-width="2"/>
+    <text x="117" y="293" font-size="13" font-weight="700" fill="#0B1D3A" text-anchor="middle">Erinnerung</text>
+    <text x="117" y="315" font-size="12" fill="#0B1D3A" text-anchor="middle">nach 3 Tagen ohne Antwort</text>
+  </g>
+  <text x="32" y="390" font-size="12" fill="#55607a">Blau = Schritte, die n8n automatisch ausführt. Weiß = Eingang, Entscheidung und Freigabe durch den Betrieb.</text>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1E40AF"/></marker></defs>
+</svg>
+  </div>
+  <figcaption>So sieht ein typischer Anfrage-Workflow in n8n aus: Die KI sortiert vor, der Meister entscheidet, n8n erledigt den Rest.</figcaption>
+</figure>
+          <h3 id="w2">2. Termine bestätigen und erinnern, per WhatsApp oder SMS</h3>
+          <p>Nicht erschienene Kunden kosten Fahrtzeit und Nerven. Ein einfacher Workflow prüft täglich den Kalender, schickt zwei Tage vor dem Termin eine Bestätigung per WhatsApp Business oder SMS und am Vortag eine Erinnerung mit Zeitfenster und dem Namen des Monteurs. Antwortet der Kunde mit „passt nicht“, legt n8n eine Aufgabe für das Büro an. Hier braucht es nicht einmal KI, nur eine saubere Verbindung zwischen Kalender und Nachrichtendienst. Wichtig: WhatsApp Business über die offizielle Schnittstelle nutzen und die Einwilligung der Kunden einholen, zum Beispiel im Auftragsformular.</p>
+
+          <h3 id="w3">3. Baustellenfotos in Berichte und Dokumentation verwandeln</h3>
+          <p>Monteure fotografieren ohnehin: Zählerstand, Schaden vorher, Ergebnis nachher. Ein Workflow nimmt Fotos aus einem geteilten Ordner oder einem Chat entgegen, ein multimodales KI-Modell beschreibt, was zu sehen ist, und n8n baut daraus einen Tagesbericht oder ein Übergabeprotokoll mit Datum, Adresse und Bildern als PDF. Für Gewerke mit Dokumentationspflicht (Elektro, SHK, Dachdecker) ist das ein großer Hebel. Die Beschreibung der KI ist ein Entwurf, die fachliche Bewertung bleibt beim Monteur.</p>
+
+          <h3 id="w4">4. Rechnungen anstoßen und Zahlungen nachfassen</h3>
+          <p>Sobald ein Auftrag im Kalender oder in der Software als „erledigt“ markiert ist, erstellt n8n den Rechnungsentwurf in der Buchhaltungssoftware, zum Beispiel über die Schnittstelle von lexoffice oder sevdesk. Nach dem Versand überwacht ein zweiter Workflow die Zahlungsfrist: Bei Überschreitung geht zuerst eine freundliche Erinnerung raus, nach weiteren Tagen eine Mahnung mit korrekter Mahnstufe, und das Büro bekommt eine Liste der offenen Posten. Die Texte formuliert die KI pro Kunde leicht unterschiedlich, damit sie nicht nach Serienbrief klingen. Mahnstufen und Fristen legt der Betrieb fest, nicht die KI.</p>
+
+          <h3 id="w5">5. Nach dem Auftrag um eine Google-Bewertung bitten</h3>
+          <p>Bewertungen sind für Handwerker der stärkste Hebel im lokalen Google-Ranking, und die meisten Betriebe vergessen schlicht, danach zu fragen. Der Workflow: Drei Tage nach Rechnungsstellung geht eine kurze persönliche Nachricht an den Kunden mit dem direkten Link zum Google-Unternehmensprofil. Antwortet der Kunde mit einer Beschwerde, landet sie beim Inhaber statt öffentlich bei Google. Wie Bewertungen, Unternehmensprofil und lokale Landingpages zusammenspielen, beschreibe ich im Artikel <a href="/blog/seo-fuer-handwerker/">SEO für Handwerker</a>. Nach meiner Erfahrung ist dieser kleine Workflow derjenige, der sich am schnellsten in neuen Aufträgen bemerkbar macht.</p>
+
+          <h3 id="w6">6. Material und Nachbestellungen im Blick behalten</h3>
+          <p>Wer Lagerbestände in einer Tabelle oder einer einfachen Software führt, kann n8n bei Unterschreiten eines Mindestbestands eine Bestellanfrage an den Großhändler vorbereiten lassen, inklusive Artikelnummern und letztem Preis. Aufwendiger, aber ebenfalls machbar: Lieferscheine per Foto erfassen, Positionen per KI auslesen und mit der Bestellung abgleichen. Dieser Workflow lohnt sich ab einer gewissen Betriebsgröße und einem halbwegs gepflegten Artikelstamm.</p>
+
+          <h3 id="w7">7. Aus Projekten Inhalte für Website und Social Media machen</h3>
+          <p>Jedes abgeschlossene Projekt ist eine Referenz. Ein Workflow sammelt Vorher-nachher-Fotos und drei Stichworte des Monteurs, die KI schreibt daraus einen Entwurf für einen Referenz-Eintrag auf der Website und einen kurzen Beitrag für Instagram oder Facebook. Freigabe durch den Betrieb, dann Veröffentlichung. So entsteht laufend lokaler Content mit Ortsbezug, der bei Google für Suchen wie „Badsanierung Essen-Rüttenscheid“ hilft. Das verbindet Automatisierung direkt mit Sichtbarkeit, und genau dort liegt mein Schwerpunkt als <a href="/seo-freelancer/">SEO Freelancer</a>.</p>
+
+          <h2 id="prioritaet">Welcher Workflow zuerst? Eine Einordnung</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Workflow</th><th>Aufwand</th><th>Nutzen</th><th>KI nötig?</th><th>Start empfohlen für</th></tr></thead>
+              <tbody>
+                <tr><td>1. Anfragen vorqualifizieren</td><td>mittel</td><td>sehr hoch</td><td>ja</td><td>alle Betriebe mit mehr als 5 Anfragen pro Woche</td></tr>
+                <tr><td>2. Terminbestätigung</td><td>gering</td><td>hoch</td><td>nein</td><td>Betriebe mit vielen Kundenterminen</td></tr>
+                <tr><td>3. Fotodokumentation</td><td>mittel</td><td>hoch</td><td>ja</td><td>Elektro, SHK, Dach, Sanierung</td></tr>
+                <tr><td>4. Rechnung und Mahnung</td><td>mittel</td><td>hoch</td><td>optional</td><td>Betriebe mit Zahlungsverzug als Dauerthema</td></tr>
+                <tr><td>5. Bewertungsanfrage</td><td>gering</td><td>hoch</td><td>optional</td><td>alle Betriebe</td></tr>
+                <tr><td>6. Material</td><td>hoch</td><td>mittel</td><td>optional</td><td>Betriebe mit eigenem Lager</td></tr>
+                <tr><td>7. Content aus Projekten</td><td>mittel</td><td>mittel bis hoch</td><td>ja</td><td>Betriebe, die über Google Kunden gewinnen wollen</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="article-note">Mein Rat: mit 2 und 5 anfangen, weil beide an einem Nachmittag stehen und keine KI brauchen. Danach 1, weil dort die meiste Zeit steckt. Die Workflows 3, 4, 6 und 7 bauen auf sauberen Daten auf und kommen in einem zweiten Schritt.</p>
+
+          <h2 id="datenschutz">Datenschutz, Haftung und die Grenzen der KI</h2>
+          <p>Drei Punkte sind bei KI im Handwerk nicht verhandelbar.</p>
+          <ol>
+            <li><strong>Kundendaten gehören in den EU-Raum.</strong> Wer Anfragen mit Namen, Adressen und Schadensbeschreibungen an ein Sprachmodell schickt, braucht einen Auftragsverarbeitungsvertrag mit dem Anbieter. Mit einer selbst gehosteten n8n-Instanz und einem Anbieter, der Verarbeitung in der EU zusichert, ist das sauber lösbar. Viele Workflows funktionieren zudem, wenn man personenbezogene Daten vor dem KI-Schritt entfernt und erst danach wieder zusammenführt.</li>
+            <li><strong>Die KI entscheidet nichts Verbindliches.</strong> Angebote, Mahnungen und fachliche Bewertungen gehen erst nach Freigabe durch einen Menschen raus. Das ist nicht nur Vorsicht, sondern auch Haftungsfrage: Ein falsch berechnetes Angebot ist ein Angebot des Betriebs, nicht des Modells.</li>
+            <li><strong>Nicht alles automatisieren, was geht.</strong> Ein persönlicher Anruf beim Stammkunden ist mehr wert als eine perfekte automatische Nachricht. Automatisierung soll die Zeit dafür schaffen, nicht den Kontakt ersetzen.</li>
+          </ol>
+          <p>Außerdem gilt seit 2026 die Transparenzpflicht der EU-KI-Verordnung: Wer Kunden mit einem KI-System kommunizieren lässt, zum Beispiel über einen Chatbot, muss das kenntlich machen. Für die hier beschriebenen Workflows mit menschlicher Freigabe ist das in der Regel unproblematisch, bei automatischen Antworten gehört ein Hinweis in die Nachricht.</p>
+
+          <h2 id="fehler">Typische Fehler beim Einstieg</h2>
+          <ul>
+            <li><strong>Mit dem komplexesten Workflow anfangen.</strong> Der erste Workflow sollte in einer Woche laufen und sofort spürbar sein, sonst verliert das Team das Interesse.</li>
+            <li><strong>Unsaubere Daten automatisieren.</strong> Wenn Kundennamen in drei Schreibweisen existieren, produziert die Automatisierung dreimal so viel Chaos. Erst aufräumen, dann automatisieren.</li>
+            <li><strong>Keinen Verantwortlichen benennen.</strong> Ein Workflow, der still ausfällt, weil ein Passwort abgelaufen ist, kostet mehr als er bringt. Jemand im Betrieb muss die Fehlermeldungen sehen.</li>
+            <li><strong>Jede Nachricht gleich klingen lassen.</strong> Automatische Texte dürfen nicht nach Automat klingen. Vorname, Bezug zum Auftrag und ein Satz vom Chef machen den Unterschied.</li>
+          </ul>
+
+          <h2 id="ablauf">Wie der Einstieg bei mir abläuft</h2>
+          <p>Ich arbeite nach einem festen Muster, das ich unter <a href="/prozessautomatisierung/">Prozessautomatisierung mit KI</a> genauer beschreibe: Zuerst schauen wir uns eine Woche lang an, wo im Büro die Zeit tatsächlich hingeht. Dann wählen wir zwei Workflows aus, die sich schnell umsetzen lassen, und bauen sie so, dass der Betrieb sie selbst versteht und anpassen kann. Dazu gehört eine kurze Dokumentation, die auch die Bürokraft lesen kann. Erst wenn die ersten Workflows laufen, kommen die aufwendigeren dazu. Betriebe in Essen und im Ruhrgebiet betreue ich auch vor Ort, alle anderen remote. Mehr dazu, wie KI-Automatisierung und Sichtbarkeit bei Google zusammenhängen, steht im Artikel <a href="/blog/ki-automatisierung-nrw/">KI-Automatisierung für Unternehmen in NRW</a>.</p>
+
+          <div class="author-box">
+            <img src="../../julian-deutsch-portrait-2.webp" alt="Julian Deutsch">
+            <div class="author-box-content">
+              <h4>Über den Autor</h4>
+              <h5>Julian Deutsch</h5>
+              <p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background. 10 Jahre Digital-Marketing, 1.500+ publizierte Artikel quer durch alle Branchen. <a href="/ueber-mich/">Mehr über mich →</a></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="article-aside">
+          <div class="article-aside-card">
+            <h4>Verwandte Begriffe</h4>
+            <ul>
+              <li><a href="/glossar/llm/">LLM</a></li>
+              <li><a href="/glossar/prompt/">Prompt</a></li>
+              <li><a href="/glossar/local-seo/">Local SEO</a></li>
+              <li><a href="/glossar/google-business-profile/">Google Business Profile</a></li>
+            </ul>
+          </div>
+          <div class="article-aside-card">
+            <h4>Service</h4>
+            <ul>
+              <li><a href="/prozessautomatisierung/">Prozessautomatisierung mit KI</a></li>
+              <li><a href="/seo-freelancer/">SEO Freelancer buchen</a></li>
+              <li><a href="/geo-freelancer/">GEO Freelancer</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">FAQ</span>
+        <h2>Häufige Fragen zu KI und Automatisierung im Handwerk</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary class="faq-question">Was bringt KI im Handwerk konkret?</summary><div class="faq-answer"><p>Den größten Nutzen hat KI im Handwerk derzeit im Büro: Anfragen vorqualifizieren, Angebotsentwürfe erstellen, Termine bestätigen, Fotos in Berichte verwandeln, Rechnungen und Mahnungen anstoßen und nach Aufträgen um Bewertungen bitten. Auf der Baustelle selbst ersetzt KI keine Fachkraft.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Was ist n8n und brauche ich Programmierkenntnisse?</summary><div class="faq-answer"><p>n8n ist eine Plattform, mit der sich Programme wie E-Mail, Kalender, WhatsApp und Buchhaltungssoftware zu automatischen Abläufen verbinden lassen. Workflows werden auf einer grafischen Oberfläche zusammengeklickt. Für einfache Workflows braucht es keine Programmierkenntnisse, für Schnittstellen zu Branchensoftware ist Hilfe sinnvoll.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Was kostet KI-Automatisierung für einen Handwerksbetrieb?</summary><div class="faq-answer"><p>Die laufenden Kosten setzen sich aus der n8n-Nutzung (Cloud-Tarif oder eigener Server) und den Kosten des KI-Anbieters zusammen, die für kleine Betriebe meist im niedrigen zweistelligen Euro-Bereich pro Monat liegen. Dazu kommt der einmalige Aufwand für Einrichtung und Schulung. Aktuelle Tarife stehen beim jeweiligen Anbieter.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Ist das mit dem Datenschutz vereinbar?</summary><div class="faq-answer"><p>Ja, wenn n8n selbst oder bei einem EU-Hoster betrieben wird, ein Auftragsverarbeitungsvertrag mit dem KI-Anbieter besteht und personenbezogene Daten nur dort verarbeitet werden, wo es nötig ist. Automatische Nachrichten brauchen eine Einwilligung der Kunden, etwa im Auftragsformular.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Welchen Workflow sollte ein Betrieb zuerst umsetzen?</summary><div class="faq-answer"><p>Terminbestätigung per WhatsApp oder SMS und die Bewertungsanfrage nach dem Auftrag. Beide sind an einem Nachmittag eingerichtet, brauchen keine KI und zeigen sofort Wirkung. Danach lohnt sich die Vorqualifizierung von Anfragen, weil dort die meiste Zeit steckt.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Darf die KI Angebote und Mahnungen selbst verschicken?</summary><div class="faq-answer"><p>Technisch ja, empfehlenswert nein. Angebote, Mahnungen und fachliche Bewertungen sollten immer von einem Menschen freigegeben werden. Die KI liefert den Entwurf, der Betrieb trägt die Verantwortung und sollte das letzte Wort haben.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-articles">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Weiterlesen</span>
+        <h2>Mehr für Handwerksbetriebe</h2>
+      </div>
+      <div class="related-articles-grid">
+        <a href="/blog/seo-fuer-handwerker/" class="related-article-card"><span class="insight-tag">Local SEO</span><h3>SEO für Handwerker</h3><p>Systematisch Aufträge über Google gewinnen: Local Pack, Unternehmensprofil, Stadtteil-Seiten.</p></a>
+        <a href="/blog/ki-automatisierung-nrw/" class="related-article-card"><span class="insight-tag">KI &amp; Automatisierung</span><h3>KI-Automatisierung für Unternehmen in NRW</h3><p>Praxis statt Hype: Wie Unternehmen Prozesse beschleunigen und sichtbarer werden.</p></a>
+        <a href="/blog/google-business-profile-optimieren/" class="related-article-card"><span class="insight-tag">Local SEO</span><h3>Google Business Profile optimieren</h3><p>Der wichtigste lokale Hebel, Schritt für Schritt.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Welche Abläufe in deinem Betrieb lassen sich automatisieren?</h2>
+      <p>Im kostenlosen Erstgespräch schauen wir uns deine Büro-Woche an und finden die zwei Workflows, die sich zuerst lohnen.</p>
+      <div class="cta-banner-buttons">
+        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
+        <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="logo" style="color:#fff;">Julian Deutsch</a><p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background – für Unternehmen, die mit starkem Content und modernen Prozessen sichtbarer werden wollen.</p></div>
+        <div class="footer-col"><h4>Leistungen</h4><a href="/seo-freelancer/">SEO Freelancer</a><a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a><a href="/seo-berater/">SEO-Berater</a><a href="/seo-beratung/">SEO Beratung</a><a href="/seo-experte/">SEO Experte</a><a href="/seo-texte/">SEO Texte</a><a href="/seo-copywriting/">SEO Copywriting</a><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a><a href="/local-seo-essen/">Local SEO Essen</a></div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+        <div class="footer-col"><h4>Mehr</h4><a href="/ueber-mich/">Über mich</a><a href="/blog/">Blog</a><a href="/glossar/">Glossar</a><a href="/tools/">Tools</a><a href="/kontakt/">Kontakt</a></div>
+        <div class="footer-col"><h4>Kontakt</h4><a href="mailto:kontakt@juliandeutsch.de">kontakt@juliandeutsch.de</a><a href="tel:+491736133430">+49 (0) 173 6133430</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Julian Deutsch. Alle Rechte vorbehalten.</span><div class="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="#" data-consent-open>Cookie-Einstellungen</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 10); });
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      document.body.classList.toggle('nav-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+      const spans = navToggle.querySelectorAll('span');
+      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      spans[1].style.opacity = isOpen ? '0' : '';
+      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-mobile a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        document.body.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        const spans = navToggle.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>
