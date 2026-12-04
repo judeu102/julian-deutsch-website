@@ -383,6 +383,38 @@ Die Seite muss drei Dinge gleichzeitig leisten:
 
 ---
 
+## 13. Strategie-Update Dezember 2026 (Stand 04.12.2026)
+
+### Befund
+- **/seo-freelancer/ war Google nicht bekannt** (URL-Prüfung 04.12.: „URL ist Google nicht bekannt“, nie gecrawlt, 0 Impressionen in 28 Tagen). Hauptgrund, warum „seo freelancer“ (3.100 Suchen/Monat) nicht rankt. Indexierung am 04.12. beantragt. Insgesamt 36 Seiten „Gefunden – zurzeit nicht indexiert“, 13 „Gecrawlt – nicht indexiert“, nur 71 indexiert.
+- **/seo-freelancer-essen/ fällt seit dem Core Update (12.11.):** GSC-Position Ø 6 (5.–11.11.) → 10 (12.–16.11.) → 15 (17.–28.11.) → 21 (29.11.–02.12.). Impressionen stabil (~1.500/28 Tage), 0 Klicks. „seo essen“ 737 Impr., „seo agentur essen“ 259, „seo freelancer essen“ 138. Die Zusammenlegung am 25.11. hat den Trend nicht gedreht. Wahrscheinliche Ursachen: Überoptimierung (11 H2 mit „SEO Essen“/„SEO Freelancer Essen“), schwache Trust-Signale gegen Agenturen (4 Bewertungen vs. 145–250), kaum Backlinks, kein Local-Pack-Platz.
+- **„seo essen“-SERP:** 10 organische Plätze + Local Pack (9 Einträge) + 16 PAA-Fragen. Top 4: koch-essen.de (Agentur, Alfredstraße), seo-agentur-essen.de (dünn, 300 Wörter, aber Exact-Match-Domain + Adresse), suchhelden.de (Preise, 250 Bewertungen, 19 Stadtteile), noahlutz.de (keine Essener Adresse). Lücke: Keiner zeigt die ausführende Person, keiner bietet Vor-Ort-Termine als Standard, nur Suchhelden nennt Preise.
+- **„seo freelancer“-SERP:** Personen-Seiten dominieren (matthiasklenk 130 €/h, seo-freelancer.de, content-baer 120 €/h). Gemeinsam: Preise, FAQ 5–13 Fragen, Bewertungen mit Quelle, CMS-Liste, Freelancer-vs-Agentur-Block, GEO-Sektion.
+- **„geo freelancer“** (60/Monat, niedriger Wettbewerb, Personen-Seiten ranken) hatte keine eigene Seite. „geo agentur“ 2.550, „generative engine optimization“ 650.
+- Sistrix-Sichtbarkeit 0,006 (max 0,013 am 16.11.). Traffic-Treiber: /blog/suchmaschinen/ (Platz 1–15 für ~40 Keywords), /blog/seo-tools/ (Platz 18–26, CTR-Problem).
+
+### Umgesetzt am 04.12.2026
+1. Indexierung /seo-freelancer/ beantragt (GSC).
+2. **/seo-freelancer/ ausgebaut:** Preise (75 €/h, 600 €/Tag, Retainer 800–3.500 €), GEO-Block mit Link auf /geo-freelancer/, Ergebnisse (+187 %, 3×, Top 3 Local Pack), Google-Bewertungen, CMS-Liste, 2 neue FAQs (Freelancer vs. Berater, ChatGPT), Offer-Schema.
+3. **Neue Money-Page /geo-freelancer/** (Service + FAQ + Breadcrumb-Schema, Preise, Prozess, 4 Leistungen), sitewide in der Nav „Leistungen“ (120 Dateien), verlinkt aus /seo-freelancer/, /ki-seo-geo/, was-ist-geo, geo-vs-seo, beiden neuen Artikeln.
+4. **/seo-freelancer-essen/ entstufft:** Title „SEO Essen: Julian Deutsch, SEO Freelancer aus Essen-Werden“, H1 „SEO Freelancer in Essen: …“, 11 H2 natürlich umformuliert (8 statt 14 Vorkommen „SEO Freelancer Essen“), Hero-Text ohne Keyword-Wiederholung, 5,0-Sterne-Hinweis.
+5. **Zwei Blogartikel KI & Automatisierung:** /blog/ki-automatisierung-handwerk/ („ki im handwerk“ 250/Mo) und /blog/ki-automatisierung-kanzlei/ („ki für anwälte“ 200/Mo), je mit SVG-Grafik, Tabelle, 6 FAQs + Schema, Links auf /prozessautomatisierung/, SEO-für-Handwerker/-Anwälte, /geo-freelancer/. Verlinkt aus seo-fuer-handwerker, seo-fuer-anwaelte, ki-automatisierung-nrw, prozessautomatisierung.
+6. Sitemap (121 URLs), llms.txt, Blog-Index aktualisiert.
+
+### Nächste 4 Wochen (Priorität)
+1. **Indexierung durchsetzen:** In 3–5 Tagen URL-Prüfung /seo-freelancer/ und /geo-freelancer/ wiederholen; falls weiter „nicht indexiert“: Liste der 36+13 nicht indexierten URLs ziehen, dünne/duplizierte Seiten (Stadtteil-Varianten, Glossar-Stubs) zusammenlegen oder noindex, damit das Crawl-Budget auf Money-Pages geht. Sitemap in GSC neu einreichen.
+2. **Essen: Trust statt Keywords.** Ziel 10+ Google-Bewertungen bis Ende Januar (Bewertungsanfrage an alle Kunden 2025/26, Link im Mail-Footer). Google-Unternehmensprofil: Kategorie „SEO-Agentur“/„Marketingberater“, Leistungen, Fotos, wöchentlicher Beitrag. Zwei echte Essener Mini-Cases mit Zahlen auf der Seite (gapps-event Eventlocation Essen, Tattoo & Beauty by Ally), Logos der Essener Kunden. Mehr dazu, wie Stadtteile funktionieren: Blog „SEO Bochum“ auf Bochum-Landingpage heben (Pos. 11–14).
+3. **Backlinks mit Essen-Bezug:** Yelp, Gelbe Seiten, Das Örtliche, 11880, freelancermap, ProvenExpert, ChatGPT-Profil sind angelegt → Links auf /seo-freelancer-essen/ bzw. /seo-freelancer/ statt nur Startseite. Dazu: IHK Essen / Essener Wirtschaftsförderung (EWG), Gründerzentren, 2 Gastbeiträge in regionalen Medien (Ruhr24, WAZ Lokales, Essen-Blogs), Arne-Siegner-Vergleich um Link bitten.
+4. **„seo freelancer“ national:** nach Indexierung 2 Wochen beobachten; dann Backlinks von freelancermap/malt/ProvenExpert auf /seo-freelancer/, Gastartikel (OMR Reviews, t3n, contentmanager.de) mit Link.
+5. **GEO-Cluster:** /geo-freelancer/ in 4 Wochen in GSC prüfen; Folgeartikel „GEO Agentur vs. GEO Freelancer“ (2.550 Suchen „geo agentur“) und „GEO-Audit: Checkliste“ (Keyword „geo audit“).
+6. **CTR-Fix /blog/seo-tools/:** Title/Description auf „Die besten SEO-Tools 2026“ ausrichten, Snippet-Test; Seite rankt 18–26 mit 100 Punkten Potenzial laut Sistrix.
+7. **Dezember-Core-Update** beobachten (Blogartikel im Blog vorbereitet), keine weiteren Struktur-Änderungen an /seo-freelancer-essen/ bis Ende Januar, nur Trust-Ausbau.
+
+### Regeln (aus dem Befund abgeleitet)
+- Keyword max. 1× in Title, 1× in H1, in H2 nur, wenn es natürlich ist. Keine H2-Serien mit demselben Keyword.
+- Jede Money-Page braucht: Preise, Bewertungen mit Quelle, 2 Ergebnisse mit Zahlen, FAQ ≥ 6, Person mit Foto, CMS-/Tool-Liste.
+- Nach jeder neuen Seite: URL-Prüfung in GSC (nicht auf die Sitemap verlassen).
+
 ## Anhang: Begleitdokumente
 
 - **`CLAUDE.md`** – Implementierungsanweisungen für Claude Code (Sitestruktur, Meta-Tags, Schema, Komponenten, Performance-Regeln).

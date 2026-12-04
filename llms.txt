@@ -17,6 +17,7 @@
 - https://juliandeutsch.de/seo-experte/ – SEO Experte mit journalistischem Background, 10 Jahre Erfahrung
 - https://juliandeutsch.de/seo-texte/ – SEO Texte schreiben lassen, redaktionell + datengetrieben
 - https://juliandeutsch.de/ki-seo-geo/ – KI-SEO und Generative Engine Optimization
+- https://juliandeutsch.de/geo-freelancer/ – GEO Freelancer: Sichtbarkeit in ChatGPT, Perplexity und Google AI Overviews, Audit, Leistungen, Preise
 - https://juliandeutsch.de/chatgpt-ads/ – ChatGPT Ads: Werbung in ChatGPT (DE seit 24.08.2026) – Kanal-Check, Context Hints, Testkampagne, kombiniert mit GEO
 - https://juliandeutsch.de/prozessautomatisierung/ – KI-Prozessautomatisierung: Abläufe screenen, automatisieren, Wissensdatenbank aufbauen
 - https://juliandeutsch.de/ueber-mich/ – Erfahrung, Schwerpunkte, Werdegang
@@ -91,6 +92,8 @@
 - https://juliandeutsch.de/tools/serp-snippet-vorschau/ – SERP-Snippet-Vorschau: Title und Meta-Description mit Pixelmessung testen
 - https://juliandeutsch.de/blog/seo-texte-schreiben/ – SEO-Texte schreiben: Anleitung in neun Schritten mit Checkliste
 - https://juliandeutsch.de/blog/aida-formel/ – AIDA-Formel und Copywriting-Formeln (PAS, BAB, 4P, FAB) mit Beispielen
+- https://juliandeutsch.de/blog/ki-automatisierung-handwerk/ – KI im Handwerk: 7 n8n-Automatisierungen für Betriebe (Anfragen, Termine, Fotos, Rechnungen, Bewertungen), Datenschutz, Einstiegsplan
+- https://juliandeutsch.de/blog/ki-automatisierung-kanzlei/ – KI für Anwälte: Kanzlei-Automatisierung mit n8n, Zonen-Modell für Verschwiegenheit, DSGVO und KI-Verordnung
 - https://juliandeutsch.de/blog/google-core-update-november-2026/ – Google Core Update November 2026 (10.–24.11.): Ranking-Systeme erklärt, Analyse in der Search Console, Szenarien, Ausblick Dezember-Update
 - https://juliandeutsch.de/blog/geo-tools/ – GEO-Tools 2026: Profound, Peec AI, Otterly, Sistrix, Semrush, Ahrefs im Vergleich, plus kostenlose Messung über Search Console, Bing und GA4
 - https://juliandeutsch.de/blog/seo-everywhere/ – SEO Everywhere: Sichtbarkeit auf Reddit, LinkedIn, YouTube, X und in KI-Antworten

@@ -8,7 +8,7 @@
 
 | Keyword | Ziel-URL | Suchvolumen DE | Schwierigkeit | Status | Aktuelles Ranking | Ziel-Ranking | Notizen |
 |---|---|---|---|---|---|---|---|
-| seo freelancer | /seo-freelancer/ | TBD | sehr hoch | live | – | Top 20 in 12 Mo | Money-Page |
+| seo freelancer | /seo-freelancer/ | 3.100 | sehr hoch | live, Indexierung 04.12. beantragt | nicht indexiert (04.12.) | Top 20 in 12 Mo | Money-Page; Preise, Reviews, GEO-Block ergänzt 04.12. |
 | seo freelancer kosten | /blog/seo-freelancer-kosten/ | TBD | mittel | geplant Mo. 2 | – | Top 10 | klare Preisstruktur als Tabelle |
 | seo freelancer stundensatz | /blog/seo-freelancer-kosten/ | TBD | mittel | geplant Mo. 2 | – | Top 10 | im selben Artikel sekundär |
 | was macht ein seo freelancer | /blog/was-macht-ein-seo-freelancer/ | TBD | niedrig | geplant Mo. 3 | – | Top 5 | Long-Tail-Quick-Win |
@@ -16,7 +16,7 @@
 | seo experte | /seo-freelancer/ (sekundär) | TBD | hoch | live | – | Top 20 | als H2 + interne Links |
 | seo berater | /seo-freelancer/ (sekundär) | TBD | hoch | live | – | Top 20 | im Hero erwähnen |
 | seo spezialist | /seo-freelancer/ (sekundär) | TBD | mittel | live | – | Top 15 | semantisch ergänzen |
-| geo freelancer | /blog/geo-generative-engine-optimization/ | TBD | niedrig–mittel | geplant Mo. 7 | – | Top 5 | Trend-Keyword, jetzt einsteigen |
+| geo freelancer | /geo-freelancer/ | 60 | niedrig | live 04.12.2026 | – | Top 5 | Money-Page mit Preisen; Wettbewerb: noahlutz, dominikkienzle, content-baer |
 | generative engine optimization | /blog/geo-generative-engine-optimization/ | TBD | mittel | geplant Mo. 7 | – | Top 10 | Pillar |
 | seo freelancer für startups | /seo-freelancer/ (FAQ) | TBD | niedrig | später (Mo. 8) | – | Top 10 | optionale Branchen-LP |
 | seo freelancer kmu | /seo-freelancer/ (FAQ) | TBD | niedrig | später (Mo. 8) | – | Top 10 | optionale Branchen-LP |
@@ -25,9 +25,11 @@
 
 | Keyword | Ziel-URL | Suchvolumen DE | Schwierigkeit | Status | Aktuelles Ranking | Ziel-Ranking | Notizen |
 |---|---|---|---|---|---|---|---|
-| seo essen | /seo-freelancer-essen/ | TBD | mittel | geplant Mo. 3 | – | Top 3 + Local Pack | Hauptlokalziel |
-| seo freelancer essen | /seo-freelancer-essen/ | TBD | niedrig–mittel | geplant Mo. 3 | – | Top 3 | Intent overlap |
-| seo agentur essen | /seo-freelancer-essen/ | TBD | mittel | geplant Mo. 3 | – | Top 10 | im Body adressieren |
+| seo essen | /seo-freelancer-essen/ | 650 | mittel | live | Ø 23 (GSC 28 Tage, 737 Impr.) | Top 3 + Local Pack | Absturz seit Core Update 12.11. (6→21); 04.12. entstufft, jetzt Trust/Reviews/Backlinks |
+| seo freelancer essen | /seo-freelancer-essen/ | 20 | niedrig | live | Sistrix Pos. 2, GSC Ø ~14 | Top 3 | Intent overlap |
+| seo agentur essen | /seo-freelancer-essen/ | – | mittel | live | 259 Impr./28 Tage | Top 10 | im Body adressieren |
+| ki im handwerk | /blog/ki-automatisierung-handwerk/ | 250 | niedrig | live 04.12.2026 | – | Top 10 | n8n-Workflows |
+| ki für anwälte | /blog/ki-automatisierung-kanzlei/ | 200 | niedrig | live 04.12.2026 | – | Top 10 | Zonen-Modell BRAO |
 | seo nrw | /seo-nrw/ | TBD | mittel | geplant Mo. 3 | – | Top 10 | |
 | seo freelancer nrw | /seo-nrw/ | TBD | mittel | geplant Mo. 3 | – | Top 5 | |
 | seo ruhrgebiet | /blog/seo-ruhrgebiet/ | TBD | niedrig | später (Mo. 6) | – | Top 5 | Quick-Win |
