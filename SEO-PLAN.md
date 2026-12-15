@@ -415,6 +415,13 @@ Die Seite muss drei Dinge gleichzeitig leisten:
 - Jede Money-Page braucht: Preise, Bewertungen mit Quelle, 2 Ergebnisse mit Zahlen, FAQ ≥ 6, Person mit Foto, CMS-/Tool-Liste.
 - Nach jeder neuen Seite: URL-Prüfung in GSC (nicht auf die Sitemap verlassen).
 
+### Nachtrag 15.12.2026
+- **Wirkung der Maßnahmen vom 4.12.:** Sistrix-Sichtbarkeit 0,006 → 0,011 (Peak 11.12.), Keywords 86 → 106. /blog/google-ranking-verbessern/ neu Platz 7–9, /blog/geschichte-der-suchmaschinenoptimierung/ Platz 7, /blog/seo-fuer-anwaelte/ Platz 17, /seo-texte/ Platz 16–18. Core-Update-November-Artikel nach 3 Wochen Ø Position 5,7 mit Klicks → Update-Artikel sind das stärkste Format.
+- **GSC-Fund:** /blog/seo-tools/ hat 92.000 Impressionen/28 Tage bei 19 Klicks (Ø Pos. 15); „best seo tool“ allein 61.000 Impressionen in DE auf Pos. 6 ohne Klick → Title/Snippet-Test und Spin-offs (kostenlose SEO-Tools 800/Mo, SEO-Software-Vergleich) als nächste Aufgabe.
+- **Neu veröffentlicht:** /blog/google-core-update-dezember-2026/ (Update läuft noch nicht, Artikel wird beim Start aktualisiert), /blog/google-ki-modus/ („google ki modus“ 14.400/Mo, „wann kommt ai mode in deutschland“ 6.100/Mo, schwache SERP), /blog/ki-suchmaschinen/ („ki suchmaschine“ 800/Mo, Andockung an den Suchmaschinen-Hub mit ~40 Top-20-Keywords).
+- **Pipeline (priorisiert):** 1) Alternative Suchmaschinen (800/Mo, informationale SERP, Hub-Andockung) 2) Kostenlose SEO-Tools (800/Mo, Spin-off der stärksten Seite) 3) SEO-Software-Vergleich (849 Impr. Pos. 30) 4) Google Keyword Planner Anleitung (2.500/Mo) 5) Seobility im Test (7.350/Mo, Marken-Keyword, schwer) 6) Lokales SEO Anleitung (1.350/Mo, Glossar rankt bereits Pos. 16) 7) Core-Update-Dezember-Artikel beim Start aktualisieren.
+- **Video-Skript GEO** zurückgestellt (Stand und Skript im Chatverlauf vom 10.12.).
+
 ## Anhang: Begleitdokumente
 
 - **`CLAUDE.md`** – Implementierungsanweisungen für Claude Code (Sitestruktur, Meta-Tags, Schema, Komponenten, Performance-Regeln).

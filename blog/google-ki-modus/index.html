@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Google KI-Modus (AI Mode) erklärt: Funktion, Deutschland, SEO</title>
+  <meta name="description" content="Google KI-Modus erklärt: seit Oktober 2025 in Deutschland, Query Fan-out, Gemini 4, Personalisierung, Messung in der Search Console, was Websites brauchen.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Julian Deutsch">
+  <link rel="canonical" href="https://juliandeutsch.de/blog/google-ki-modus/">
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0B1D3A">
+  <meta property="og:title" content="Google KI-Modus (AI Mode) erklärt: Wie er funktioniert, seit wann es ihn in Deutschland gibt und was das für deine Website heißt">
+  <meta property="og:description" content="Google KI-Modus erklärt: seit Oktober 2025 in Deutschland, Query Fan-out, Gemini 4, Personalisierung, Messung in der Search Console, was Websites brauchen.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliandeutsch.de/blog/google-ki-modus/">
+  <meta property="og:image" content="https://juliandeutsch.de/img/ki-modus-fan-out-og.jpg">
+  <meta property="og:locale" content="de_DE">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Julian Deutsch">
+  <meta property="article:section" content="KI &amp; GEO">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=20261204-ki">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Google KI-Modus (AI Mode) erklärt: Wie er funktioniert, seit wann es ihn in Deutschland gibt und was das für deine Website heißt",
+  "description": "Google KI-Modus erklärt: seit Oktober 2025 in Deutschland, Query Fan-out, Gemini 4, Personalisierung, Messung in der Search Console, was Websites brauchen.",
+  "image": "https://juliandeutsch.de/img/ki-modus-fan-out-og.jpg",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de/ueber-mich/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://juliandeutsch.de/blog/google-ki-modus/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://juliandeutsch.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://juliandeutsch.de/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Google KI-Modus",
+      "item": "https://juliandeutsch.de/blog/google-ki-modus/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist der Google KI-Modus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der KI-Modus ist ein Tab in der Google-Suche, der statt einer Linkliste eine zusammengesetzte Antwort liefert. Er zerlegt die Frage in Teilfragen, sucht dafür parallel im Google-Index und in weiteren Datenquellen und formuliert mit einem Gemini-Modell eine Antwort mit Quellenlinks. Nachfragen im selben Gespräch sind möglich."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Seit wann gibt es den KI-Modus in Deutschland?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seit dem 8. Oktober 2025. Google hat ihn an diesem Tag in Deutschland, Österreich und der Schweiz freigeschaltet, als Teil einer Ausweitung auf 36 neue Sprachen und mehr als 40 Länder. In den USA gibt es ihn seit Mai 2025."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist der KI-Modus kostenlos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Der KI-Modus mit Gemini 4 Hydrogen ist für alle Nutzer ohne Abo verfügbar. Abonnenten von Google AI Pro und Ultra können zusätzlich auf stärkere Modelle wie Gemini 4 Neon und Carbon umschalten, mit Tageslimits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich den KI-Modus abschalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Den Tab selbst nicht, aber du musst ihn nicht benutzen; die klassische Suche bleibt Standard. Wer auch die AI Overviews vermeiden will, nutzt den Tab „Web“ oder den URL-Parameter udm=14, der nur klassische Links zeigt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie kommt meine Website in den KI-Modus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es gibt kein spezielles Markup. Die Seite muss indexiert sein, als Snippet angezeigt werden dürfen und in der Search Console für generative KI-Funktionen zugelassen sein. Darüber hinaus zählen klare Antworten auf Teilfragen, eine eindeutige Unternehmensentität, strukturierte Daten und Präsenz auf Quellen, die Google zitiert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie messe ich Besuche aus dem KI-Modus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Google Search Console unter Leistung im Bericht „Generative KI“. Er zeigt Impressionen und Klicks aus AI Overviews und KI-Modus nach Seite, Land, Gerät und Tag, aber keine Suchanfragen. In Google Analytics 4 lässt sich KI-Modus-Traffic nicht von normalem Google-Traffic trennen."
+      }
+    }
+  ]
+}
+  </script>
+  <script>
+    // GitHub-Pages Path-Rewriter: macht /foo/ zu /julian-deutsch-website/foo/
+    // Aktiviert sich NUR auf judeu102.github.io – bei localhost und custom domain passiert nichts
+    (function(){
+      if (location.hostname !== 'judeu102.github.io') return;
+      var base = '/julian-deutsch-website';
+      function fix(){
+        document.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach(function(a){
+          var h = a.getAttribute('href');
+          if (h && !h.startsWith(base + '/') && h !== base) a.setAttribute('href', base + h);
+        });
+        document.querySelectorAll('img[src^="/"]:not([src^="//"]), link[href^="/"]:not([href^="//"])').forEach(function(el){
+          var attr = el.hasAttribute('src') ? 'src' : 'href';
+          var v = el.getAttribute(attr);
+          if (v && !v.startsWith(base + '/') && v !== base) el.setAttribute(attr, base + v);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+      else fix();
+    })();
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <a href="/" class="logo">Julian Deutsch</a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Leistungen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu">
+              <a href="/seo-freelancer/">SEO Freelancer</a>
+              <a href="/seo-freelancer-essen/">SEO Freelancer Essen</a>
+              <a href="/seo-copywriting/">SEO Copywriting</a>
+              <a href="/ki-seo-geo/">KI &amp; GEO</a>
+              <a href="/geo-freelancer/">GEO Freelancer</a>
+              <a href="/chatgpt-ads/">ChatGPT Ads</a>
+              <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+            </div>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Regionen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu"><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+          </li>
+          <li><a href="/ueber-mich/">Über mich</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/glossar/">Glossar</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+        <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="nav-mobile" id="navMobile">
+      <details class="nav-mobile-group">
+        <summary>Leistungen</summary>
+        <a href="/seo-freelancer/">SEO Freelancer</a>
+        <a href="/seo-berater/">SEO-Berater</a>
+        <a href="/seo-beratung/">SEO Beratung</a>
+        <a href="/seo-experte/">SEO Experte</a>
+        <a href="/seo-texte/">SEO Texte</a>
+        <a href="/seo-copywriting/">SEO Copywriting</a>
+        <a href="/freelancer-suchmaschinenoptimierung/">Suchmaschinenoptimierung</a>
+        <a href="/ki-seo-geo/">KI &amp; GEO</a>
+        <a href="/geo-freelancer/">GEO Freelancer</a>
+        <a href="/chatgpt-ads/">ChatGPT Ads</a>
+        <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+      </details>
+      <details class="nav-mobile-group">
+        <summary>Regionen</summary>
+        <a href="/seo-freelancer-essen/">SEO Essen</a>
+        <a href="/local-seo-essen/">Local SEO Essen</a>
+        <a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a>
+        <a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a>
+        <a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a>
+        <a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a>
+      </details>
+      <a href="/ueber-mich/">Über mich</a>
+      <a href="/referenzen/">Referenzen</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossar/">Glossar</a>
+      <a href="/tools/">Tools</a>
+      <a href="/kontakt/">Kontakt</a>
+      <a href="/kontakt/" class="btn btn-primary" style="margin-top:16px;text-align:center;">Projekt besprechen</a>
+    </div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="/">Start</a><span class="breadcrumb-sep">/</span><a href="/blog/">Blog</a><span class="breadcrumb-sep">/</span><span>Google KI-Modus</span>
+    </div>
+  </div>
+
+  <section class="article-hero hero-visual">
+    <div class="hero-media">
+      <img class="hero-media-img" src="../../img/ki-modus-fan-out-1600.webp" srcset="../../img/ki-modus-fan-out-800.webp 800w, ../../img/ki-modus-fan-out-1600.webp 1600w" sizes="100vw" width="1600" height="914" alt="Eine Suchleiste, die sich in fünf Fäden zu kleinen Dokumentkarten auffächert, die wieder zu einer großen Antwortkarte zusammenlaufen" loading="eager" fetchpriority="high" decoding="async">
+      <span class="hero-ai">KI-generierte Illustration</span>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="kicker">Blog · KI &amp; GEO</span>
+        <h1>Google KI-Modus (AI Mode) erklärt: Wie er funktioniert, seit wann es ihn in Deutschland gibt und was das für deine Website heißt</h1>
+        <div class="article-meta">
+          <span class="article-category">KI &amp; GEO</span>
+          <span>Veröffentlicht: 15. Dezember 2026</span>
+          <span class="article-meta-sep">·</span>
+          <span>11 min Lesezeit</span>
+          <span class="article-meta-sep">·</span>
+          <span>von Julian Deutsch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-detail">
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-content">
+          <p>Seit dem 8. Oktober 2025 gibt es den Google KI-Modus (englisch „AI Mode“) in Deutschland, Österreich und der Schweiz. Statt zehn blauer Links bekommst du eine ausformulierte Antwort, kannst nachfragen, Bilder hochladen und Google wie einen Assistenten benutzen. Für Nutzer ist das bequem. Für Websitebetreiber ist es die größte Veränderung der Google-Suche seit Jahren, weil der Klick auf deine Seite nicht mehr der Normalfall ist, sondern eine Entscheidung, die Google trifft. Dieser Artikel erklärt, was der KI-Modus ist, wie er technisch funktioniert, wie du ihn ein- oder ausschaltest, wie sich seine Besuche messen lassen und was du tun musst, damit deine Website in seinen Antworten vorkommt.</p>
+          <div class="article-keyfacts">
+            <h4>Das Wichtigste in 30 Sekunden</h4>
+            <ul>
+              <li><strong>Was:</strong> Ein Suchmodus in der Google-Suche, der Antworten mit Gemini-Modellen aus dem Google-Index zusammensetzt und Quellen verlinkt</li>
+              <li><strong>Seit wann in Deutschland:</strong> 8. Oktober 2025, auf Deutsch, Desktop und App</li>
+              <li><strong>Zugang:</strong> Tab „KI-Modus“ in der Google-Suche, google.com/ai oder die Google App</li>
+              <li><strong>Technik:</strong> Query Fan-out, also Zerlegung der Frage in parallele Teilsuchen; aktuell mit Gemini 4 Hydrogen, Abonnenten bekommen stärkere Modelle</li>
+              <li><strong>Für Websites:</strong> kein eigenes Markup nötig; indexierbar, mit Snippet und in der Search Console für KI-Funktionen zugelassen reicht</li>
+              <li><strong>Messen:</strong> Bericht „Generative KI“ in der Search Console mit Impressionen und Klicks aus AI Overviews und KI-Modus</li>
+            </ul>
+          </div>
+
+          <div class="article-toc">
+            <h4>Inhalt</h4>
+            <ol>
+              <li><a href="#was">Was der Google KI-Modus ist</a></li>
+              <li><a href="#deutschland">Seit wann in Deutschland?</a></li>
+              <li><a href="#technik">Wie er funktioniert: Query Fan-out</a></li>
+              <li><a href="#personalisierung">Personalisierung</a></li>
+              <li><a href="#einschalten">KI-Modus nutzen oder loswerden</a></li>
+              <li><a href="#website">Was das für deine Website bedeutet</a></li>
+              <li><a href="#messen">In der Search Console messen</a></li>
+              <li><a href="#vergleich">KI-Modus, AI Overviews, Gemini, ChatGPT</a></li>
+              <li><a href="#fazit">Fazit</a></li>
+            </ol>
+          </div>
+          <h2 id="was">Was der Google KI-Modus ist</h2>
+          <p>Der KI-Modus ist kein eigenes Produkt neben der Suche, sondern ein Reiter in ihr, gleichberechtigt neben „Alle“, „Bilder“ und „News“. Du stellst eine Frage, bekommst eine zusammengesetzte Antwort mit Quellenlinks und kannst im selben Gespräch weiterfragen. Anders als die <a href="/glossar/ai-overviews/">AI Overviews</a>, die über den normalen Ergebnissen eingeblendet werden, ersetzt der KI-Modus die Ergebnisliste komplett. Google beschreibt ihn als Antwort auf Fragen, die „zu kompliziert für eine normale Suche“ sind: Vergleiche, Planungen, mehrteilige Fragen.</p>
+          <p>Zum Umfang, Stand Dezember 2026 laut <a href="https://support.google.com/websearch/answer/16011537" target="_blank" rel="noopener">Google-Hilfe</a>: Du kannst Text, Bilder, Dateien und Links als Eingabe nutzen, mit „Search Live“ per Sprache in Echtzeit suchen, bei lokalen Fragen Verfügbarkeit und Preise prüfen und in einigen Fällen direkt aus dem KI-Modus heraus kaufen. Interaktive Visualisierungen, etwa Diagramme zu Finanzfragen, gibt es bisher nur auf Englisch für eingeloggte Nutzer.</p>
+
+          <h2 id="deutschland">Seit wann gibt es den KI-Modus in Deutschland?</h2>
+          <p>Google hat den KI-Modus am <strong>8. Oktober 2025</strong> in Deutschland, Österreich und der Schweiz freigeschaltet, in der Schweiz auf Deutsch, Französisch und Italienisch. Das war Teil einer Ausweitung auf 36 neue Sprachen und mehr als 40 weitere Länder, nachdem der Modus seit Mai 2025 in den USA und ab August 2025 auf Englisch in rund 180 Ländern verfügbar war. Die Freischaltung lief gestaffelt; in den ersten Tagen sahen viele Konten in Deutschland noch den Hinweis, dass der Modus für ihr Gerät nicht verfügbar sei. Inzwischen listet Google Deutschland regulär unter den unterstützten Ländern und Deutsch unter den unterstützten Sprachen.</p>
+          <p>Wichtig für die Einordnung: Der KI-Modus ist in Deutschland <strong>nicht der Standard</strong>. Die klassische Ergebnisliste bleibt die Voreinstellung, der KI-Modus ist ein Tab, den man aktiv wählt. Ob und wann Google das ändert, ist offen; auf der I/O 2026 hat Google aber deutlich gemacht, wohin die Reise geht. Was dort gezeigt wurde, habe ich im Artikel <a href="/blog/google-io-2026-ki-suche/">Google I/O 2026</a> eingeordnet.</p>
+
+          <h2 id="technik">Wie der KI-Modus funktioniert: Query Fan-out</h2>
+          <p>Der entscheidende Unterschied zur klassischen Suche steckt in einem Begriff, den Google selbst benutzt: <strong>Query Fan-out</strong>. Der KI-Modus nimmt deine Frage, zerlegt sie in Unterthemen und schickt für jedes davon eine eigene Suche los, gleichzeitig und über mehrere Datenquellen: den Web-Index, den Knowledge Graph, Shopping-Daten, Google-Unternehmensprofile. Aus den Treffern baut ein Gemini-Modell die Antwort und verlinkt die Seiten, aus denen die Fakten stammen.</p>
+<figure class="article-figure">
+  <div class="figure-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="svg4t" font-family="Inter, Arial, sans-serif">
+  <title id="svg4t">Query Fan-out im KI-Modus: Eine lange Frage wird in Teilfragen zerlegt, jede Teilfrage wird im Index gesucht, aus den Treffern entsteht eine Antwort mit Quellenlinks</title>
+  <rect width="960" height="400" rx="18" fill="#F4EFE6"/>
+  <text x="32" y="40" font-size="18" font-weight="700" fill="#0B1D3A">So entsteht eine Antwort im KI-Modus (Query Fan-out)</text>
+  <rect x="32" y="70" width="896" height="46" rx="10" fill="#fff" stroke="#0B1D3A" stroke-width="2"/>
+  <text x="480" y="99" font-size="13" fill="#0B1D3A" text-anchor="middle">„Welcher Steuerberater in Essen kennt sich mit E-Commerce aus und hat gute Bewertungen?“</text>
+  <g font-size="12" fill="#fff" text-anchor="middle">
+    <rect x="40" y="160" width="200" height="46" rx="10" fill="#1E40AF"/><text x="140" y="188">Steuerberater Essen</text>
+    <rect x="260" y="160" width="200" height="46" rx="10" fill="#1E40AF"/><text x="360" y="188">Spezialisierung E-Commerce</text>
+    <rect x="480" y="160" width="200" height="46" rx="10" fill="#1E40AF"/><text x="580" y="188">Bewertungen · Google-Profil</text>
+    <rect x="700" y="160" width="220" height="46" rx="10" fill="#1E40AF"/><text x="810" y="188">Kanzlei-Websites · Verzeichnisse</text>
+  </g>
+  <g stroke="#1E40AF" stroke-width="1.5" fill="none">
+    <path d="M480 116 C480 140 140 130 140 160"/><path d="M480 116 C480 140 360 130 360 160"/><path d="M480 116 C480 140 580 130 580 160"/><path d="M480 116 C480 140 810 130 810 160"/>
+  </g>
+  <g font-size="11" fill="#55607a" text-anchor="middle">
+    <text x="140" y="228">Index-Suche</text><text x="360" y="228">Index-Suche</text><text x="580" y="228">Index-Suche + Business-Profile</text><text x="810" y="228">Index-Suche</text>
+  </g>
+  <g stroke="#0B1D3A" stroke-width="1.5" fill="none">
+    <path d="M140 236 C140 270 480 250 480 280"/><path d="M360 236 C360 270 480 250 480 280"/><path d="M580 236 C580 270 480 250 480 280"/><path d="M810 236 C810 270 480 250 480 280"/>
+  </g>
+  <rect x="200" y="282" width="560" height="78" rx="12" fill="#0B1D3A"/>
+  <text x="480" y="310" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Zusammengesetzte Antwort mit 3 bis 5 Empfehlungen</text>
+  <text x="480" y="332" font-size="12" fill="#E8E2D6" text-anchor="middle">plus Quellenlinks zu den Seiten, aus denen die Fakten stammen</text>
+  <text x="480" y="350" font-size="11" fill="#E8E2D6" text-anchor="middle">Deine Seite ist dabei, wenn sie eine Teilfrage besser beantwortet als andere.</text>
+  <text x="32" y="388" font-size="11" fill="#55607a">Vereinfachte Darstellung nach Googles Beschreibung in der Hilfe („query fan-out technique“).</text>
+</svg>
+  </div>
+  <figcaption>Der KI-Modus beantwortet nicht die ganze Frage auf einmal. Er zerlegt sie, sucht pro Teilfrage und setzt die Antwort zusammen.</figcaption>
+</figure>
+          <p>Welche Modelle dahinterstehen, nennt Google in der Hilfe: <strong>Gemini 4 Hydrogen</strong> für alle Nutzer, wo der KI-Modus verfügbar ist; Abonnenten von Google AI Pro und Ultra können auf die stärkeren Varianten Gemini 4 Neon und Carbon umschalten, mit Tageslimits. Das Prinzip dahinter heißt Retrieval-Augmented Generation: Das Modell antwortet nicht aus dem Gedächtnis, sondern auf Basis dessen, was es gerade im Index gefunden hat. Deshalb kann eine Seite, die heute veröffentlicht wird, morgen schon in einer Antwort auftauchen, wenn sie indexiert ist.</p>
+          <p>Für die Sichtbarkeit folgt daraus eine Regel, die ich im Artikel zur <a href="/blog/query-fan-out-analyse/">Query Fan-Out-Analyse</a> ausführlich beschreibe: Du konkurrierst nicht um die ganze Frage, sondern um ihre Teilfragen. Eine Seite, die „Steuerberater für Online-Shops in Essen“ sauber beantwortet, hat eine reale Chance, in der Antwort auf die lange Frage oben in der Grafik zu landen, auch wenn sie für „Steuerberater Essen“ nie auf Seite 1 stand.</p>
+
+          <h2 id="personalisierung">Personalisierung: Warum jeder etwas anderes sieht</h2>
+          <p>Ab 18 Jahren und mit aktivierter Such-Personalisierung bezieht der KI-Modus frühere Suchen ein. Optional lassen sich Gmail, Kalender, Drive, Google Fotos und Wallet verbinden; Google nennt das „Personal Context“. Dann kann die Antwort auf „Was koche ich am Wochenende?“ deine Kalendertermine und frühere Rezeptsuchen berücksichtigen. Für Websitebetreiber bedeutet das: Es gibt zunehmend kein einheitliches Ergebnis mehr, das ein Tool messen könnte. Genau darauf zielt auch das <a href="/blog/google-core-update-dezember-2026/">Core Update im Dezember 2026</a>, das personalisierte Ergebnisse verbessern soll.</p>
+
+          <h2 id="einschalten">KI-Modus nutzen oder loswerden</h2>
+          <p><strong>Einschalten:</strong> Suche bei Google und tippe auf den Tab „KI-Modus“, öffne google.com/ai oder nutze den Button in der Google App. Du brauchst kein Abo. Frühere Experimente über Search Labs sind nicht mehr nötig.</p>
+          <p><strong>Ausweichen:</strong> Ganz abschalten lässt sich der Tab nicht, aber du musst ihn nicht benutzen. Wer auch die AI Overviews über den normalen Ergebnissen vermeiden will, kann den Tab „Web“ nutzen, der nur klassische Links zeigt, oder in der URL den Parameter <code>udm=14</code> anhängen. Für die Standardsuche im Browser lässt sich dieser Parameter als eigene Suchmaschine hinterlegen.</p>
+
+          <h2 id="website">Was das für deine Website bedeutet</h2>
+          <p>Google hat dazu eine eigene Seite für Entwickler veröffentlicht, <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">„Optimizing your website for generative AI features“</a>. Die wichtigsten Aussagen, weil sie mit vielen Mythen aufräumen:</p>
+          <ul>
+            <li><strong>Kein Sondermarkup.</strong> Du brauchst keine neuen Dateien, kein KI-Markup und kein Markdown, um in KI-Funktionen zu erscheinen. Auch eine <a href="/glossar/llms-txt/">llms.txt</a> wird von der Google-Suche nicht genutzt; für andere KI-Systeme kann sie trotzdem sinnvoll sein.</li>
+            <li><strong>Strukturierte Daten sind nicht Pflicht</strong>, aber weiterhin hilfreich, damit Google Seiten eindeutig versteht. Für Produkte und lokale Unternehmen verweist Google ausdrücklich auf Merchant Center und Unternehmensprofil.</li>
+            <li><strong>Voraussetzungen:</strong> Die Seite muss indexiert sein, mit Snippet angezeigt werden dürfen und in der Search Console für generative KI-Funktionen zugelassen sein. Wer KI-Crawler oder Snippets blockiert, kommt nicht vor.</li>
+            <li><strong>SEO bleibt SEO.</strong> Google beantwortet die Frage „Brauche ich jetzt AEO oder GEO?“ mit einem knappen „that's still SEO“. Die Signale sind dieselben: Relevanz, Qualität, Erfahrung, saubere Technik. Den Unterschied zwischen beiden Welten erkläre ich in <a href="/blog/geo-vs-seo/">GEO vs. SEO</a>.</li>
+          </ul>
+          <p>Aus der Praxis ergänze ich vier Punkte, die über Googles Minimalliste hinausgehen:</p>
+          <ol>
+            <li><strong>Teilfragen direkt beantworten.</strong> Jede Zwischenüberschrift als Frage, darunter die Antwort in zwei bis vier Sätzen mit Zahl, Beispiel oder Quelle. Fließtext mit Marketing-Adjektiven wird nicht zitiert.</li>
+            <li><strong>Entität klären.</strong> Wer du bist, wo du sitzt, was du anbietest, welche Bewertungen du hast, konsistent auf Website, Unternehmensprofil und Verzeichnissen. Der KI-Modus greift bei lokalen Fragen direkt auf Unternehmensprofile zu.</li>
+            <li><strong>Drittquellen mitdenken.</strong> Antworten stützen sich oft auf Vergleichsseiten, Verzeichnisse, Foren und Fachartikel. Wer nur auf der eigenen Website existiert, taucht seltener auf. Mehr dazu unter <a href="/blog/seo-everywhere/">SEO Everywhere</a>.</li>
+            <li><strong>Messen statt vermuten.</strong> Siehe nächster Abschnitt.</li>
+          </ol>
+
+          <h2 id="messen">KI-Modus in der Search Console messen</h2>
+          <p>Die Google Search Console hat einen eigenen Bericht <strong>„Generative KI“</strong> unter „Leistung“. Er zeigt, wie oft Links zu deiner Website in AI Overviews und im KI-Modus erschienen sind (Impressionen) und wie oft darauf geklickt wurde (Klicks), aufgeschlüsselt nach Seite, Land, Gerät und Tag. Suchanfragen werden in diesem Bericht nicht ausgewiesen. In meiner eigenen Console standen für die letzten 28 Tage 2.230 Impressionen und 12 Klicks aus KI-Funktionen, eine CTR von 0,5 Prozent, mit einem Ratgeber-Artikel als stärkster Seite. Das ist typisch: viele Sichtkontakte, wenige Klicks, und die Klicks landen auf Seiten, die eine konkrete Frage beantworten.</p>
+          <p>In Google Analytics 4 kommen Besuche aus dem KI-Modus als normaler Google-Traffic an; eine Trennung ist dort nicht möglich. Besuche aus ChatGPT, Perplexity und Co. lassen sich dagegen über eine eigene Kanalgruppe erfassen. Wie das geht und welche Tools Nennungen in KI-Antworten messen, steht im Vergleich der <a href="/blog/geo-tools/">GEO-Tools</a>.</p>
+
+          <h2 id="vergleich">KI-Modus, AI Overviews, Gemini und ChatGPT: der Unterschied</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Funktion</th><th>Wo</th><th>Wann sie erscheint</th><th>Quellen</th><th>Für Websites</th></tr></thead>
+              <tbody>
+                <tr><td><strong>AI Overviews</strong></td><td>über den normalen Google-Ergebnissen</td><td>automatisch bei vielen Fragen</td><td>Links in der Übersicht</td><td>Impressionen oft hoch, Klicks sinken</td></tr>
+                <tr><td><strong>KI-Modus</strong></td><td>eigener Tab in der Google-Suche</td><td>nur wenn der Nutzer ihn wählt</td><td>Links in der Antwort, Nachfragen möglich</td><td>Query Fan-out, Teilfragen zählen</td></tr>
+                <tr><td><strong>Gemini App</strong></td><td>eigene App und Website</td><td>als Assistent, mit Suchzugriff</td><td>teils verlinkt</td><td>ähnliche Quellenlogik wie KI-Modus</td></tr>
+                <tr><td><strong>ChatGPT Search</strong></td><td>in ChatGPT</td><td>wenn ChatGPT sucht</td><td>Quellen-Seitenleiste</td><td>eigene Crawler, Bing-nahe Daten, Verlagspartner</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Einen breiteren Vergleich der Anbieter, inklusive Perplexity, Copilot, Brave, Kagi, DuckDuckGo und Ecosia, findest du im Artikel <a href="/blog/ki-suchmaschinen/">KI-Suchmaschinen im Vergleich</a>.</p>
+
+          <h2 id="fazit">Fazit</h2>
+          <p>Der KI-Modus ist seit über einem Jahr in Deutschland verfügbar und wird mit jedem Gemini-Update stärker. Er ersetzt die Suche nicht, aber er verändert, wofür Menschen die Google-Suche nutzen: für komplexe, lange Fragen. Für Websites heißt das weder Panik noch neues Markup, sondern konsequent das, was gute Inhalte immer ausgemacht hat: klare Antworten auf echte Fragen, erkennbare Expertise, saubere Technik und Präsenz dort, wo Google seine Quellen holt. Wenn du wissen willst, ob dein Unternehmen im KI-Modus und in ChatGPT genannt wird, prüfe ich das im Erstgespräch live, als <a href="/geo-freelancer/">GEO Freelancer</a> mit SEO-Fundament.</p>
+
+          <div class="author-box">
+            <img src="../../julian-deutsch-portrait-2.webp" alt="Julian Deutsch">
+            <div class="author-box-content">
+              <h4>Über den Autor</h4>
+              <h5>Julian Deutsch</h5>
+              <p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background. 10 Jahre Digital-Marketing, 1.500+ publizierte Artikel quer durch alle Branchen. <a href="/ueber-mich/">Mehr über mich →</a></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="article-aside">
+          <div class="article-aside-card">
+            <h4>Verwandte Begriffe</h4>
+            <ul>
+              <li><a href="/glossar/ai-overviews/">AI Overviews</a></li>
+              <li><a href="/glossar/geo/">GEO</a></li>
+              <li><a href="/glossar/llm/">LLM</a></li>
+              <li><a href="/glossar/llms-txt/">llms.txt</a></li>
+              <li><a href="/glossar/google-search-console/">Google Search Console</a></li>
+            </ul>
+          </div>
+          <div class="article-aside-card">
+            <h4>Service</h4>
+            <ul>
+              <li><a href="/geo-freelancer/">GEO Freelancer</a></li>
+              <li><a href="/seo-freelancer/">SEO Freelancer buchen</a></li>
+              <li><a href="/seo-beratung/">SEO Beratung</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">FAQ</span>
+        <h2>Häufige Fragen zum Google KI-Modus</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary class="faq-question">Was ist der Google KI-Modus?</summary><div class="faq-answer"><p>Der KI-Modus ist ein Tab in der Google-Suche, der statt einer Linkliste eine zusammengesetzte Antwort liefert. Er zerlegt die Frage in Teilfragen, sucht dafür parallel im Google-Index und in weiteren Datenquellen und formuliert mit einem Gemini-Modell eine Antwort mit Quellenlinks. Nachfragen im selben Gespräch sind möglich.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Seit wann gibt es den KI-Modus in Deutschland?</summary><div class="faq-answer"><p>Seit dem 8. Oktober 2025. Google hat ihn an diesem Tag in Deutschland, Österreich und der Schweiz freigeschaltet, als Teil einer Ausweitung auf 36 neue Sprachen und mehr als 40 Länder. In den USA gibt es ihn seit Mai 2025.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Ist der KI-Modus kostenlos?</summary><div class="faq-answer"><p>Ja. Der KI-Modus mit Gemini 4 Hydrogen ist für alle Nutzer ohne Abo verfügbar. Abonnenten von Google AI Pro und Ultra können zusätzlich auf stärkere Modelle wie Gemini 4 Neon und Carbon umschalten, mit Tageslimits.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Kann ich den KI-Modus abschalten?</summary><div class="faq-answer"><p>Den Tab selbst nicht, aber du musst ihn nicht benutzen; die klassische Suche bleibt Standard. Wer auch die AI Overviews vermeiden will, nutzt den Tab „Web“ oder den URL-Parameter udm=14, der nur klassische Links zeigt.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Wie kommt meine Website in den KI-Modus?</summary><div class="faq-answer"><p>Es gibt kein spezielles Markup. Die Seite muss indexiert sein, als Snippet angezeigt werden dürfen und in der Search Console für generative KI-Funktionen zugelassen sein. Darüber hinaus zählen klare Antworten auf Teilfragen, eine eindeutige Unternehmensentität, strukturierte Daten und Präsenz auf Quellen, die Google zitiert.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Wie messe ich Besuche aus dem KI-Modus?</summary><div class="faq-answer"><p>In der Google Search Console unter Leistung im Bericht „Generative KI“. Er zeigt Impressionen und Klicks aus AI Overviews und KI-Modus nach Seite, Land, Gerät und Tag, aber keine Suchanfragen. In Google Analytics 4 lässt sich KI-Modus-Traffic nicht von normalem Google-Traffic trennen.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-articles">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Weiterlesen</span>
+        <h2>Mehr zur KI-Suche</h2>
+      </div>
+      <div class="related-articles-grid">
+        <a href="/blog/google-io-2026-ki-suche/" class="related-article-card"><span class="insight-tag">KI &amp; GEO</span><h3>Google I/O 2026: Die Such-Revolution kommt leise</h3><p>AI Mode als Standard, Information Agents, generative UI – und was das für SEO heißt.</p></a>
+        <a href="/blog/query-fan-out-analyse/" class="related-article-card"><span class="insight-tag">KI &amp; GEO</span><h3>Query Fan-Out-Analyse</h3><p>Wie KI-Suche Anfragen zerlegt und Quellen auswählt, mit Vorgehen für eigene Inhalte.</p></a>
+        <a href="/blog/was-ist-geo/" class="related-article-card"><span class="insight-tag">KI &amp; GEO</span><h3>Was ist GEO?</h3><p>Generative Engine Optimization mit sieben Prinzipien für zitierfähige Inhalte.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Taucht dein Unternehmen im KI-Modus auf?</h2>
+      <p>Im kostenlosen Erstgespräch stelle ich deine fünf wichtigsten Kundenfragen live im KI-Modus, in ChatGPT und Perplexity. Du siehst sofort, wer genannt wird.</p>
+      <div class="cta-banner-buttons">
+        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
+        <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="logo" style="color:#fff;">Julian Deutsch</a><p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background – für Unternehmen, die mit starkem Content und modernen Prozessen sichtbarer werden wollen.</p></div>
+        <div class="footer-col"><h4>Leistungen</h4><a href="/seo-freelancer/">SEO Freelancer</a><a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a><a href="/seo-berater/">SEO-Berater</a><a href="/seo-beratung/">SEO Beratung</a><a href="/seo-experte/">SEO Experte</a><a href="/seo-texte/">SEO Texte</a><a href="/seo-copywriting/">SEO Copywriting</a><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a><a href="/local-seo-essen/">Local SEO Essen</a></div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+        <div class="footer-col"><h4>Mehr</h4><a href="/ueber-mich/">Über mich</a><a href="/blog/">Blog</a><a href="/glossar/">Glossar</a><a href="/tools/">Tools</a><a href="/kontakt/">Kontakt</a></div>
+        <div class="footer-col"><h4>Kontakt</h4><a href="mailto:kontakt@juliandeutsch.de">kontakt@juliandeutsch.de</a><a href="tel:+491736133430">+49 (0) 173 6133430</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Julian Deutsch. Alle Rechte vorbehalten.</span><div class="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="#" data-consent-open>Cookie-Einstellungen</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 10); });
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      document.body.classList.toggle('nav-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+      const spans = navToggle.querySelectorAll('span');
+      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      spans[1].style.opacity = isOpen ? '0' : '';
+      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-mobile a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        document.body.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        const spans = navToggle.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>

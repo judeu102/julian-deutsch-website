@@ -92,6 +92,9 @@
 - https://juliandeutsch.de/tools/serp-snippet-vorschau/ – SERP-Snippet-Vorschau: Title und Meta-Description mit Pixelmessung testen
 - https://juliandeutsch.de/blog/seo-texte-schreiben/ – SEO-Texte schreiben: Anleitung in neun Schritten mit Checkliste
 - https://juliandeutsch.de/blog/aida-formel/ – AIDA-Formel und Copywriting-Formeln (PAS, BAB, 4P, FAB) mit Beispielen
+- https://juliandeutsch.de/blog/google-core-update-dezember-2026/ – Google Core Update Dezember 2026: Vorankündigung (24.11.), Spam-Update 8.–9.12., Schwankungen, Vorbereitung auf lange Fragen und Personalisierung (laufend aktualisiert)
+- https://juliandeutsch.de/blog/google-ki-modus/ – Google KI-Modus (AI Mode) erklärt: seit 8.10.2025 in DACH, Query Fan-out, Gemini 4, Personalisierung, Search-Console-Messung, Anforderungen an Websites
+- https://juliandeutsch.de/blog/ki-suchmaschinen/ – KI-Suchmaschinen 2026 im Vergleich: Google KI-Modus, ChatGPT Search, Perplexity, Copilot, Brave, Kagi, DuckDuckGo, Ecosia
 - https://juliandeutsch.de/blog/ki-automatisierung-handwerk/ – KI im Handwerk: 7 n8n-Automatisierungen für Betriebe (Anfragen, Termine, Fotos, Rechnungen, Bewertungen), Datenschutz, Einstiegsplan
 - https://juliandeutsch.de/blog/ki-automatisierung-kanzlei/ – KI für Anwälte: Kanzlei-Automatisierung mit n8n, Zonen-Modell für Verschwiegenheit, DSGVO und KI-Verordnung
 - https://juliandeutsch.de/blog/google-core-update-november-2026/ – Google Core Update November 2026 (10.–24.11.): Ranking-Systeme erklärt, Analyse in der Search Console, Szenarien, Ausblick Dezember-Update
