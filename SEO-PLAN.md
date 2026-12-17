@@ -423,6 +423,12 @@ Die Seite muss drei Dinge gleichzeitig leisten:
 - **Pipeline (priorisiert):** 1) SEO-Software-Vergleich (849 Impr. Pos. 30, Kannibalisierung mit /blog/seo-tools/ prüfen) 2) Lokales SEO Anleitung (1.350/Mo, Glossar rankt Pos. 16) 3) Seobility im Test (7.350/Mo, Marken-Keyword) 4) Onpage-Optimierung Checkliste (1.700/Mo) 5) SEO-Analyse / SEO-Check Anleitung (1.850 + 4.700/Mo, Tool-SERP) 6) Core-Update-Dezember-Artikel beim Start aktualisieren 7) CTR-Fix /blog/seo-tools/ Title.
 - **Video-Skript GEO** zurückgestellt (Stand und Skript im Chatverlauf vom 10.12.).
 
+### Nachtrag 17.12.2026
+- **Dezember-Core-Update:** Laut Google Search Status Dashboard am 2.12. gestartet, erst am 16.12. nachträglich bestätigt, Rollout bis zu 3 Wochen, Stand 17.12. **nicht abgeschlossen**. /blog/google-core-update-dezember-2026/ komplett überarbeitet (sauberer Vergleichszeitraum 25.11.–1.12.). To-do: Artikel aktualisieren, sobald Google den Abschluss meldet.
+- **Neu veröffentlicht:** /blog/google-core-update-januar-2027/ (am 16.12. vorangekündigt, Fokus Aktualität; beim Start aktualisieren), /blog/search-console-bots/ (eigener 92k-Impressionen-Fall, passt zum LinkedIn-Post), /blog/digitalisierung-handwerk/ („digitalisierung handwerk“ 550/Mo, E-Rechnung ab 1.1.2027, animierte SVG-Grafik), /blog/onpage-optimierung/ („onpage optimierung“ 1.700/Mo).
+- **Bilder:** Hero-Illustrationen ab jetzt als selbst gezeichnete SVG (per Chrome headless gerendert), kein Higgsfield nötig.
+- **Pipeline unverändert:** SEO-Software-Vergleich, Lokales SEO Anleitung, Seobility im Test; dazu Handwerkersoftware-Überblick (1.550/Mo) als möglicher nächster Handwerk-Artikel.
+
 ## Anhang: Begleitdokumente
 
 - **`CLAUDE.md`** – Implementierungsanweisungen für Claude Code (Sitestruktur, Meta-Tags, Schema, Komponenten, Performance-Regeln).

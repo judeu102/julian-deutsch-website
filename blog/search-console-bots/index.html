@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Search Console: Bot-Klicks und Bot-Impressionen erkennen</title>
+  <meta name="description" content="92.000 Impressionen, 19 Klicks: Wie Bots Search-Console-Daten verzerren, was Google dazu sagt und wie du deine Zahlen in zehn Minuten prüfst.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Julian Deutsch">
+  <link rel="canonical" href="https://juliandeutsch.de/blog/search-console-bots/">
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0B1D3A">
+  <meta property="og:title" content="Bot-Klicks und Bot-Impressionen in der Search Console: Warum 92.000 Impressionen nur 19 Klicks brachten">
+  <meta property="og:description" content="92.000 Impressionen, 19 Klicks: Wie Bots Search-Console-Daten verzerren, was Google dazu sagt und wie du deine Zahlen in zehn Minuten prüfst.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliandeutsch.de/blog/search-console-bots/">
+  <meta property="og:image" content="https://juliandeutsch.de/img/search-console-bots-impressionen-og.jpg">
+  <meta property="og:locale" content="de_DE">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:author" content="Julian Deutsch">
+  <meta property="article:section" content="Search Console">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=20261204-ki">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bot-Klicks und Bot-Impressionen in der Search Console: Warum 92.000 Impressionen nur 19 Klicks brachten",
+  "description": "92.000 Impressionen, 19 Klicks: Wie Bots Search-Console-Daten verzerren, was Google dazu sagt und wie du deine Zahlen in zehn Minuten prüfst.",
+  "image": "https://juliandeutsch.de/img/search-console-bots-impressionen-og.jpg",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de/ueber-mich/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://juliandeutsch.de/blog/search-console-bots/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://juliandeutsch.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://juliandeutsch.de/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bots in der Search Console",
+      "item": "https://juliandeutsch.de/blog/search-console-bots/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Zählt die Google Search Console Bots mit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google äußert sich in den Hilfeseiten zu Impressionen, Klicks und Datenabweichungen nicht zu Bots oder automatisierten Abfragen. Einzelne Auswertungen, darunter meine eigene und die von Morningscore, zeigen Daten, die mit menschlicher Nachfrage nicht vereinbar sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Woran erkenne ich Bot-Impressionen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An der Kombination aus sehr vielen Impressionen bei null Klicks, einem Desktop-Anteil von fast 100 Prozent, mehr Impressionen als Suchvolumen und einem Verlauf, der abrupt beginnt. In meinem Fall kamen 61.337 von 61.384 Impressionen vom Computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Woran erkenne ich Bot-Klicks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Am Abgleich mit der Webanalyse. Wenn die Search Console für eine Seite ein Vielfaches der Klicks zeigt, die als Besuche aus der Google-Suche ankommen, und die Klicks in Schüben mit Nulltagen auftreten, sind sie verdächtig."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Schaden Bot-Impressionen meinem Ranking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dafür gibt es keinen Beleg. Sie verzerren aber Kennzahlen: Die Klickrate der Website sinkt rechnerisch, die durchschnittliche Position verschiebt sich, und Auswertungen werden falsch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich Bots in der Search Console herausfiltern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Einen Schalter gibt es nicht. Du kannst auffällige Suchanfragen im Leistungsbericht mit dem Filter „Suchanfrage enthält nicht“ ausschließen und in eigenen Auswertungen eine Ausschlussliste führen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was zählt Google als Impression?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Laut Google zählt eine Impression, sobald ein Link auf der aktuellen Ergebnisseite erscheint, auch wenn niemand bis dorthin scrollt. Ausnahmen gibt es unter anderem für Karussells und die Bildersuche."
+      }
+    }
+  ]
+}
+  </script>
+  <script>
+    // GitHub-Pages Path-Rewriter: macht /foo/ zu /julian-deutsch-website/foo/
+    // Aktiviert sich NUR auf judeu102.github.io – bei localhost und custom domain passiert nichts
+    (function(){
+      if (location.hostname !== 'judeu102.github.io') return;
+      var base = '/julian-deutsch-website';
+      function fix(){
+        document.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach(function(a){
+          var h = a.getAttribute('href');
+          if (h && !h.startsWith(base + '/') && h !== base) a.setAttribute('href', base + h);
+        });
+        document.querySelectorAll('img[src^="/"]:not([src^="//"]), link[href^="/"]:not([href^="//"])').forEach(function(el){
+          var attr = el.hasAttribute('src') ? 'src' : 'href';
+          var v = el.getAttribute(attr);
+          if (v && !v.startsWith(base + '/') && v !== base) el.setAttribute(attr, base + v);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+      else fix();
+    })();
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <a href="/" class="logo">Julian Deutsch</a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Leistungen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu">
+              <a href="/seo-freelancer/">SEO Freelancer</a>
+              <a href="/seo-freelancer-essen/">SEO Freelancer Essen</a>
+              <a href="/seo-copywriting/">SEO Copywriting</a>
+              <a href="/ki-seo-geo/">KI &amp; GEO</a>
+              <a href="/geo-freelancer/">GEO Freelancer</a>
+              <a href="/chatgpt-ads/">ChatGPT Ads</a>
+              <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+            </div>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Regionen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu"><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+          </li>
+          <li><a href="/ueber-mich/">Über mich</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/glossar/">Glossar</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+        <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="nav-mobile" id="navMobile">
+      <details class="nav-mobile-group">
+        <summary>Leistungen</summary>
+        <a href="/seo-freelancer/">SEO Freelancer</a>
+        <a href="/seo-berater/">SEO-Berater</a>
+        <a href="/seo-beratung/">SEO Beratung</a>
+        <a href="/seo-experte/">SEO Experte</a>
+        <a href="/seo-texte/">SEO Texte</a>
+        <a href="/seo-copywriting/">SEO Copywriting</a>
+        <a href="/freelancer-suchmaschinenoptimierung/">Suchmaschinenoptimierung</a>
+        <a href="/ki-seo-geo/">KI &amp; GEO</a>
+        <a href="/geo-freelancer/">GEO Freelancer</a>
+        <a href="/chatgpt-ads/">ChatGPT Ads</a>
+        <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+      </details>
+      <details class="nav-mobile-group">
+        <summary>Regionen</summary>
+        <a href="/seo-freelancer-essen/">SEO Essen</a>
+        <a href="/local-seo-essen/">Local SEO Essen</a>
+        <a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a>
+        <a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a>
+        <a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a>
+        <a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a>
+      </details>
+      <a href="/ueber-mich/">Über mich</a>
+      <a href="/referenzen/">Referenzen</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossar/">Glossar</a>
+      <a href="/tools/">Tools</a>
+      <a href="/kontakt/">Kontakt</a>
+      <a href="/kontakt/" class="btn btn-primary" style="margin-top:16px;text-align:center;">Projekt besprechen</a>
+    </div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="/">Start</a><span class="breadcrumb-sep">/</span><a href="/blog/">Blog</a><span class="breadcrumb-sep">/</span><span>Bots in der Search Console</span>
+    </div>
+  </div>
+
+  <section class="article-hero hero-visual">
+    <div class="hero-media">
+      <img class="hero-media-img" src="../../img/search-console-bots-impressionen-1600.webp" srcset="../../img/search-console-bots-impressionen-800.webp 800w, ../../img/search-console-bots-impressionen-1600.webp 1600w" sizes="100vw" width="1600" height="914" alt="Illustration: ein hoher blauer Balken neben einem winzigen Strich, darüber eine Lupe, die kleine Roboter-Symbole statt Menschen zeigt" loading="eager" fetchpriority="high" decoding="async">
+      <span class="hero-ai">KI-generierte Illustration</span>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="kicker">Blog · Search Console</span>
+        <h1>Bot-Klicks und Bot-Impressionen in der Search Console: Warum 92.000 Impressionen nur 19 Klicks brachten</h1>
+        <div class="article-meta">
+          <span class="article-category">Search Console</span>
+          <span>Veröffentlicht: 17. Dezember 2026</span>
+          <span class="article-meta-sep">·</span>
+          <span>9 min Lesezeit</span>
+          <span class="article-meta-sep">·</span>
+          <span>von Julian Deutsch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-detail">
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-content">
+          <p>92.000 Impressionen, 19 Klicks: So stand mein Artikel über SEO-Tools Mitte Dezember 2026 in der Google Search Console. Ich habe mich zuerst über die Reichweite gefreut und dann nachgesehen, woher sie kommt. Zwei Drittel stammten aus einer einzigen Suchanfrage, die es in dieser Menge nicht gibt. In denselben Wochen häufen sich Berichte, dass die Search Console auch Klicks zählt, die nie auf einer Website angekommen sind. Dieser Artikel zeigt meinen Fall mit allen Zahlen, was Google offiziell dazu sagt und nicht sagt, und wie du in zehn Minuten prüfst, ob deine eigenen Daten betroffen sind.</p>
+          <div class="article-keyfacts">
+            <h4>Das Wichtigste in 30 Sekunden</h4>
+            <ul>
+              <li><strong>Mein Fall:</strong> 61.384 Impressionen für „best seo tool“ in 28 Tagen, bei rund 40 Suchen pro Monat laut Sistrix, null Klicks</li>
+              <li><strong>Auffällig:</strong> 61.337 Impressionen vom Computer, 47 vom Handy</li>
+              <li><strong>Fremder Fall:</strong> Morningscore meldet 2.106 Klicks in der Search Console gegen 95 Besuche in der Webanalyse</li>
+              <li><strong>Google:</strong> In den Hilfeseiten zu Impressionen, Klicks und Datenabweichungen steht nichts zu Bots</li>
+              <li><strong>Prüfung:</strong> Geräte-Aufteilung, Suchvolumen, Verlauf, Abgleich mit der Webanalyse</li>
+            </ul>
+          </div>
+
+          <div class="article-toc">
+            <h4>Inhalt</h4>
+            <ol>
+              <li><a href="#fall">Mein Fall mit allen Zahlen</a></li>
+              <li><a href="#klicks">Bot-Klicks bei Morningscore</a></li>
+              <li><a href="#google">Was Google sagt und was nicht</a></li>
+              <li><a href="#pruefen">So prüfst du deine Daten</a></li>
+              <li><a href="#reporting">Folgen für Reporting</a></li>
+              <li><a href="#grenzen">Was ich nicht weiß</a></li>
+              <li><a href="#fazit">Fazit</a></li>
+            </ol>
+          </div>
+          <h2 id="fall">Mein Fall: Woher 92.000 Impressionen wirklich kamen</h2>
+          <p>Die Seite ist mein Vergleichsartikel <a href="/blog/seo-tools/">Beste SEO-Tools 2026</a>. Zeitraum: 28 Tage bis zum 13. Dezember 2026, Suchtyp Web. Die Search Console zeigt 19 Klicks, 92.000 Impressionen und eine durchschnittliche Position von 15,4. Sortiert nach Impressionen sieht die Liste der Suchanfragen so aus:</p>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Suchanfrage</th><th>Klicks</th><th>Impressionen</th><th>Position</th></tr></thead>
+            <tbody>
+              <tr><td><strong>best seo tool</strong></td><td>0</td><td><strong>61.384</strong></td><td>6,0</td></tr>
+              <tr><td>seo tools</td><td>1</td><td>2.477</td><td>22,4</td></tr>
+              <tr><td>seo tool</td><td>2</td><td>1.184</td><td>33,9</td></tr>
+              <tr><td>seo software</td><td>0</td><td>849</td><td>30,6</td></tr>
+              <tr><td>beste seo tools</td><td>0</td><td>513</td><td>29,6</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Eine englische Suchanfrage liefert zwei Drittel aller Impressionen einer deutschen Seite, auf Position 6, ohne einen einzigen Klick. Drei Dinge passen dabei nicht zusammen:</p>
+          <ol>
+            <li><strong>Die Nachfrage existiert nicht.</strong> Sistrix schätzt für „best seo tool“ in Deutschland rund 40 Suchen im Monat. In der Search Console stehen 61.384 Impressionen in 28 Tagen, 61.380 davon aus Deutschland. Das ist gut 1.500-mal so viel.</li>
+            <li><strong>Die Geräte-Aufteilung ist unmenschlich.</strong> 61.337 Impressionen kamen vom Computer, 47 vom Handy. Das sind 0,08 Prozent mobil. Bei den übrigen Suchanfragen derselben Seite liegt der mobile Anteil bei rund 22 Prozent.</li>
+            <li><strong>Der Verlauf hat keinen Anlass.</strong> In der Drei-Monats-Ansicht gibt es die Anfrage bis Anfang November praktisch nicht. Um den 10. November setzt sie ein, erreicht um den 26. November ihre Spitze und fällt bis zum 10. Dezember auf 65 Impressionen am Tag, bevor sie wieder steigt.</li>
+          </ol>
+<figure class="article-figure">
+  <div class="figure-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="svgb1" font-family="Inter, Arial, sans-serif">
+  <title id="svgb1">Balkendiagramm: Für die Suchanfrage best seo tool stehen 61.384 Impressionen in 28 Tagen einem geschätzten Suchvolumen von rund 40 Suchen pro Monat gegenüber; 61.337 Impressionen kamen vom Computer, 47 vom Handy</title>
+  <rect width="960" height="380" rx="18" fill="#F4EFE6"/>
+  <text x="32" y="40" font-size="18" font-weight="700" fill="#0B1D3A">Eine Suchanfrage, drei Zahlen, die nicht zusammenpassen</text>
+  <text x="32" y="62" font-size="12" fill="#55607a">„best seo tool“, Deutschland, 28 Tage bis 13.12.2026. Quellen: Google Search Console (eigene Daten), Sistrix</text>
+  <g font-size="13" fill="#0B1D3A">
+    <text x="32" y="112" font-weight="700">Impressionen in der Search Console</text>
+    <rect x="32" y="122" width="860" height="34" rx="6" fill="#1E40AF"/>
+    <text x="44" y="144" fill="#fff" font-weight="700">61.384</text>
+    <text x="32" y="192" font-weight="700">Geschätztes Suchvolumen pro Monat (Sistrix)</text>
+    <rect x="32" y="202" width="3" height="34" rx="1.5" fill="#0B1D3A"/>
+    <text x="46" y="224" font-weight="700">rund 40</text>
+    <text x="32" y="272" font-weight="700">Impressionen nach Gerät</text>
+    <rect x="32" y="282" width="859" height="34" rx="6" fill="#1E40AF"/>
+    <text x="44" y="304" fill="#fff" font-weight="700">Computer 61.337</text>
+    <rect x="32" y="326" width="3" height="26" rx="1.5" fill="#0B1D3A"/>
+    <text x="46" y="344" font-weight="700">Handy 47</text>
+  </g>
+</svg>
+  </div>
+  <figcaption>Die Balken sind maßstabsgetreu. 40 Suchen im Monat können keine 61.000 Impressionen erzeugen, und echte Nachfrage kommt nicht zu 99,9 Prozent vom Desktop.</figcaption>
+</figure>
+          <p>Zur Ehrlichkeit gehört: Ich habe den Artikel am 16. und 25. November ausgebaut. Das erklärt, warum er für die Anfrage auf Position 6 steht; ein Ranking ist real. Es erklärt nicht, warum für ein 40er-Keyword plötzlich Zehntausende Abfragen eintreffen, fast ausschließlich vom Desktop. Mein Schluss: Das sind sehr wahrscheinlich automatisierte Abfragen. Wer sie schickt, kann ich nicht belegen. Infrage kommen Rank-Tracker, Scraper und KI-Agenten, die Suchergebnisse abrufen. Die Search Console verrät es nicht.</p>
+          <p>Rechne ich diese eine Anfrage heraus, bleiben rund 30.600 Impressionen und dieselben 19 Klicks. Das ist immer noch wenig, aber es ist ein echtes Problem mit einer echten Ursache: Position 22 bis 34 für „seo tools“ und „seo tool“. Daran lässt sich arbeiten. An 61.000 Phantom-Impressionen nicht.</p>
+
+          <h2 id="klicks">Der andere Fall: Bot-Klicks bei Morningscore</h2>
+          <p>Der dänische Tool-Anbieter Morningscore hat im Dezember 2026 eine <a href="https://morningscore.io/google-search-console-has-been-counting-bot-clicks-since-october-31-2026/" target="_blank" rel="noopener">Auswertung der eigenen Website</a> veröffentlicht; Search Engine Roundtable und im deutschsprachigen Raum SEO Südwest haben darüber berichtet. Die Kernzahlen nach Angaben von Morningscore: Auf einer Gruppe von 28 Seiten zählte die Search Console 2.106 Klicks, die Webanalyse im selben Zeitraum 95 Besuche aus der Google-Suche. Auf den übrigen Seiten stimmen beide Quellen nahezu überein. Der Sprung begann laut Morningscore am 31. Oktober 2026, ohne Ranking-Änderung.</p>
+          <p>Betroffen waren dort Vergleichsseiten zu Wettbewerbern, Seiten mit kostenlosen Tools und Kursseiten. Auffälligkeiten wie eine zweistellige Klickrate auf Position 44 kommen in normaler Nutzung nicht vor. Google hat sich dazu nach meinem Stand nicht geäußert. Ich habe die Zahlen nicht selbst geprüft; sie stammen aus einer Auswertung eines einzelnen Unternehmens.</p>
+          <p>Zwei Parallelen zu meinem Fall fallen auf: der Zeitraum, Ende Oktober bis November, und die Art der Seite. Auch bei mir ist es eine Vergleichsseite für SEO-Tools. Der Unterschied: Bei Morningscore sind es Klicks, bei mir Impressionen. Ob dieselbe Ursache dahintersteckt, ist offen.</p>
+
+          <h2 id="google">Was Google offiziell sagt und was nicht</h2>
+          <p>Ich habe die einschlägigen Hilfeseiten gelesen. Das steht drin:</p>
+          <ul>
+            <li><strong>Impression:</strong> Laut <a href="https://support.google.com/webmasters/answer/7042828" target="_blank" rel="noopener">Googles Definition</a> zählt eine Impression, sobald ein Element auf der aktuellen Ergebnisseite erscheint, unabhängig davon, ob jemand bis dorthin scrollt. Ausnahmen gelten etwa für Karussells und die Bildersuche.</li>
+            <li><strong>Position:</strong> Gezählt wird die oberste Position eines Links zu deiner Seite, gemittelt über alle Abfragen. Position 6 bei 61.000 Impressionen heißt also: Bei all diesen Abfragen stand die Seite im Schnitt an sechster Stelle.</li>
+            <li><strong>Datenabweichungen:</strong> Die <a href="https://support.google.com/webmasters/answer/17010575" target="_blank" rel="noopener">Seite zu Abweichungen</a> nennt Datenschutz (seltene Suchanfragen werden ausgeblendet), das Limit von 1.000 Tabellenzeilen, Zeitzonen, Verarbeitungszeit und den Umstand, dass Analytics nur Besucher mit aktivem JavaScript erfasst.</li>
+            <li><strong>Datenanomalien:</strong> Die <a href="https://support.google.com/webmasters/answer/6211453" target="_blank" rel="noopener">Liste der Anomalien</a> führt einen Protokollfehler, durch den Impressionen vom 13. Mai 2025 bis 27. April 2026 nicht korrekt gemeldet wurden, sowie mehrere kürzere Fehler im Bericht zu generativer KI.</li>
+          </ul>
+          <p>Und das steht nicht drin: Auf keiner dieser Seiten kommen Bots, Scraper, Rank-Tracker oder automatisierte Abfragen vor. Google sagt weder, dass sie gefiltert werden, noch, dass sie mitgezählt werden. Für den Zeitraum ab November 2026 gibt es in der Anomalie-Liste keinen Eintrag, der meinen oder den Morningscore-Fall erklärt. Du musst also selbst prüfen.</p>
+
+          <h2 id="pruefen">So prüfst du deine Daten in zehn Minuten</h2>
+<figure class="article-figure">
+  <div class="figure-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="svgb2" font-family="Inter, Arial, sans-serif">
+  <title id="svgb2">Entscheidungsbaum mit vier Prüfungen, um automatisierte Abfragen in Search-Console-Daten zu erkennen</title>
+  <rect width="960" height="360" rx="18" fill="#F4EFE6"/>
+  <text x="32" y="40" font-size="18" font-weight="700" fill="#0B1D3A">Vier Prüfungen, zehn Minuten</text>
+  <g font-size="12" fill="#0B1D3A">
+    <rect x="32" y="70" width="210" height="250" rx="14" fill="#fff" stroke="#E8E2D6" stroke-width="2"/>
+    <circle cx="62" cy="102" r="16" fill="#1E40AF"/><text x="62" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">1</text>
+    <text x="88" y="107" font-weight="700" font-size="14">Geräte</text>
+    <text x="48" y="146">Reiter „Geräte“ öffnen.</text>
+    <text x="48" y="176" font-weight="700">Warnsignal:</text>
+    <text x="48" y="196">über 95 % Desktop</text>
+    <text x="48" y="216">bei einer Anfrage, die</text>
+    <text x="48" y="236">Menschen auch mobil</text>
+    <text x="48" y="256">stellen würden</text>
+    <rect x="258" y="70" width="210" height="250" rx="14" fill="#fff" stroke="#E8E2D6" stroke-width="2"/>
+    <circle cx="288" cy="102" r="16" fill="#1E40AF"/><text x="288" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">2</text>
+    <text x="314" y="107" font-weight="700" font-size="14">Suchvolumen</text>
+    <text x="274" y="146">Volumen im Keyword-</text>
+    <text x="274" y="166">Tool nachschlagen.</text>
+    <text x="274" y="196" font-weight="700">Warnsignal:</text>
+    <text x="274" y="216">mehr Impressionen,</text>
+    <text x="274" y="236">als es Suchen gibt</text>
+    <rect x="484" y="70" width="210" height="250" rx="14" fill="#fff" stroke="#E8E2D6" stroke-width="2"/>
+    <circle cx="514" cy="102" r="16" fill="#1E40AF"/><text x="514" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">3</text>
+    <text x="540" y="107" font-weight="700" font-size="14">Verlauf</text>
+    <text x="500" y="146">Zeitraum 3 Monate,</text>
+    <text x="500" y="166">täglich.</text>
+    <text x="500" y="196" font-weight="700">Warnsignal:</text>
+    <text x="500" y="216">Start aus dem Nichts,</text>
+    <text x="500" y="236">Schübe und Nulltage</text>
+    <text x="500" y="256">im Wechsel</text>
+    <rect x="710" y="70" width="218" height="250" rx="14" fill="#0B1D3A"/>
+    <circle cx="740" cy="102" r="16" fill="#fff"/><text x="740" y="107" text-anchor="middle" fill="#0B1D3A" font-weight="700" font-size="14">4</text>
+    <text x="766" y="107" font-weight="700" font-size="14" fill="#fff">Analytics</text>
+    <g fill="#fff"><text x="726" y="146">Klicks mit Sitzungen</text>
+    <text x="726" y="166">aus Google vergleichen.</text>
+    <text x="726" y="196" font-weight="700">Warnsignal:</text>
+    <text x="726" y="216">Klicks steigen,</text>
+    <text x="726" y="236">Besuche bleiben flach</text></g>
+  </g>
+</svg>
+  </div>
+  <figcaption>Ein einzelnes Signal beweist nichts. Treffen zwei oder drei zusammen, solltest du die betroffene Suchanfrage aus Auswertungen herausrechnen.</figcaption>
+</figure>
+          <ol>
+            <li><strong>Größte Impressions-Bringer finden.</strong> Search Console, Leistung, 28 Tage. Tabelle „Suchanfragen“ per Klick auf die Spaltenüberschrift nach Impressionen sortieren. Notiere jede Anfrage mit vielen Impressionen und null oder fast null Klicks.</li>
+            <li><strong>Geräte prüfen.</strong> Klick auf die Suchanfrage, sie wird als Filter gesetzt. Dann Reiter „Geräte“. Fast nur Computer ist das stärkste einzelne Signal.</li>
+            <li><strong>Länder prüfen.</strong> Reiter „Länder“. Passt die Sprache der Suchanfrage zum Land? Eine dänische Seite mit Klicks aus Spanien oder eine englische Anfrage zu 100 Prozent aus Deutschland sind Hinweise.</li>
+            <li><strong>Verlauf prüfen.</strong> Zeitraum auf drei Monate stellen. Echte Nachfrage wächst oder schwankt mit Wochentagen. Automatisierte Abfragen beginnen abrupt, kommen in Schüben und haben Nulltage.</li>
+            <li><strong>Suchvolumen gegenprüfen.</strong> Schlag die Anfrage in einem Keyword-Tool nach, kostenlos geht das im <a href="/blog/keyword-recherche/#schritt3">Google Keyword Planner</a>. Mehr Impressionen als Suchen gibt es nicht.</li>
+            <li><strong>Klicks mit der Webanalyse abgleichen.</strong> Vergleiche für die betroffene Seite Klicks in der Search Console mit Sitzungen aus der organischen Google-Suche. Kleine Abweichungen sind normal, weil Analytics erst nach Einwilligung und nur mit JavaScript misst. Ein Faktor zehn ist es nicht.</li>
+          </ol>
+          <p class="article-note">Welche Tools du dafür brauchst, ohne etwas zu bezahlen, steht im Artikel <a href="/blog/kostenlose-seo-tools/">Kostenlose SEO-Tools 2026</a>.</p>
+
+          <h2 id="reporting">Was das für Reporting und Entscheidungen heißt</h2>
+          <p>Die Search Console bleibt die beste Quelle dafür, bei welchen Suchanfragen Google deine Seiten ausspielt. Als Reichweiten-Messung taugt sie nur mit Kontrolle. Vier Konsequenzen:</p>
+          <ul>
+            <li><strong>Impressionen nie allein berichten.</strong> Eine Kurve „Sichtbarkeit +300 %“ kann aus einer einzigen Phantom-Anfrage bestehen. Zeig Klicks, Anfragen und, wenn möglich, Umsatz.</li>
+            <li><strong>Durchschnittswerte sind verzerrt.</strong> Meine Seite hatte laut Bericht Position 15,4. Ohne die auffällige Anfrage läge der Schnitt deutlich schlechter, weil 61.000 Impressionen auf Position 6 alles nach oben ziehen. Auch die Klickrate der gesamten Website sinkt rechnerisch, ohne dass sich etwas verschlechtert hat.</li>
+            <li><strong>Auffällige Anfragen herausfiltern.</strong> Im Leistungsbericht geht das mit dem Filter „Suchanfrage“, Option „Enthält nicht“. Für Auswertungen über die API oder Looker Studio lohnt sich eine Ausschlussliste.</li>
+            <li><strong>Update-Analysen absichern.</strong> Wer gerade die Wirkung des <a href="/blog/google-core-update-dezember-2026/">Dezember-Updates</a> beurteilt, sollte Impressionen und Positionen erst nach dieser Prüfung vergleichen. Sonst misst du Bots statt Rankings.</li>
+          </ul>
+
+          <h2 id="grenzen">Was ich nicht weiß</h2>
+          <p>Ich kann nicht belegen, wer die Abfragen für „best seo tool“ schickt und warum sie im November begannen. Ich kann nicht sagen, ob Google solche Abfragen grundsätzlich filtert und hier etwas durchgerutscht ist oder ob sie regulär mitgezählt werden. Und mein Fall ist eine einzelne Seite auf einer kleinen Website. Was ich zeigen kann: Die Zahlen sind mit menschlicher Nachfrage nicht vereinbar, und die Prüfung dauert zehn Minuten. Wenn du dabei etwas Ähnliches findest, schreib mir; mit mehr Fällen lässt sich das Muster besser eingrenzen.</p>
+
+          <h2 id="fazit">Fazit</h2>
+          <p>Große Zahlen in der Search Console sind erst dann eine gute Nachricht, wenn Geräte, Suchvolumen und Verlauf dazu passen. In meinem Fall waren zwei Drittel der Impressionen einer Seite nicht plausibel, und das eigentliche Problem, schwache Rankings für die wichtigen Begriffe, war dahinter versteckt. Wenn du deine Daten gemeinsam durchgehen willst, mache ich das als <a href="/seo-freelancer/">SEO Freelancer</a> oder in einer <a href="/seo-beratung/">SEO Beratung</a>.</p>
+
+          <div class="author-box">
+            <img src="../../julian-deutsch-portrait-2.webp" alt="Julian Deutsch">
+            <div class="author-box-content">
+              <h4>Über den Autor</h4>
+              <h5>Julian Deutsch</h5>
+              <p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background. 10 Jahre Digital-Marketing, 1.500+ publizierte Artikel quer durch alle Branchen. <a href="/ueber-mich/">Mehr über mich →</a></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="article-aside">
+          <div class="article-aside-card">
+            <h4>Verwandte Begriffe</h4>
+            <ul>
+              <li><a href="/glossar/google-search-console/">Google Search Console</a></li>
+              <li><a href="/glossar/serp/">SERP</a></li>
+              <li><a href="/glossar/keyword/">Keyword</a></li>
+              <li><a href="/glossar/crawling/">Crawling</a></li>
+              <li><a href="/glossar/seo-audit/">SEO Audit</a></li>
+            </ul>
+          </div>
+          <div class="article-aside-card">
+            <h4>Service</h4>
+            <ul>
+              <li><a href="/geo-freelancer/">GEO Freelancer</a></li>
+              <li><a href="/seo-freelancer/">SEO Freelancer buchen</a></li>
+              <li><a href="/seo-beratung/">SEO Beratung</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">FAQ</span>
+        <h2>Häufige Fragen zu Bots in der Search Console</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary class="faq-question">Zählt die Google Search Console Bots mit?</summary><div class="faq-answer"><p>Google äußert sich in den Hilfeseiten zu Impressionen, Klicks und Datenabweichungen nicht zu Bots oder automatisierten Abfragen. Einzelne Auswertungen, darunter meine eigene und die von Morningscore, zeigen Daten, die mit menschlicher Nachfrage nicht vereinbar sind.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Woran erkenne ich Bot-Impressionen?</summary><div class="faq-answer"><p>An der Kombination aus sehr vielen Impressionen bei null Klicks, einem Desktop-Anteil von fast 100 Prozent, mehr Impressionen als Suchvolumen und einem Verlauf, der abrupt beginnt. In meinem Fall kamen 61.337 von 61.384 Impressionen vom Computer.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Woran erkenne ich Bot-Klicks?</summary><div class="faq-answer"><p>Am Abgleich mit der Webanalyse. Wenn die Search Console für eine Seite ein Vielfaches der Klicks zeigt, die als Besuche aus der Google-Suche ankommen, und die Klicks in Schüben mit Nulltagen auftreten, sind sie verdächtig.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Schaden Bot-Impressionen meinem Ranking?</summary><div class="faq-answer"><p>Dafür gibt es keinen Beleg. Sie verzerren aber Kennzahlen: Die Klickrate der Website sinkt rechnerisch, die durchschnittliche Position verschiebt sich, und Auswertungen werden falsch.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Kann ich Bots in der Search Console herausfiltern?</summary><div class="faq-answer"><p>Einen Schalter gibt es nicht. Du kannst auffällige Suchanfragen im Leistungsbericht mit dem Filter „Suchanfrage enthält nicht“ ausschließen und in eigenen Auswertungen eine Ausschlussliste führen.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Was zählt Google als Impression?</summary><div class="faq-answer"><p>Laut Google zählt eine Impression, sobald ein Link auf der aktuellen Ergebnisseite erscheint, auch wenn niemand bis dorthin scrollt. Ausnahmen gibt es unter anderem für Karussells und die Bildersuche.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-articles">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Weiterlesen</span>
+        <h2>Weiterlesen zu Daten und Tools</h2>
+      </div>
+      <div class="related-articles-grid">
+        <a href="/blog/seo-tools/" class="related-article-card"><span class="insight-tag">Tools</span><h3>Beste SEO-Tools 2026</h3><p>Der Artikel, um den es hier geht: Vergleich mit deutschen und kostenlosen Tools.</p></a>
+        <a href="/blog/kostenlose-seo-tools/" class="related-article-card"><span class="insight-tag">Tools</span><h3>Kostenlose SEO-Tools 2026</h3><p>Zwölf Gratis-Tools mit echten Limits und ein Starter-Setup.</p></a>
+        <a href="/blog/google-core-update-dezember-2026/" class="related-article-card"><span class="insight-tag">Google-Updates</span><h3>Google Core Update Dezember 2026</h3><p>Warum du Update-Analysen gerade besonders vorsichtig lesen solltest.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Stimmen deine Search-Console-Zahlen?</h2>
+      <p>Im kostenlosen Erstgespräch gehen wir deine Daten gemeinsam durch und trennen echte Nachfrage von Rauschen.</p>
+      <div class="cta-banner-buttons">
+        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
+        <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="logo" style="color:#fff;">Julian Deutsch</a><p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background – für Unternehmen, die mit starkem Content und modernen Prozessen sichtbarer werden wollen.</p></div>
+        <div class="footer-col"><h4>Leistungen</h4><a href="/seo-freelancer/">SEO Freelancer</a><a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a><a href="/seo-berater/">SEO-Berater</a><a href="/seo-beratung/">SEO Beratung</a><a href="/seo-experte/">SEO Experte</a><a href="/seo-texte/">SEO Texte</a><a href="/seo-copywriting/">SEO Copywriting</a><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a><a href="/local-seo-essen/">Local SEO Essen</a></div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+        <div class="footer-col"><h4>Mehr</h4><a href="/ueber-mich/">Über mich</a><a href="/blog/">Blog</a><a href="/glossar/">Glossar</a><a href="/tools/">Tools</a><a href="/kontakt/">Kontakt</a></div>
+        <div class="footer-col"><h4>Kontakt</h4><a href="mailto:kontakt@juliandeutsch.de">kontakt@juliandeutsch.de</a><a href="tel:+491736133430">+49 (0) 173 6133430</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Julian Deutsch. Alle Rechte vorbehalten.</span><div class="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="#" data-consent-open>Cookie-Einstellungen</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 10); });
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      document.body.classList.toggle('nav-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+      const spans = navToggle.querySelectorAll('span');
+      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      spans[1].style.opacity = isOpen ? '0' : '';
+      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-mobile a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        document.body.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        const spans = navToggle.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>
