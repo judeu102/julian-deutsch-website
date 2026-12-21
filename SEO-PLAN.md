@@ -429,6 +429,9 @@ Die Seite muss drei Dinge gleichzeitig leisten:
 - **Bilder:** Hero-Illustrationen ab jetzt als selbst gezeichnete SVG (per Chrome headless gerendert), kein Higgsfield nötig.
 - **Pipeline unverändert:** SEO-Software-Vergleich, Lokales SEO Anleitung, Seobility im Test; dazu Handwerkersoftware-Überblick (1.550/Mo) als möglicher nächster Handwerk-Artikel.
 
+### Nachtrag 21.12.2026
+- **Neu veröffentlicht:** /blog/claude-opus-5-6/ (News zum Release am 21.12., Quelle Anthropic; „claude opus“ 1.400/Mo laut Sistrix). Bilder über Artlist. To-do: unabhängige Tests ergänzen, sobald verfügbar.
+
 ## Anhang: Begleitdokumente
 
 - **`CLAUDE.md`** – Implementierungsanweisungen für Claude Code (Sitestruktur, Meta-Tags, Schema, Komponenten, Performance-Regeln).

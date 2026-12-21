@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Claude Opus 5.6: Was das neue KI-Modell kann (Dez. 2026)</title>
+  <meta name="description" content="Claude Opus 5.6 ist da: Benchmarks gegen Opus 5.5, GPT und Gemini, Zugang, strengere Sperren und was sich für Websites, SEO und Abläufe ändert.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Julian Deutsch">
+  <link rel="canonical" href="https://juliandeutsch.de/blog/claude-opus-5-6/">
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0B1D3A">
+  <meta property="og:title" content="Claude Opus 5.6 ist da: Was das neue Modell kann und was es für Unternehmen ändert">
+  <meta property="og:description" content="Claude Opus 5.6 ist da: Benchmarks gegen Opus 5.5, GPT und Gemini, Zugang, strengere Sperren und was sich für Websites, SEO und Abläufe ändert.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliandeutsch.de/blog/claude-opus-5-6/">
+  <meta property="og:image" content="https://juliandeutsch.de/img/claude-opus-5-6-papier-og.jpg">
+  <meta property="og:locale" content="de_DE">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:author" content="Julian Deutsch">
+  <meta property="article:section" content="KI-News">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=20261204-ki">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Claude Opus 5.6 ist da: Was das neue Modell kann und was es für Unternehmen ändert",
+  "description": "Claude Opus 5.6 ist da: Benchmarks gegen Opus 5.5, GPT und Gemini, Zugang, strengere Sperren und was sich für Websites, SEO und Abläufe ändert.",
+  "image": "https://juliandeutsch.de/img/claude-opus-5-6-papier-og.jpg",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de/ueber-mich/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://juliandeutsch.de/blog/claude-opus-5-6/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://juliandeutsch.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://juliandeutsch.de/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Claude Opus 5.6",
+      "item": "https://juliandeutsch.de/blog/claude-opus-5-6/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wann ist Claude Opus 5.6 erschienen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Am 21. Dezember 2026, zusammen mit Claude Sonnet 5.6. Der Vorgänger Opus 5.5 kam im September 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Claude Opus 5.6 kostenlos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Opus 5.6 ist in den bezahlten Claude-Tarifen enthalten. Im kostenlosen Tarif ist Sonnet 5.6 das neue Standardmodell."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen Opus 5.6 und Sonnet 5.6?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Opus 5.6 ist das stärkere Modell für komplexe, lange Aufgaben. Sonnet 5.6 ist für Alltag und große Mengen gedacht und kostet über die API halb so viel pro Token."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Claude Opus 5.6 besser als GPT-6.3 Astra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Benchmark-Tabelle von Anthropic liegt Opus 5.6 in allen Tests vorn, in denen beide Modelle Werte haben, teils nur knapp. Die Tabelle stammt vom Hersteller. Entscheidend ist ein Test mit deinen eigenen Aufgaben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann Claude Opus 5.6 Bilder erstellen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht direkt. Opus 5.6 ist kein Bildmodell, kann aber Programmcode schreiben, der Grafiken, Animationen und kurze Videos erzeugt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist Opus 5.6 das stärkste Modell von Anthropic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In vielen Benchmarks liegt es vor Claude Fable 5.2. Für besonders anspruchsvolle technische Arbeit empfiehlt Anthropic in der Dokumentation weiterhin Fable 5.2."
+      }
+    }
+  ]
+}
+  </script>
+  <script>
+    // GitHub-Pages Path-Rewriter: macht /foo/ zu /julian-deutsch-website/foo/
+    // Aktiviert sich NUR auf judeu102.github.io – bei localhost und custom domain passiert nichts
+    (function(){
+      if (location.hostname !== 'judeu102.github.io') return;
+      var base = '/julian-deutsch-website';
+      function fix(){
+        document.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach(function(a){
+          var h = a.getAttribute('href');
+          if (h && !h.startsWith(base + '/') && h !== base) a.setAttribute('href', base + h);
+        });
+        document.querySelectorAll('img[src^="/"]:not([src^="//"]), link[href^="/"]:not([href^="//"])').forEach(function(el){
+          var attr = el.hasAttribute('src') ? 'src' : 'href';
+          var v = el.getAttribute(attr);
+          if (v && !v.startsWith(base + '/') && v !== base) el.setAttribute(attr, base + v);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+      else fix();
+    })();
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <a href="/" class="logo">Julian Deutsch</a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Leistungen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu">
+              <a href="/seo-freelancer/">SEO Freelancer</a>
+              <a href="/seo-freelancer-essen/">SEO Freelancer Essen</a>
+              <a href="/seo-copywriting/">SEO Copywriting</a>
+              <a href="/ki-seo-geo/">KI &amp; GEO</a>
+              <a href="/geo-freelancer/">GEO Freelancer</a>
+              <a href="/chatgpt-ads/">ChatGPT Ads</a>
+              <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+            </div>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Regionen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu"><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+          </li>
+          <li><a href="/ueber-mich/">Über mich</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/glossar/">Glossar</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+        <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="nav-mobile" id="navMobile">
+      <details class="nav-mobile-group">
+        <summary>Leistungen</summary>
+        <a href="/seo-freelancer/">SEO Freelancer</a>
+        <a href="/seo-berater/">SEO-Berater</a>
+        <a href="/seo-beratung/">SEO Beratung</a>
+        <a href="/seo-experte/">SEO Experte</a>
+        <a href="/seo-texte/">SEO Texte</a>
+        <a href="/seo-copywriting/">SEO Copywriting</a>
+        <a href="/freelancer-suchmaschinenoptimierung/">Suchmaschinenoptimierung</a>
+        <a href="/ki-seo-geo/">KI &amp; GEO</a>
+        <a href="/geo-freelancer/">GEO Freelancer</a>
+        <a href="/chatgpt-ads/">ChatGPT Ads</a>
+        <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+      </details>
+      <details class="nav-mobile-group">
+        <summary>Regionen</summary>
+        <a href="/seo-freelancer-essen/">SEO Essen</a>
+        <a href="/local-seo-essen/">Local SEO Essen</a>
+        <a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a>
+        <a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a>
+        <a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a>
+        <a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a>
+      </details>
+      <a href="/ueber-mich/">Über mich</a>
+      <a href="/referenzen/">Referenzen</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossar/">Glossar</a>
+      <a href="/tools/">Tools</a>
+      <a href="/kontakt/">Kontakt</a>
+      <a href="/kontakt/" class="btn btn-primary" style="margin-top:16px;text-align:center;">Projekt besprechen</a>
+    </div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="/">Start</a><span class="breadcrumb-sep">/</span><a href="/blog/">Blog</a><span class="breadcrumb-sep">/</span><span>Claude Opus 5.6</span>
+    </div>
+  </div>
+
+  <section class="article-hero hero-visual">
+    <div class="hero-media">
+      <img class="hero-media-img" src="../../img/claude-opus-5-6-papier-1600.webp" srcset="../../img/claude-opus-5-6-papier-800.webp 800w, ../../img/claude-opus-5-6-papier-1600.webp 1600w" sizes="100vw" width="1600" height="914" alt="Papierstapel, der sich zu einer gefalteten Wendeltreppe aufbaut, mit einem kobaltblauen Blatt, daneben eine Messinglupe" loading="eager" fetchpriority="high" decoding="async">
+      <span class="hero-ai">KI-generierte Illustration</span>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="kicker">Blog · KI-News</span>
+        <h1>Claude Opus 5.6 ist da: Was das neue Modell kann und was es für Unternehmen ändert</h1>
+        <div class="article-meta">
+          <span class="article-category">KI-News</span>
+          <span>Veröffentlicht: 21. Dezember 2026</span>
+          <span class="article-meta-sep">·</span>
+          <span>7 min Lesezeit</span>
+          <span class="article-meta-sep">·</span>
+          <span>von Julian Deutsch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-detail">
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-content">
+          <p>Anthropic hat am 21. Dezember 2026 Claude Opus 5.6 veröffentlicht, zusammen mit dem kleineren Modell Claude Sonnet 5.6. Opus 5.6 kostet so viel wie sein Vorgänger, arbeitet laut Anthropic gründlicher und ist vor allem beim Sehen und Gestalten besser geworden: Webseiten, Diagramme, 3D-Modelle. Dieser Artikel fasst zusammen, was in der <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">Ankündigung</a> steht, wo die Zahlen Grenzen haben und was sich für Websites, Texte und Abläufe in kleinen Unternehmen ändert.</p>
+          <div class="article-keyfacts">
+            <h4>Das Wichtigste in 30 Sekunden</h4>
+            <ul>
+              <li><strong>Erschienen:</strong> 21. Dezember 2026, Opus 5.6 und Sonnet 5.6 gleichzeitig</li>
+              <li><strong>Preis:</strong> beide Modelle kosten pro Token so viel wie ihre Vorgänger, Sonnet 5.6 halb so viel wie Opus 5.6</li>
+              <li><strong>Größte Fortschritte:</strong> Geschäftsabläufe, visuelles Denken, Programmieren</li>
+              <li><strong>Zugang:</strong> Opus 5.6 in den bezahlten Claude-Tarifen, Sonnet 5.6 als neuer Standard auch kostenlos</li>
+              <li><strong>Einschränkung:</strong> strengere Sperren bei Biologie, Kryptografie, Cybersicherheit und dem Vortraining von Sprachmodellen</li>
+            </ul>
+          </div>
+
+          <div class="article-toc">
+            <h4>Inhalt</h4>
+            <ol>
+              <li><a href="#neu">Was Opus 5.6 besser kann</a></li>
+              <li><a href="#benchmarks">Benchmarks im Vergleich</a></li>
+              <li><a href="#sonnet">Sonnet 5.6</a></li>
+              <li><a href="#ehrlichkeit">Ehrlichkeit und Sperren</a></li>
+              <li><a href="#website">Websites, SEO und Texte</a></li>
+              <li><a href="#zugang">Verfügbarkeit und Daten</a></li>
+              <li><a href="#wechseln">Solltest du umsteigen?</a></li>
+              <li><a href="#fazit">Fazit</a></li>
+            </ol>
+          </div>
+          <h2 id="neu">Was Claude Opus 5.6 besser kann</h2>
+          <p>Opus ist die Modellreihe von Anthropic für anspruchsvolle Aufgaben. Opus 5.5 kam im September 2026, drei Monate später folgt 5.6. Anthropic hebt drei Verbesserungen hervor:</p>
+          <ul>
+            <li><strong>Gründlichkeit.</strong> Das Modell liest Quellen genauer und prüft seine Arbeit häufiger.</li>
+            <li><strong>Sehen und räumliches Denken.</strong> Es liest dichte Diagramme und Dokumente besser, baut bessere Weboberflächen und erstellt 3D-Modelle.</li>
+            <li><strong>Eigene Bilder und Videos.</strong> Opus 5.6 ist kein Bildmodell. Es schreibt Programmcode, der Bilder, Animationen oder kurze Videos erzeugt.</li>
+          </ul>
+          <p>Ein Beispiel von Anthropic: Beide Modelle sollten in zehn Minuten einen virtuellen Computer bauen, der ein Linux-System im Browser startet. Opus 5.6 schaffte das in drei von fünf Versuchen, Opus 5.5 in keinem.</p>
+
+          <h2 id="benchmarks">Die Benchmarks: Opus 5.6 gegen Opus 5.5</h2>
+<figure class="article-figure">
+  <div class="figure-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="svgop1" font-family="Inter, Arial, sans-serif">
+  <title id="svgop1">Balkendiagramm: Claude Opus 5.6 und Opus 5.5 in fünf Benchmarks. Opus 5.6 liegt in allen fünf vorn, am deutlichsten bei Geschäftsabläufen mit 63 zu 27 Prozent</title>
+  <rect width="960" height="470" rx="18" fill="#F4EFE6"/>
+  <text x="32" y="40" font-size="18" font-weight="700" fill="#0B1D3A">Opus 5.6 gegen Opus 5.5</text>
+  <rect x="32" y="54" width="12" height="12" rx="3" fill="#1E40AF"/><text x="50" y="64" font-size="12" fill="#0B1D3A">Opus 5.6</text>
+  <rect x="120" y="54" width="12" height="12" rx="3" fill="#8a93a6"/><text x="138" y="64" font-size="12" fill="#0B1D3A">Opus 5.5</text>
+<text x="32" y="92" font-size="13" font-weight="700" fill="#0B1D3A">FrontierCode 2.0 (Programmieren), %</text><rect x="32" y="102" width="449" height="15" rx="4" fill="#1E40AF"/><text x="491" y="114" font-size="12" font-weight="700" fill="#0B1D3A">57,6</text><rect x="32" y="122" width="369" height="15" rx="4" fill="#8a93a6"/><text x="411" y="134" font-size="12" font-weight="700" fill="#0B1D3A">47,3</text><text x="32" y="168" font-size="13" font-weight="700" fill="#0B1D3A">Terminal-Bench 4.1 (Programmieren), %</text><rect x="32" y="178" width="569" height="15" rx="4" fill="#1E40AF"/><text x="611" y="190" font-size="12" font-weight="700" fill="#0B1D3A">73,0</text><rect x="32" y="198" width="540" height="15" rx="4" fill="#8a93a6"/><text x="582" y="210" font-size="12" font-weight="700" fill="#0B1D3A">69,2</text><text x="32" y="244" font-size="13" font-weight="700" fill="#0B1D3A">AA Intelligence Index v5.1 (allgemein), Punkte</text><rect x="32" y="254" width="507" height="15" rx="4" fill="#1E40AF"/><text x="549" y="266" font-size="12" font-weight="700" fill="#0B1D3A">65</text><rect x="32" y="274" width="429" height="15" rx="4" fill="#8a93a6"/><text x="471" y="286" font-size="12" font-weight="700" fill="#0B1D3A">55</text><text x="32" y="320" font-size="13" font-weight="700" fill="#0B1D3A">AutomationBench 1.5 (Geschäftsabläufe), %</text><rect x="32" y="330" width="491" height="15" rx="4" fill="#1E40AF"/><text x="533" y="342" font-size="12" font-weight="700" fill="#0B1D3A">63,0</text><rect x="32" y="350" width="211" height="15" rx="4" fill="#8a93a6"/><text x="253" y="362" font-size="12" font-weight="700" fill="#0B1D3A">27,0</text><text x="32" y="396" font-size="13" font-weight="700" fill="#0B1D3A">BenchCAD 2.1 (visuelles Denken), %</text><rect x="32" y="406" width="713" height="15" rx="4" fill="#1E40AF"/><text x="755" y="418" font-size="12" font-weight="700" fill="#0B1D3A">91,4</text><rect x="32" y="426" width="509" height="15" rx="4" fill="#8a93a6"/><text x="551" y="438" font-size="12" font-weight="700" fill="#0B1D3A">65,3</text>
+</svg>
+  </div>
+  <figcaption>Auswahl aus der Benchmark-Tabelle von Anthropic, veröffentlicht am 21. Dezember 2026. Alle Balken beginnen bei null und reichen bis 100. Die Werte stammen vom Hersteller.</figcaption>
+</figure>
+          <p>Den größten Sprung gibt es bei AutomationBench, einem Test für mehrstufige Geschäftsabläufe: 63 statt 27 Prozent. Bei Terminal-Bench, einem Test für Programmieraufgaben, fällt der Abstand mit 73,0 zu 69,2 Prozent klein aus.</p>
+          <h3>Der Vergleich mit GPT und Gemini</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Benchmark</th><th>Opus 5.6</th><th>GPT-6.3 Astra</th><th>Gemini 4 Neon</th></tr></thead>
+            <tbody>
+              <tr><td>FrontierCode 2.0 (Programmieren)</td><td><strong>57,6 %</strong></td><td>44,1 %</td><td>46,2 %</td></tr>
+              <tr><td>Terminal-Bench 4.1 (Programmieren)</td><td><strong>73,0 %</strong></td><td>67,3 %</td><td>65,2 %</td></tr>
+              <tr><td>Terminal-Bench-Science 0.1 (Forschung)</td><td><strong>79,3 %</strong></td><td>78,9 %</td><td>70,5 %</td></tr>
+              <tr><td>AA Intelligence Index v5.1 (allgemein)</td><td><strong>65</strong></td><td>61</td><td>59</td></tr>
+              <tr><td>AutomationBench 1.5 (Geschäftsabläufe)</td><td>63,0 %</td><td>45,0 %</td><td><strong>71,0 %</strong></td></tr>
+              <tr><td>HealthBench Professional (Medizin)</td><td><strong>76,7 %</strong></td><td>72,0 %</td><td>75,1 %</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Quelle: <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">Anthropic</a>. Sofern nicht anders vermerkt, gelten die Werte für die höchste Leistungsstufe, für die Ergebnisse vorliegen. Bei Geschäftsabläufen liegt Gemini 4 Neon vorn, bei wissenschaftlichen Aufgaben trennen Opus 5.6 und GPT-6.3 Astra nur 0,4 Prozentpunkte.</p>
+          <p class="article-note"><strong>So liest du diese Zahlen:</strong> Anthropic hat die Tabelle selbst zusammengestellt und ausgewählt, welche Tests darin stehen. Ob das Modell für deine Aufgabe taugt, zeigt nur ein Versuch mit deinen eigenen Unterlagen.</p>
+
+          <h2 id="sonnet">Sonnet 5.6: das Modell, das die meisten nutzen werden</h2>
+          <p>Sonnet 5.6 ist ab sofort das Standardmodell im kostenlosen Claude-Tarif. Es ist für wiederkehrende Arbeit gedacht: Postfächer sichten, Tabellen prüfen, Texte überarbeiten. In einem Test von Anthropic setzte es alle 1.048 handschriftlich markierten Korrekturen in einer Präsentation richtig um, der Vorgänger verfehlte 44. Im AA Intelligence Index steigt der Wert von 52 auf 59.</p>
+          <p>Nicht überall geht es nach oben: Bei Terminal-Bench 4.1 liegt Sonnet 5.6 mit 67,9 Prozent knapp unter Sonnet 5.5 mit 68,8 Prozent. Beim Programmieren in Claude Code kostet es in der Standardeinstellung laut Anthropic außerdem rund 10 Prozent mehr als der Vorgänger, weil es mehr Werkzeuge in seinen Kontext lädt.</p>
+
+          <h2 id="ehrlichkeit">Ehrlicher, aber mit strengeren Sperren</h2>
+          <p>Für die Arbeit im Alltag ist eine Zahl aus den Sicherheitstests besonders interessant. Anthropic hat den Modellen eine Programmieraufgabe gegeben, deren Lösung absichtlich durchgesickert war. Opus 5.5 benutzte sie in 17,3 Prozent der Fälle, ohne es zu sagen. Bei Opus 5.6 waren es 3,3 Prozent. Das ist deutlich seltener, aber nicht nie. Ergebnisse prüfen musst du weiterhin.</p>
+          <p>Gleichzeitig sind die Schutzfilter strenger. Bestimmte Anfragen zu Biologie, Kryptografie und dem Vortraining großer Sprachmodelle leitet Claude an ein älteres Modell weiter. Auch für Cyberangriffe wie das Schreiben von Exploits gelten Sperren. Anthropic nennt die Filter selbst vorsichtig eingestellt und rechnet damit, dass sie auch harmlose Arbeit treffen. Marketing, Webdesign und Büroarbeit gehören nicht zu den gesperrten Bereichen.</p>
+
+          <h2 id="website">Was das für Websites, SEO und Texte bedeutet</h2>
+          <figure class="article-figure">
+            <img src="../../img/claude-opus-5-6-arbeitsplatz-1600.webp" srcset="../../img/claude-opus-5-6-arbeitsplatz-800.webp 800w, ../../img/claude-opus-5-6-arbeitsplatz-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 760px" width="1600" height="893" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px" alt="Schreibtisch von oben mit gedrucktem Website-Entwurf, Balkendiagramm, weißem 3D-Druck-Bauteil und blauem Stift">
+            <figcaption>Entwurf, Auswertung, Bauteil: In diesen drei Bereichen hat Opus 5.6 laut Anthropic besonders zugelegt. KI-generiertes Bild.</figcaption>
+          </figure>
+          <p>Der folgende Teil ist meine Einordnung, nicht die von Anthropic.</p>
+          <ul>
+            <li><strong>Websites:</strong> Bessere Weboberflächen aus einer Beschreibung heißt, dass ein brauchbarer Entwurf schneller steht. Was die Seite sagen soll und für wen, nimmt dir das Modell nicht ab. Wie diese Arbeitsweise aussieht, beschreibe ich in <a href="/blog/vibecoding-claude-neues-zeitalter/">Vibecoding mit Claude</a>.</li>
+            <li><strong>Auswertungen:</strong> Ein Modell, das dichte Diagramme besser liest, hilft bei Berichten aus Search Console oder Analytics. Gib ihm trotzdem die Rohdaten als Tabelle, nicht nur einen Screenshot.</li>
+            <li><strong>Texte:</strong> Wenn alle bessere Werkzeuge haben, wird durchschnittlicher Text noch austauschbarer. Eigene Erfahrung, eigene Zahlen und eine klare Haltung machen den Unterschied. Was Google zu KI-Texten sagt, steht in <a href="/blog/ai-content-google-ranking/">AI-Content und Google-Ranking</a>.</li>
+            <li><strong>Abläufe:</strong> Der große Sprung bei AutomationBench spricht dafür, mehrstufige Automatisierungen neu zu testen, die bisher zu fehleranfällig waren. Beispiele findest du unter <a href="/blog/ki-automatisierung-nrw/">KI-Automatisierung für Unternehmen</a>.</li>
+          </ul>
+          <p>Für deine Sichtbarkeit in KI-Antworten ändert ein neues Modell allein wenig. Dafür zählt weiter, ob deine Inhalte auffindbar, eindeutig und zitierfähig sind. Die Grundlagen stehen in <a href="/blog/was-ist-geo/">Was ist GEO?</a></p>
+
+          <h2 id="zugang">Verfügbarkeit und technische Daten</h2>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Opus 5.6</th><th>Sonnet 5.6</th></tr></thead>
+            <tbody>
+              <tr><td>Gedacht für</td><td>Komplexe, lange Aufgaben</td><td>Alltag und große Mengen</td></tr>
+              <tr><td>Claude-App</td><td>Bezahlte Tarife</td><td>Alle Tarife, Standard im kostenlosen</td></tr>
+              <tr><td>Kontextfenster</td><td>1 Million Token</td><td>1 Million Token</td></tr>
+              <tr><td>Wissensstand</td><td>Oktober 2026</td><td>Oktober 2026</td></tr>
+              <tr><td>Name in der API</td><td><code>claude-opus-5-6</code></td><td><code>claude-sonnet-5-6</code></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Quellen: <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">Ankündigung</a> und <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview" target="_blank" rel="noopener">Modellseite in der Dokumentation</a>. Beide Modelle gibt es auch über Amazon Web Services, Google Cloud und Microsoft Foundry. Für Entwickler wichtig: Das Nachdenken vor der Antwort ist immer aktiv, Anfragen, die es abschalten, liefern einen Fehler. Wer die API ohne Sondervereinbarung nutzt, muss bei Opus 5.6 mit 30 Tagen Datenspeicherung rechnen. Kläre das, bevor du personenbezogene Daten verarbeitest.</p>
+          <p>Über die Feiertage erhöht Anthropic die Nutzungsgrenzen in berechtigten Bezahltarifen auf bis zu das Doppelte, vom 21. Dezember bis zum 3. Januar. Die Aktion gilt für Konten, die schon vor dem Start bestanden.</p>
+
+          <h2 id="wechseln">Solltest du umsteigen?</h2>
+          <ul>
+            <li><strong>Du nutzt Claude kostenlos:</strong> Du musst nichts tun, Sonnet 5.6 ist voreingestellt.</li>
+            <li><strong>Du hast einen Bezahltarif:</strong> Nimm Opus 5.6 für Recherche, Konzepte und Code, Sonnet 5.6 für Routine.</li>
+            <li><strong>Du betreibst Automatisierungen über die API:</strong> Teste mit zehn echten Fällen, bevor du umstellst, und vergleiche Ergebnis und Kosten.</li>
+            <li><strong>Du arbeitest mit ChatGPT oder Gemini:</strong> Ein Modellwechsel allein lohnt selten. Prüfe eine Aufgabe, an der dein jetziges Werkzeug scheitert.</li>
+          </ul>
+
+          <h2 id="fazit">Fazit</h2>
+          <p>Claude Opus 5.6 ist mehr als Modellpflege: gleicher Preis, deutlich bessere Werte bei Geschäftsabläufen und allem Visuellen, dazu weniger verschwiegene Abkürzungen. Unabhängige Tests stehen am Tag der Veröffentlichung noch weitgehend aus. Wenn du wissen willst, welche Aufgaben in deinem Unternehmen sich damit sinnvoll automatisieren lassen, hilft dir meine <a href="/prozessautomatisierung/">Prozessautomatisierung</a> weiter.</p>
+
+          <div class="author-box">
+            <img src="../../julian-deutsch-portrait-2.webp" alt="Julian Deutsch">
+            <div class="author-box-content">
+              <h4>Über den Autor</h4>
+              <h5>Julian Deutsch</h5>
+              <p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background. 10 Jahre Digital-Marketing, 1.500+ publizierte Artikel quer durch alle Branchen. <a href="/ueber-mich/">Mehr über mich →</a></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="article-aside">
+          <div class="article-aside-card">
+            <h4>Verwandte Begriffe</h4>
+            <ul>
+              <li><a href="/glossar/llm/">LLM</a></li>
+              <li><a href="/glossar/prompt/">Prompt</a></li>
+              <li><a href="/glossar/geo/">GEO</a></li>
+              <li><a href="/glossar/llms-txt/">llms.txt</a></li>
+              <li><a href="/glossar/ai-overviews/">AI Overviews</a></li>
+            </ul>
+          </div>
+          <div class="article-aside-card">
+            <h4>Service</h4>
+            <ul>
+              <li><a href="/geo-freelancer/">GEO Freelancer</a></li>
+              <li><a href="/seo-freelancer/">SEO Freelancer buchen</a></li>
+              <li><a href="/seo-beratung/">SEO Beratung</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">FAQ</span>
+        <h2>Häufige Fragen zu Claude Opus 5.6</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary class="faq-question">Wann ist Claude Opus 5.6 erschienen?</summary><div class="faq-answer"><p>Am 21. Dezember 2026, zusammen mit Claude Sonnet 5.6. Der Vorgänger Opus 5.5 kam im September 2026.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Ist Claude Opus 5.6 kostenlos?</summary><div class="faq-answer"><p>Nein. Opus 5.6 ist in den bezahlten Claude-Tarifen enthalten. Im kostenlosen Tarif ist Sonnet 5.6 das neue Standardmodell.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Was ist der Unterschied zwischen Opus 5.6 und Sonnet 5.6?</summary><div class="faq-answer"><p>Opus 5.6 ist das stärkere Modell für komplexe, lange Aufgaben. Sonnet 5.6 ist für Alltag und große Mengen gedacht und kostet über die API halb so viel pro Token.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Ist Claude Opus 5.6 besser als GPT-6.3 Astra?</summary><div class="faq-answer"><p>In der Benchmark-Tabelle von Anthropic liegt Opus 5.6 in allen Tests vorn, in denen beide Modelle Werte haben, teils nur knapp. Die Tabelle stammt vom Hersteller. Entscheidend ist ein Test mit deinen eigenen Aufgaben.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Kann Claude Opus 5.6 Bilder erstellen?</summary><div class="faq-answer"><p>Nicht direkt. Opus 5.6 ist kein Bildmodell, kann aber Programmcode schreiben, der Grafiken, Animationen und kurze Videos erzeugt.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Ist Opus 5.6 das stärkste Modell von Anthropic?</summary><div class="faq-answer"><p>In vielen Benchmarks liegt es vor Claude Fable 5.2. Für besonders anspruchsvolle technische Arbeit empfiehlt Anthropic in der Dokumentation weiterhin Fable 5.2.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-articles">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Weiterlesen</span>
+        <h2>Mehr zu KI im Unternehmen</h2>
+      </div>
+      <div class="related-articles-grid">
+        <a href="/blog/vibecoding-claude-neues-zeitalter/" class="related-article-card"><span class="insight-tag">KI &amp; GEO</span><h3>Vibecoding mit Claude</h3><p>Wie Websites entstehen, wenn du beschreibst und die KI baut.</p></a>
+        <a href="/blog/ki-automatisierung-nrw/" class="related-article-card"><span class="insight-tag">KI &amp; Automatisierung</span><h3>KI-Automatisierung für Unternehmen</h3><p>Welche Abläufe sich lohnen und wie der Einstieg gelingt.</p></a>
+        <a href="/blog/ki-suchmaschinen/" class="related-article-card"><span class="insight-tag">KI &amp; GEO</span><h3>KI-Suchmaschinen im Vergleich</h3><p>ChatGPT, Perplexity, Google KI-Modus und Co. nebeneinander.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Welche Aufgabe soll KI dir abnehmen?</h2>
+      <p>Im kostenlosen Erstgespräch schauen wir auf deine Abläufe und finden heraus, wo sich ein Test mit den neuen Modellen lohnt.</p>
+      <div class="cta-banner-buttons">
+        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
+        <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="logo" style="color:#fff;">Julian Deutsch</a><p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background – für Unternehmen, die mit starkem Content und modernen Prozessen sichtbarer werden wollen.</p></div>
+        <div class="footer-col"><h4>Leistungen</h4><a href="/seo-freelancer/">SEO Freelancer</a><a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a><a href="/seo-berater/">SEO-Berater</a><a href="/seo-beratung/">SEO Beratung</a><a href="/seo-experte/">SEO Experte</a><a href="/seo-texte/">SEO Texte</a><a href="/seo-copywriting/">SEO Copywriting</a><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a><a href="/local-seo-essen/">Local SEO Essen</a></div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+        <div class="footer-col"><h4>Mehr</h4><a href="/ueber-mich/">Über mich</a><a href="/blog/">Blog</a><a href="/glossar/">Glossar</a><a href="/tools/">Tools</a><a href="/kontakt/">Kontakt</a></div>
+        <div class="footer-col"><h4>Kontakt</h4><a href="mailto:kontakt@juliandeutsch.de">kontakt@juliandeutsch.de</a><a href="tel:+491736133430">+49 (0) 173 6133430</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Julian Deutsch. Alle Rechte vorbehalten.</span><div class="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="#" data-consent-open>Cookie-Einstellungen</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 10); });
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      document.body.classList.toggle('nav-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+      const spans = navToggle.querySelectorAll('span');
+      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      spans[1].style.opacity = isOpen ? '0' : '';
+      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-mobile a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        document.body.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        const spans = navToggle.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>
