@@ -95,6 +95,7 @@
 - https://juliandeutsch.de/blog/keyword-recherche/ – Keyword-Recherche in 7 Schritten: Themen, Ernte, Keyword Planner (Zugang, Limits), Suchintention, Wettbewerb, Cluster, Seitenplan, Kosten
 - https://juliandeutsch.de/blog/kostenlose-seo-tools/ – Kostenlose SEO-Tools 2026: 12 Gratis-Tools mit Limits (Search Console, Bing WMT, PageSpeed, Keyword Planner, Screaming Frog, Seobility, Ahrefs Free, Sistrix), Starter-Setup
 - https://juliandeutsch.de/blog/alternative-suchmaschinen/ – Alternative Suchmaschinen 2026: DuckDuckGo, Startpage, Brave, Ecosia, Qwant, MetaGer, Kagi, Mojeek, Bing – Index-Herkunft, Datenschutz, Finanzierung
+- https://juliandeutsch.de/blog/claude-opus-5-6/ – Claude Opus 5.6 und Sonnet 5.6 (Anthropic, 21.12.2026): Benchmarks, Zugang, Sperren, Einordnung für Websites, SEO und Automatisierung
 - https://juliandeutsch.de/blog/google-core-update-januar-2027/ – Google Core Update Januar 2027: am 16.12.2026 vorangekündigt, Schwerpunkt Bewertung von Inhalten inkl. Aktualität bei längeren Fragen, Aktualitäts-Check
 - https://juliandeutsch.de/blog/search-console-bots/ – Bot-Klicks und Bot-Impressionen in der Search Console: eigener Fall (61.384 Impressionen für „best seo tool“ bei ~40 Suchen/Monat, 99,9 % Desktop), Fall Morningscore, Google-Hilfeseiten, Prüfung in 10 Minuten
 - https://juliandeutsch.de/blog/digitalisierung-handwerk/ – Digitalisierung im Handwerk: E-Rechnungspflicht (Ausstellen ab 1.1.2027 bei >800.000 € Vorjahresumsatz, ab 1.1.2028 alle übrigen, Ausnahmen), Bitkom-Zahlen 2025, acht Bausteine, 30-Tage-Plan
