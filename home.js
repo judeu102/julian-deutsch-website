@@ -169,7 +169,7 @@
       var sd = 7, rn = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
       stars = []; for (var i = 0; i < clamp(W * H / 5200, 60, 260); i++) stars.push([rn() * W, rn() * H, .4 + Math.pow(rn(), 3) * 1.3, .25 + rn() * .6]);
     }
-    // Rakete: steht hinter der Bahn, zündet, wenn der Fels vorbei ist, und zieht "Sichtbarkeit" hinter sich hoch
+    // Rakete: steht hinter der Bahn, zündet, wenn der Fels vorbei ist, und zieht "Wachstum" hinter sich hoch
     function rocket(c, x, gy, tm) {
       var h = clamp(H * .2, 96, 190), w = h * .3, k = r * 4.2, lift = k < .55 ? 0 : Math.pow((k - .55) / 3.65, 2.1) * (gy + h * 1.6);
       var on = r > 0 && r < 1, sh = on && k < 1.5 ? Math.sin(tm * 70) * 1.3 : 0, y = gy - lift, i;
@@ -177,7 +177,7 @@
         var fs = clamp(gy * (W < 700 ? .092 : .118), 34, 92), top = y + h * .16;
         c.save(); c.beginPath(); c.rect(x - fs, top, fs * 2, Math.max(0, gy - top)); c.clip();
         var tg = c.createLinearGradient(0, top, 0, gy); tg.addColorStop(0, 'rgba(127,169,255,.5)'); tg.addColorStop(1, 'rgba(127,169,255,0)'); c.fillStyle = tg; c.globalAlpha = 1 - r * .75; c.fillRect(x - w * .22, top, w * .44, gy - top); c.globalAlpha = 1;
-        c.translate(x, gy - gy * .06); c.rotate(-Math.PI / 2); c.font = '640 ' + fs + 'px Inter, sans-serif'; try { c.letterSpacing = (-fs * .04) + 'px'; } catch (er) {} c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('Sichtbarkeit', 0, 0);
+        c.translate(x, gy - gy * .06); c.rotate(-Math.PI / 2); c.font = '640 ' + fs + 'px Inter, sans-serif'; try { c.letterSpacing = (-fs * .04) + 'px'; } catch (er) {} c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('Wachstum', 0, 0);
         c.restore(); try { c.letterSpacing = '0px'; } catch (er) {}
       }
       puffs.forEach(function (p) { c.globalAlpha = p.l * .5; c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }); c.globalAlpha = 1;
@@ -485,39 +485,28 @@
     if (!calm) once(map, { threshold: .3 }, function () { map.classList.add('go'); });
   })();
 
-  /* ---------- Kundenstimmen auf Umlaufbahnen ---------- */
+  /* ---------- Kundenstimmen: zwei Reihen ziehen gegenläufig durch, Scrollen gibt Schub ---------- */
   (function () {
-    var box = $('.h-orbits'), vs = $$('.h-voice'), list = $('.h-voices'); if (!box || calm || !vs.length) return;
-    // Bahnen und Auswahl kommen im Aufbau vor den Text, damit mobil erst die Planeten stehen
-    list.parentNode.insertBefore(box, list);
-    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), el = [0, 1].map(function () { var e = document.createElementNS(ns, 'ellipse'); svg.appendChild(e); return e; });
-    svg.setAttribute('aria-hidden', 'true'); box.insertBefore(svg, box.firstChild);
-    var W, H, a = 0, cur = 0, wait = 0, held = false, hover = false, on = false, last = 0, T = -.21, sp = 1;
-    var moons = vs.map(function (v, i) {
-      var b = document.createElement('button'), name = $('cite', v).textContent; b.type = 'button'; b.className = 'h-moon'; b.setAttribute('aria-label', 'Stimme von ' + name);
-      b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = name.split(' ').map(function (w) { return w[0]; }).join(''); b.lastChild.textContent = name;
-      b.addEventListener('click', function () { held = true; pick(i); sound.key(); }); box.appendChild(b); return b;
+    var list = $('.h-voices'); if (!list || calm) return;
+    var cards = $$('.h-voice', list), rows = [], on = false, last = 0, hover = false, stop = false, sp = 1, push = 0, sy = scrollY;
+    [0, 1].forEach(function (o) {
+      var row = document.createElement('div'), set = cards.filter(function (c, i) { return i % 2 === o; }); row.className = 'h-voice-row'; list.appendChild(row);
+      set.forEach(function (c) { row.appendChild(c); });
+      for (var k = 0; k < 2; k++) set.forEach(function (c) { var n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true'); row.appendChild(n); });
+      rows.push({ el: row, n: set.length, x: o ? .5 : 0, d: o ? 1 : -1, w: 1 });
     });
-    function pick(i) { cur = i; wait = 0; vs.forEach(function (v, n) { v.classList.toggle('on', n === i); moons[n].setAttribute('aria-pressed', n === i); }); }
-    function R(o) { return o ? [W * .43, H * .4] : [W * .285, H * .235]; }
-    function size() { W = box.clientWidth; H = box.clientHeight; el.forEach(function (e, o) { var r = R(o); e.setAttribute('cx', W / 2); e.setAttribute('cy', H / 2); e.setAttribute('rx', r[0]); e.setAttribute('ry', r[1]); e.setAttribute('transform', 'rotate(' + T * 57.3 + ' ' + W / 2 + ' ' + H / 2 + ')'); }); place(); }
-    function place() {
-      moons.forEach(function (b, i) {
-        var o = i % 8 < 3 ? 0 : 1, n = o ? 5 : 3, k = o ? i - 3 : i, t = k / n * 6.2832 + (o ? a : -a * 1.5 + .6), r = R(o), x = Math.cos(t) * r[0], y = Math.sin(t) * r[1], d = Math.sin(t);
-        b.style.transform = 'translate3d(' + (W / 2 + x * Math.cos(T) - y * Math.sin(T)).toFixed(1) + 'px,' + (H / 2 + x * Math.sin(T) + y * Math.cos(T)).toFixed(1) + 'px,0) scale(' + (.9 + d * .14).toFixed(3) + ')';
-        b.style.zIndex = d > 0 ? 60 : 40;
-      });
-    }
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'h-pause'; btn.textContent = 'Anhalten';
+    btn.addEventListener('click', function () { stop = !stop; btn.textContent = stop ? 'Weiterlaufen lassen' : 'Anhalten'; }); $('.h-allrev').insertAdjacentElement('afterend', btn);
+    function size() { rows.forEach(function (r) { r.w = r.el.children[r.n].offsetLeft - r.el.children[0].offsetLeft; }); draw(); }
+    function draw() { rows.forEach(function (r) { r.x = (r.x % 1 + 1) % 1; r.el.style.transform = 'translate3d(' + (-r.x * r.w).toFixed(1) + 'px,0,0) skewX(' + (clamp(push / 160, -1, 1) * r.d * 5).toFixed(2) + 'deg)'; }); }
     function tick(n) {
-      if (!on) return; var dt = Math.min(.05, (n - last) / 1000); last = n;
-      sp += ((hover ? 0 : 1) - sp) * Math.min(1, dt * 5); a += dt * .11 * sp; place();
-      if (!held && !hover && (wait += dt) > 6.5) pick((cur + 1) % vs.length);
-      requestAnimationFrame(tick);
+      if (!on) return; var dt = Math.min(.05, (n - last) / 1000 || .016), v = (scrollY - sy) / dt; last = n; sy = scrollY;
+      push += (clamp(v * .3, -620, 620) - push) * Math.min(1, dt * 7); sp += ((hover || stop ? 0 : 1) - sp) * Math.min(1, dt * 6);
+      rows.forEach(function (r) { r.x -= r.d * (52 * sp + (stop ? 0 : Math.abs(push))) * dt / r.w; }); if (stop) push = 0; draw(); requestAnimationFrame(tick);
     }
-    box.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') hover = !!e.target.closest('.h-moon'); }); box.addEventListener('pointerleave', function () { hover = false; });
-    box.addEventListener('focusin', function () { held = true; });
-    size(); pick(0); addEventListener('resize', size);
-    visible(box, function (v) { if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } else if (!v) on = false; });
+    list.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') hover = true; }); list.addEventListener('pointerleave', function () { hover = false; });
+    size(); addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    visible(list, function (v) { if (v && !on) { on = true; sy = scrollY; last = performance.now(); requestAnimationFrame(tick); } else if (!v) on = false; });
   })();
 
   /* ---------- Schluss: Rakete zieht über den Planetenrand ---------- */

@@ -436,6 +436,11 @@ Die Seite muss drei Dinge gleichzeitig leisten:
 - **Neu:** /blog/ki-singularitaet/ („ki singularität“ 100/Mo laut Sistrix, Fragen wie „was ist singularität einfach erklärt“ deutlich mehr, überwiegend Physik). Bei neuen Aussagen der Labore aktualisieren.
 - **2027:** Startseite, Leistungsseiten und Footer umgestellt. Blogtitel mit „2026“ einzeln im Januar prüfen: erst Inhalt aktualisieren, dann Jahr ändern.
 
+### Nachtrag 22.12.2026: Startseite
+- **Rollen:** Startseite = Marke und „SEO Freelancer aus Essen“, `/seo-freelancer/` = „SEO Freelancer“ bundesweit, `/seo-freelancer-essen/` = „SEO Essen“. GSC, 90 Tage: „seo freelancer“ Startseite Pos. 46, `/seo-freelancer/` Pos. 17. Interne Ankertexte entsprechend gesetzt.
+- **Strukturierte Daten:** ein Graph (WebSite, WebPage, Person, ProfessionalService). Eigene Bewertungen aus dem Markup entfernt, weil Google sie bei der eigenen Firma nicht als Sterne zeigt.
+- **Öffnungszeiten** auf 8 bis 17 Uhr wie im Google-Profil.
+
 ## Anhang: Begleitdokumente
 
 - **`CLAUDE.md`** – Implementierungsanweisungen für Claude Code (Sitestruktur, Meta-Tags, Schema, Komponenten, Performance-Regeln).
