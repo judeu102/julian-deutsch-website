@@ -229,36 +229,23 @@
 .home .testimonials h2 { color: #fff; }
 .home .testimonials .section-header p { color: #C6D3E8; }
 .testimonials .sel { background-image: linear-gradient(#2563EB, #2563EB); }
-.h-voices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 40px; }
-.h-voice { margin: 0; }
-.h-voice blockquote { margin: 0 0 20px; font-size: 1.125rem; font-weight: 520; line-height: 1.45; color: #fff; }
-.h-voice figcaption { font-size: .9375rem; line-height: 1.45; color: #C6D3E8; }
+.home .testimonials { overflow: hidden; }
+.home .testimonials .section-header { text-align: left; max-width: none; margin: 0 0 48px; }
+.home .testimonials h2 { font-size: clamp(2rem, 4vw, 3.5rem); max-width: 18ch; }
+.h-rate strong { color: #fff; font-size: 1.25em; }
+.h-rate span { color: #FFC46B; letter-spacing: 2px; }
+.h-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+.h-voice { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; padding: 28px; border-radius: 20px; background: radial-gradient(120% 90% at 0 0, #1F4392, #12295A 55%, #0E2048); box-shadow: inset 1px 1px 0 rgba(157, 187, 255, .5), 0 0 34px rgba(37, 99, 235, .16); }
+.h-voice blockquote { margin: 0; font-size: 1.125rem; font-weight: 520; line-height: 1.45; color: #fff; }
+.h-voice figcaption { display: flex; align-items: center; gap: 14px; font-size: .9375rem; line-height: 1.4; color: #C6D3E8; }
+.h-voice figcaption b { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; font-weight: 650; background: radial-gradient(circle at 35% 30%, #7FA9FF, #2563EB 50%, #1743A8); }
 .h-voice cite { display: block; font-style: normal; font-weight: 650; color: #fff; }
-.h-allrev { display: inline-block; margin-top: 36px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #5E8BFF; }
-.h-sun { margin: 48px 0 0; color: #C6D3E8; font-size: .9375rem; }
-.home .h-sun strong { display: block; font-size: 3rem; line-height: 1; letter-spacing: -.04em; color: #fff; }
-.h-sun span { display: block; margin: 6px 0 2px; letter-spacing: 2px; color: #FFC46B; }
-/* mit Animation: Stimmen auf zwei Umlaufbahnen, die gewählte steht groß daneben */
-.live .testimonials .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 56px; align-items: start; }
-.live .testimonials .section-header { margin: 0 0 44px; text-align: left; max-width: none; }
-.live .testimonials h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
-.live .h-voices { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.live .h-voice { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(-36px); transition: opacity .25s, transform .3s, visibility 0s .3s; }
-.live .h-voice.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s .2s, transform .7s var(--ease-out) .2s; }
-.live .h-voice blockquote { font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.4; letter-spacing: -.015em; }
-.live .h-allrev { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 28px; }
-.live .h-orbits { grid-column: 2; grid-row: 1 / span 3; position: relative; height: 560px; align-self: center; }
-.h-orbits svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.h-orbits ellipse { fill: none; stroke: #34508A; stroke-width: 1.2; }
-.live .h-sun { position: absolute; left: 50%; top: 50%; z-index: 50; margin: 0; width: 148px; height: 148px; transform: translate(-50%, -50%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .875rem; color: #fff; background: radial-gradient(circle at 35% 30%, #5E8BFF, #2563EB 50%, #1743A8); box-shadow: 0 0 70px 12px rgba(37, 99, 235, .55); }
-.live .h-sun span { color: #FFE0A8; font-size: .875rem; }
-.h-moon { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; font: inherit; color: #C6D3E8; cursor: pointer; width: 60px; height: 60px; margin: -30px 0 0 -30px; will-change: transform; }
-.h-moon b { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; font-size: 1.0625rem; font-weight: 650; color: #fff; background: radial-gradient(circle at 35% 30%, #3A5A99, #1B3568 55%, #11254C); transition: background .3s, transform .5s var(--ease-spring); }
-.h-moon span { position: absolute; left: 50%; top: 66px; transform: translateX(-50%); white-space: nowrap; font-size: .8125rem; font-weight: 600; text-shadow: 0 0 6px #071225, 0 0 3px #071225; }
-.h-moon:hover b { background: #2B4F92; }
-.h-moon[aria-pressed="true"] { color: #fff; }
-.h-moon[aria-pressed="true"] b { background: #fff; color: #0B1D3A; transform: scale(1.18); }
-.h-moon:focus-visible { outline: 3px solid #9DBBFF; outline-offset: 5px; border-radius: 50%; }
+.live .h-voices { display: block; margin: 0 calc(50% - 50vw); }
+.h-voice-row { display: flex; gap: 24px; width: max-content; margin-bottom: 24px; will-change: transform; }
+.h-voice-row .h-voice { width: 420px; min-height: 270px; box-sizing: border-box; }
+.h-allrev, .h-pause { display: inline-block; margin-top: 20px; color: #fff; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #5E8BFF; }
+.h-pause { margin-left: 28px; padding: 0; border: 0; background: none; color: #C6D3E8; cursor: pointer; }
+.h-pause:focus-visible { outline: 3px solid #9DBBFF; outline-offset: 4px; }
 
 /* --- Regionen --- */
 .h-regions { background: var(--sky); }
@@ -369,17 +356,11 @@
 }
 
 
-@media (max-width: 900px) {
-  .h-voices { grid-template-columns: minmax(0, 1fr); }
-  .live .testimonials .container { display: block; }
-  .live .testimonials .section-header { margin-bottom: 8px; }
-  .live .h-orbits { height: 400px; margin: 0 -8px 12px; }
-  .live .h-sun { width: 116px; height: 116px; font-size: .75rem; }
-  .home .h-sun strong { font-size: 2.25rem; }
-  .h-moon span { display: none; }
-  .h-moon { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
-  .h-moon b { width: 50px; height: 50px; font-size: .9375rem; }
-  .h-moon[aria-pressed="true"] b { transform: scale(1.12); }
+@media (max-width: 700px) {
+  .h-voice-row { gap: 16px; margin-bottom: 16px; }
+  .h-voice-row .h-voice { width: 300px; min-height: 290px; padding: 22px; }
+  .h-voice blockquote { font-size: 1.0625rem; }
+  .h-pause { display: block; margin-left: 0; }
 }
 
 /* --- Mobil: zuerst das Gesicht, die Überschrift liegt über der Jacke --- */
@@ -391,3 +372,4 @@
   .home .h-hero h1 { font-size: clamp(2.1rem, 9.4vw, 3.4rem); text-shadow: 0 0 18px var(--sky), 0 0 6px var(--sky); }
   .home .h-hero p { margin: 18px 0 26px; }
 }
+.h-work-more a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--blue); }
