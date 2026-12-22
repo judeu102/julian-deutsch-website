@@ -4348,3 +4348,21 @@ h1 {
 
 /* Kicker ruhiger: normale Schreibweise, eine Farbe */
 .kicker { text-transform: none; letter-spacing: 0; font-size: .9375rem; background: none; -webkit-text-fill-color: currentColor; color: #2563EB; }
+
+/* Musik-Schalter (sound.js) */
+.jd-sound { position: fixed; left: 20px; bottom: 20px; z-index: 900; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 14px; border: 0; border-radius: 22px; background: #fff; color: #0B1D3A; font: 560 .9375rem/1 var(--font-primary); cursor: pointer; box-shadow: 0 6px 22px -8px rgba(11, 29, 58, .5); }
+.jd-sound:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
+.jd-sound[aria-pressed="true"] { background: #2563EB; color: #fff; }
+.jd-bars { display: inline-flex; align-items: center; gap: 3px; height: 18px; }
+.jd-bars i { width: 3px; height: 18px; border-radius: 2px; background: currentColor; transform: scaleY(.22); }
+.jd-sound[aria-pressed="true"] .jd-bars i { animation: jd-bar 1.8s ease-in-out infinite alternate; }
+.jd-bars i:nth-child(2) { animation-duration: 1.3s !important; } .jd-bars i:nth-child(3) { animation-duration: 2.1s !important; } .jd-bars i:nth-child(4) { animation-duration: 1.5s !important; }
+@keyframes jd-bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (max-width: 640px) { .jd-sound { left: 12px; bottom: 12px; padding: 0 13px; } .jd-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (prefers-reduced-motion: reduce) { .jd-sound[aria-pressed="true"] .jd-bars i { animation: none; transform: scaleY(.7); } }
+@media print { .jd-sound { display: none; } }
+
+/* --- Sternenhimmel hinter dunklen Flächen (sky.js) --- */
+.has-sky { position: relative; }
+.has-sky > *:not(.jd-sky):not(.h-scene) { position: relative; z-index: 1; }
+.jd-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
