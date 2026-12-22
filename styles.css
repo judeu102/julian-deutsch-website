@@ -4337,13 +4337,14 @@ h1 {
 
 
 /* ==================== NAVIGATION 2026-12: gruppiertes Leistungsmenü ==================== */
-.nav-dropdown-menu.nav-mega { display: grid; grid-template-columns: repeat(3, max-content); gap: 8px 20px; padding: 20px; min-width: 0; }
+.nav-dropdown-menu.nav-mega { display: grid; grid-template-columns: repeat(2, 212px); gap: 0 12px; padding: 20px 12px 12px; min-width: 0; top: calc(100% + 37px); }
 .nav-group { display: flex; flex-direction: column; }
-.nav-group-title { padding: 0 12px 8px; font-size: .875rem; font-weight: 700; color: var(--color-primary); }
-.nav-mega .nav-group a { padding: 10px 12px; white-space: nowrap; }
+.nav-group-title { padding: 0 12px 6px; font-size: .8125rem; font-weight: 500; color: #64748B; }
+.nav-mega .nav-group a { padding: 9px 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; line-height: 1.4; color: var(--color-primary); white-space: nowrap; }
+.nav-mega .nav-group a:hover, .nav-mega .nav-group a:focus-visible { background: #E4ECF7; color: var(--color-primary); }
 .nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
 .nav-dropdown.is-open .nav-dropdown-trigger svg { transform: rotate(180deg); }
-.nav-dropdown::after { content: ""; position: absolute; left: -16px; right: -16px; top: 100%; height: 14px; }
+.nav-dropdown::after { content: ""; position: absolute; left: -16px; right: -16px; top: 100%; height: 40px; }
 
 /* Kicker ruhiger: normale Schreibweise, eine Farbe */
 .kicker { text-transform: none; letter-spacing: 0; font-size: .9375rem; background: none; -webkit-text-fill-color: currentColor; color: #2563EB; }
