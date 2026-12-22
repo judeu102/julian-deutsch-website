@@ -17,7 +17,7 @@
 
   var mm = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
   if (mm('(prefers-reduced-motion: reduce)')) return;
-  var isHome = document.body.classList.contains('home'); // Startseite: eigene Regie in home.js
+  var isHome = /\b(home|svc)\b/.test(document.body.className); // Startseite und Leistungsseiten: eigene Regie
   var finePointer = mm('(hover: hover) and (pointer: fine)');
   var root = document.documentElement;
   root.classList.add('js-motion');

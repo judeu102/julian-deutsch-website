@@ -1,5 +1,5 @@
 /* home.js – Regie der Startseite. Keine Bibliotheken, keine externen Dateien.
- * Ton entsteht im Browser (Web Audio) und nur nach Klick auf den Ton-Schalter.
+ * Geräusche nur, wenn der Besucher die Musik einschaltet (sound.js).
  */
 (function () {
   'use strict';
@@ -29,42 +29,31 @@
   /* ---------- Markierung auf Überschriften ---------- */
   if (!calm) once($$('.sel'), { threshold: 1, rootMargin: '0px 0px -12% 0px' }, function (el) { el.classList.add('go'); });
 
-  /* ---------- Ton (nur auf Wunsch) ---------- */
+  /* ---------- Geräusche: laufen nur mit, wenn die Musik an ist (sound.js) ---------- */
   var sound = (function () {
-    var btn = $('.h-sound'), ac = null, rumble, master, on = false;
-    if (!btn || calm || !(window.AudioContext || window.webkitAudioContext)) return { roll: function () {}, knock: function () {}, key: function () {} };
-    btn.hidden = false;
-    function boot() {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-      var len = ac.sampleRate * 3, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
+    var bus = window.jdSound || {}, rumble;
+    var ready = function () {
+      if (calm || !bus.on || !bus.ac || bus.ac.state !== 'running') return false;
+      if (rumble) return true;
+      var ac = bus.ac, len = ac.sampleRate * 3, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
       for (var i = 0; i < len; i++) { last = (last + .03 * (Math.random() * 2 - 1)) / 1.03; d[i] = last * 4; }
       var src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
       var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
       rumble = ac.createGain(); rumble.gain.value = 0;
-      src.connect(lp); lp.connect(rumble); rumble.connect(master); src.start();
-    }
+      src.connect(lp); lp.connect(rumble); rumble.connect(bus.out); src.start();
+      return true;
+    };
     function hit(freq, to, dur, vol, type) {
-      if (!on) return;
-      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      if (!ready()) return;
+      var ac = bus.ac, t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
       o.type = type; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(to, t + dur);
       g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur);
+      o.connect(g); g.connect(bus.out); o.start(t); o.stop(t + dur);
     }
-    btn.addEventListener('click', function () {
-      if (!ac) boot();
-      if (ac.state === 'suspended') ac.resume();
-      on = !on;
-      master.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, .05);
-      btn.setAttribute('aria-pressed', on);
-      $('span', btn).textContent = on ? 'Ton ausschalten' : 'Ton einschalten';
-      if (on) hit(120, 45, .3, .5, 'sine');
-    });
-    document.addEventListener('visibilitychange', function () { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
     return {
-      roll: function (v) { if (on) rumble.gain.setTargetAtTime(clamp(v, 0, 1) * .9, ac.currentTime, .08); },
-      knock: function (v) { hit(90 + Math.random() * 40, 38, .16, clamp(v, 0, 1) * .5, 'sine'); },
-      key: function () { hit(1500 + Math.random() * 500, 500, .025, .05, 'square'); }
+      roll: function (v) { if (ready()) rumble.gain.setTargetAtTime(clamp(v, 0, 1) * .7, bus.ac.currentTime, .08); },
+      knock: function (v) { hit(90 + Math.random() * 40, 38, .16, clamp(v, 0, 1) * .4, 'sine'); },
+      key: function () { hit(1500 + Math.random() * 500, 500, .025, .018, 'triangle'); }
     };
   })();
 
@@ -108,23 +97,33 @@
     }
   })();
 
-  /* ---------- Leistungen: Zeile steuert Bühne ---------- */
+  /* ---------- Leistungen: Auftritt, dann blättert die Bühne, bis jemand selbst wählt ---------- */
   (function () {
-    var items = $$('.h-work-item'), scenes = $$('.h-scene'), cur = 0;
+    var sec = $('.h-work'), items = $$('.h-work-item'), scenes = $$('.h-scene'), cur = 0, timer = 0, manual = calm, seen = false;
+    if (!sec) return;
     function show(i) {
-      if (i === cur) return; cur = i; sound.key();
+      if (i === cur) return; var old = cur; cur = i; sound.key();
       items.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
-      scenes.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
+      scenes.forEach(function (n, k) { n.classList.toggle('was', k === old); n.classList.toggle('is-on', k === i); });
+    }
+    function pick(i) { manual = true; clearInterval(timer); timer = 0; sec.classList.remove('auto'); show(i); }
+    function auto(on) {
+      clearInterval(timer); timer = 0; sec.classList.remove('auto'); if (manual || !on) return;
+      void sec.offsetWidth; sec.classList.add('auto'); timer = setInterval(function () { show((cur + 1) % items.length); }, 6500);
     }
     items.forEach(function (n, i) {
-      n.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(i); });
-      n.addEventListener('focusin', function () { show(i); });
+      n.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pick(i); });
+      n.addEventListener('focusin', function () { pick(i); });
       // Touch: erster Tipp öffnet, zweiter folgt dem Link
-      if (!fine) $('a', n).addEventListener('click', function (e) { if (cur !== i) { e.preventDefault(); show(i); } });
+      if (!fine) $('a', n).addEventListener('click', function (e) { if (cur !== i) { e.preventDefault(); pick(i); } });
     });
-    // Szene 1 erst starten, wenn man sie sieht
-    var stage = $('.h-stage');
-    if (!calm && stage) { scenes[0].classList.remove('is-on'); once(stage, { threshold: .35 }, function () { scenes[cur].classList.add('is-on'); }); }
+    if (calm) return;
+    $('.h-stage').addEventListener('pointerdown', function () { pick(cur); });
+    once($('.h-head', sec), { threshold: .2, rootMargin: '0px 0px -8% 0px' }, function (n) { n.classList.add('in'); });
+    // Beobachtet wird die Spalte, die Karten selbst stehen noch außerhalb
+    var grid = $('.h-work-grid'); scenes[0].classList.remove('is-on');
+    once(grid, { threshold: .18 }, function () { grid.classList.add('in'); setTimeout(function () { scenes[cur].classList.add('is-on'); seen = true; auto(true); }, 450); });
+    visible(grid, function (v) { if (seen) auto(v); });
   })();
 
   /* ---------- Fels: Kugel, an zufälligen Ebenen abgeschlagen ---------- */
@@ -157,7 +156,7 @@
     var pin = $('.h-stone-pin'); if (!pin) return;
     var cv = $('canvas', pin), track = pin;
     if (!calm) { track = document.createElement('div'); track.className = 'h-stone-track'; pin.parentNode.insertBefore(track, pin); track.appendChild(pin); }
-    var rock = makeRock(), f, W, H, th, words, dust = [], q = calm ? .82 : 0, lastS = 0, lastC = -1, vel = 0;
+    var rock = makeRock(), f, W, H, th, words, dust = [], q = calm ? .82 : 0, lastS = 0, lastC = -1, vel = 0, u = 0, r = 0, puffs = [], stars = [];
     var WORDS = ['Sichtbarkeit', 'Traffic', 'Anfragen'];
     var tilt = .42, ct = Math.cos(tilt), st = Math.sin(tilt);
     function size() {
@@ -167,27 +166,72 @@
       f.c.font = '640 ' + fs + 'px Inter, sans-serif'; try { f.c.letterSpacing = (-fs * .045) + 'px'; } catch (e) {}
       words = WORDS.map(function (w) { var o = { t: w, x: x, w: f.c.measureText(w).width, fs: fs }; x += o.w + fs * .75; return o; });
       words.end = x;
+      var sd = 7, rn = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      stars = []; for (var i = 0; i < clamp(W * H / 5200, 60, 260); i++) stars.push([rn() * W, rn() * H, .4 + Math.pow(rn(), 3) * 1.3, .25 + rn() * .6]);
     }
+    // Rakete: steht hinter der Bahn, zündet, wenn der Fels vorbei ist, und zieht "Sichtbarkeit" hinter sich hoch
+    function rocket(c, x, gy, tm) {
+      var h = clamp(H * .2, 96, 190), w = h * .3, k = r * 4.2, lift = k < .55 ? 0 : Math.pow((k - .55) / 3.65, 2.1) * (gy + h * 1.6);
+      var on = r > 0 && r < 1, sh = on && k < 1.5 ? Math.sin(tm * 70) * 1.3 : 0, y = gy - lift, i;
+      if (lift > h * .5) { // Schweif mit Wort
+        var fs = clamp(gy * (W < 700 ? .092 : .118), 34, 92), top = y + h * .16;
+        c.save(); c.beginPath(); c.rect(x - fs, top, fs * 2, Math.max(0, gy - top)); c.clip();
+        var tg = c.createLinearGradient(0, top, 0, gy); tg.addColorStop(0, 'rgba(127,169,255,.5)'); tg.addColorStop(1, 'rgba(127,169,255,0)'); c.fillStyle = tg; c.globalAlpha = 1 - r * .75; c.fillRect(x - w * .22, top, w * .44, gy - top); c.globalAlpha = 1;
+        c.translate(x, gy - gy * .06); c.rotate(-Math.PI / 2); c.font = '640 ' + fs + 'px Inter, sans-serif'; try { c.letterSpacing = (-fs * .04) + 'px'; } catch (er) {} c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('Sichtbarkeit', 0, 0);
+        c.restore(); try { c.letterSpacing = '0px'; } catch (er) {}
+      }
+      puffs.forEach(function (p) { c.globalAlpha = p.l * .5; c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }); c.globalAlpha = 1;
+      if (y < -h * 1.2) return;
+      c.save(); c.translate(x + sh, y);
+      try { c.letterSpacing = '0px'; } catch (er) {}
+      if (on) { // Flamme
+        var fl = h * (.32 + .3 * Math.min(1, k)) * (.85 + .15 * Math.sin(tm * 47) + .08 * Math.sin(tm * 83));
+        [['#2563EB', 1, 1], ['#7FA9FF', .7, .72], ['#fff', .4, .42]].forEach(function (z) { c.fillStyle = z[0]; c.beginPath(); c.moveTo(-w * .24 * z[1], -h * .09); c.quadraticCurveTo(-w * .3 * z[1], fl * z[2] * .5 - h * .05, 0, fl * z[2]); c.quadraticCurveTo(w * .3 * z[1], fl * z[2] * .5 - h * .05, w * .24 * z[1], -h * .09); c.fill(); });
+      }
+      c.fillStyle = '#2563EB'; [-1, 1].forEach(function (m) { c.beginPath(); c.moveTo(m * w * .42, -h * .42); c.quadraticCurveTo(m * w * .95, -h * .24, m * w * .9, 0); c.lineTo(m * w * .36, -h * .12); c.fill(); });
+      c.fillStyle = '#33496F'; c.fillRect(-w * .26, -h * .12, w * .52, h * .06);
+      var bg = c.createLinearGradient(-w / 2, 0, w / 2, 0); bg.addColorStop(0, '#fff'); bg.addColorStop(.55, '#EEF3FB'); bg.addColorStop(1, '#A9BBD8');
+      var body = function () { c.beginPath(); c.moveTo(0, -h); c.bezierCurveTo(w * .5, -h * .82, w * .56, -h * .45, w * .36, -h * .1); c.lineTo(-w * .36, -h * .1); c.bezierCurveTo(-w * .56, -h * .45, -w * .5, -h * .82, 0, -h); };
+      c.fillStyle = bg; body(); c.fill();
+      c.save(); body(); c.clip(); c.fillStyle = '#2563EB'; c.fillRect(-w, -h, w * 2, h * .2); c.fillRect(-w, -h * .2, w * 2, h * .035); c.restore();
+      c.fillStyle = '#0B1D3A'; c.beginPath(); c.arc(0, -h * .62, w * .17, 0, 7); c.fill(); c.strokeStyle = '#A9BBD8'; c.lineWidth = Math.max(1.5, w * .05); c.stroke();
+      c.font = '700 ' + w * .27 + 'px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#0B1D3A'; c.fillText('SEO', 0, -h * .36); c.textAlign = 'start';
+      c.restore();
+    }
+    var time = 0;
     function render(dt) {
-      var c = f.c, e = q, L = words.end - W * .06, s = L * e, R = (W < 700 ? .085 : .095) * H * (1 + .7 * e);
+      time += dt; var c = f.c, e = q, L = words.end - W * .06, R = (W < 700 ? .085 : .095) * H * (1 + .7 * e);
       if (W < 700) R = Math.min(R, W * .24);
-      var sx = W * (.2 + .46 * e), gy0 = H * (W < 700 ? .6 : .55);
+      var out = u * u * (W * .34 + R * 1.5), sx = W * (.2 + .46 * e) + out, gy0 = H * (W < 700 ? .6 : .55);
       // Weltkoordinate entlang des Hangs, die gerade unter dem Stein liegt
-      var tan = Math.tan(th), cos = Math.cos(th), sin = Math.sin(th);
+      var tan = Math.tan(th), cos = Math.cos(th), sin = Math.sin(th), s = L * e + out / cos;
       c.clearRect(0, 0, W, H);
+      // Nacht zieht auf, während die Rakete steigt
+      var n = clamp(r * 3, 0, 1), rx = W * (W < 700 ? .84 : .82) + L * (1 - e) * cos * 1, ry = gy0 + rx * tan, i;
+      pin.classList.toggle('night', r > .1);
+      if (n > 0) {
+        var ng = c.createLinearGradient(0, 0, 0, H * .85); ng.addColorStop(0, '#081429'); ng.addColorStop(.6, '#14305F'); ng.addColorStop(1, '#3E6BC4');
+        c.globalAlpha = n; c.fillStyle = ng; c.fillRect(0, 0, W, H); c.fillStyle = '#fff';
+        stars.forEach(function (s, k) { c.globalAlpha = n * s[3] * (.75 + .25 * Math.sin(time * 2 + k)); c.beginPath(); c.arc(s[0], s[1], s[2], 0, 7); c.fill(); }); c.globalAlpha = 1;
+      }
+      if (dt) {
+        if (r > .01 && r < .5 && puffs.length < 90) for (i = 0; i < 3; i++) { var sd = Math.random() < .5 ? -1 : 1; puffs.push({ x: rx + sd * 8, y: ry - 4, vx: sd * (30 + Math.random() * 150), vy: -Math.random() * 26, r: 5 + Math.random() * 9, l: 1, c: Math.random() < .5 ? '#DCE6F6' : '#A9BBD8' }); }
+        puffs = puffs.filter(function (p) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - 1.6 * dt; p.r += 17 * dt; p.l -= dt * .62; return p.l > 0; });
+      }
+      if (rx < W * 1.3) rocket(c, rx, ry + 3, time);
       // Hang
       c.fillStyle = '#0B1D3A'; c.beginPath(); c.moveTo(0, gy0);
-      for (var i = 0; i <= W; i += 8) { var wx = i / cos + s - sx / cos; c.lineTo(i, gy0 + i * tan + Math.sin(wx * .021) * .8 + Math.sin(wx * .19) * .5); }
+      for (i = 0; i <= W; i += 8) { var wx = i / cos + s - sx / cos; c.lineTo(i, gy0 + i * tan + Math.sin(wx * .021) * .8 + Math.sin(wx * .19) * .5); }
       c.lineTo(W, gy0 + W * tan); c.lineTo(W, H); c.lineTo(0, H); c.fill();
       // Wörter im Boden: hell, soweit der Stein darüber gerollt ist
       c.save(); c.translate(sx, gy0 + sx * tan); c.rotate(th);
       c.textBaseline = 'top';
       words.forEach(function (w) {
         var x = w.x - s, y = w.fs * .32;
-        if (x > W * 1.2 || x + w.w < -W * 1.2) return;
+        if (x > W * 1.6 || x + w.w < -W * 1.8) return;
         c.font = '640 ' + w.fs + 'px Inter, sans-serif'; try { c.letterSpacing = (-w.fs * .045) + 'px'; } catch (er) {}
         c.fillStyle = '#24395E'; c.fillText(w.t, x, y);
-        if (x < 0) { c.save(); c.beginPath(); c.rect(-W * 2, 0, W * 2, w.fs * 2); c.clip(); c.fillStyle = '#fff'; c.fillText(w.t, x, y); c.restore(); }
+        if (x < 0) { c.save(); c.beginPath(); c.rect(-W * 3, 0, W * 3, w.fs * 2); c.clip(); c.fillStyle = '#fff'; c.fillText(w.t, x, y); c.restore(); }
       });
       c.restore();
       // Fels: um geneigte Achse gerollt, exakt auf den Boden gesetzt
@@ -222,7 +266,7 @@
       c.save(); c.translate(sx, gy0 + sx * tan); c.rotate(th); c.fillStyle = '#5C6F93';
       dust = dust.filter(function (d) { d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 900 * dt; d.l -= dt; if (d.y > 0 && d.vy > 0) { d.y = 0; d.vy *= -.35; d.vx *= .5; } if (d.l <= 0) return false; c.globalAlpha = Math.min(1, d.l * 2); c.fillRect(d.x - s - d.r, d.y - d.r * 2, d.r * 2, d.r * 1.7); return true; });
       c.restore();
-      sound.roll(vel / 900);
+      sound.roll(Math.max(vel / 900, r > 0 && r < 1 ? .9 * (1 - r) : 0));
       if (lowI !== lastC && v > 1) { if (Math.random() < .3) sound.knock(vel / 1100); lastC = lowI; }
       lastS = s;
     }
@@ -232,8 +276,11 @@
     addEventListener('resize', function () { if (innerWidth !== pw || Math.abs(cv.clientHeight - H) > 90) { pw = innerWidth; size(); render(0); } });
     if (calm) return;
     scenes.push({ el: track, draw: function (p, dt) {
-      var g = clamp(p * 1.06, 0, 1), d = g - q; q += d * (1 - Math.exp(-dt * 7));
-      if (Math.abs(d) < .0002 && !dust.length) { sound.roll(0); vel = 0; return false; }
+      // letztes Stück: der Fels rollt aus eigener Kraft aus dem Bild; beim Hochscrollen kommt er zurück
+      var g = clamp(p / .72, 0, 1), d = g - q, go = p > .72 && q > .97 ? 1 : 0, u0 = u, r0 = r; q += d * (1 - Math.exp(-dt * 7));
+      u = clamp(u + (go ? dt / 1.5 : -dt / .8), 0, 1);
+      r = clamp(r + (go && u > .55 ? dt / 4.2 : go ? 0 : -dt / .9), 0, 1);
+      if (Math.abs(d) < .0002 && u === u0 && r === r0 && !dust.length && !puffs.length) { sound.roll(0); vel = 0; return false; }
       render(dt); return true;
     }, stop: function () { sound.roll(0); } });
   })();

@@ -1,0 +1,43 @@
+/* facts.css – Zahlen-Band, gleich auf Startseite und Leistungsseiten.
+ * Jede Zahl bekommt ein kleines Bild, das zeigt, was sie bedeutet (facts.js).
+ */
+.facts, .tools { border: 0 !important; }
+.facts + .tools { margin-top: -1px; }
+.facts { background: #0B1D3A; padding: 72px 0 80px; }
+.facts-row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 64px); }
+.fact-fig { display: block; width: 100%; height: 120px; margin-bottom: 28px; }
+@media (scripting: none) { .fact-fig { display: none; } }
+.fact-num { font-size: clamp(2.5rem, 4.7vw, 4.25rem); font-weight: 640; letter-spacing: -.045em; line-height: 1.2; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fact-txt { margin-top: 6px; max-width: 26ch; font-size: 1rem; line-height: 1.5; color: #C6D3E8; }
+.fact-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fact-roll { display: inline-flex; }
+.fact-roll > span { display: block; height: 1.2em; overflow: hidden; }
+.fact-roll i { display: block; font-style: normal; transform: translateY(var(--from)); transition: transform 1.5s cubic-bezier(.2, .8, .2, 1) var(--d); }
+.fact.in .fact-roll i { transform: translateY(var(--to)); }
+.fact-roll b { display: block; height: 1.2em; font-weight: inherit; }
+@media (max-width: 900px) {
+  .facts { padding: 56px 0 60px; }
+  .facts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; }
+  .facts-row[style*="3"] { grid-template-columns: minmax(0, 1fr); }
+  .fact-fig { height: 92px; margin-bottom: 16px; }
+  .facts-row[style*="3"] .fact-fig { max-width: 300px; }
+  .fact-txt { font-size: .9375rem; }
+}
+
+/* Werkzeuge: Namen in unserer Schrift, bewusst ohne fremde Logos */
+.tools { background: #0B1D3A; padding: 8px 0 72px; overflow: hidden; }
+.home .tools h2, .tools h2 { margin: 0; max-width: none; padding-top: 36px; border-top: 1px solid #24406F; font-size: 1.125rem; font-weight: 560; letter-spacing: -.01em; line-height: 1.4; color: #C6D3E8; }
+.tools-view { margin: 28px 0 30px; }
+.tools-run { display: flex; width: max-content; }
+.tools ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.tools li { padding-right: clamp(40px, 5vw, 84px); }
+.tools li a, .tools li span { display: block; padding: 6px 0; font-size: clamp(1.9rem, 3.6vw, 3.25rem); font-weight: 620; letter-spacing: -.04em; line-height: 1.2; white-space: nowrap; color: #7F98C4; }
+.tools li a { color: #fff; text-decoration: none; background: linear-gradient(#2563EB, #2563EB) no-repeat 0 100% / 0 100%; transition: background-size .45s cubic-bezier(.2, .8, .2, 1); }
+.tools li a:hover, .tools li a:focus-visible { background-size: 100% 100%; }
+.tools a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.tools p { margin: 0; font-size: .9375rem; line-height: 1.6; color: #A9BAD6; }
+.tools p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+/* ohne laufendes Band: umbrechen statt abschneiden */
+.tools:not(.run) .tools-run { width: auto; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.tools:not(.run) ul { flex: 1; flex-wrap: wrap; }
+.tools.run .tools-view { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }

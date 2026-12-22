@@ -25,7 +25,9 @@
   <meta property="og:image" content="https://juliandeutsch.de/img/geo-freelancer-quelle-og.jpg">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../styles.css?v=20261222c">
+  <link rel="stylesheet" href="../styles.css?v=20261222e">
+  <link rel="stylesheet" href="../service.css?v=20261222d">
+  <link rel="stylesheet" href="../facts.css?v=20261222c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -167,7 +169,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="svc">
 
   <!-- ==================== HEADER ==================== -->
   <header class="header" id="header">
@@ -229,11 +231,8 @@
   </div>
 
   <!-- HERO -->
-  <section class="page-hero hero-visual">
-    <div class="hero-media">
-      <img class="hero-media-img" src="../img/geo-freelancer-quelle-1600.webp" srcset="../img/geo-freelancer-quelle-800.webp 800w, ../img/geo-freelancer-quelle-1600.webp 1600w" sizes="100vw" width="1600" height="914" alt="Eine große Antwortkarte, darunter drei kleine Quellenkarten, eine davon kobaltblau hervorgehoben" loading="eager" fetchpriority="high" decoding="async">
-      <span class="hero-ai">KI-generierte Illustration</span>
-    </div>
+  <section class="page-hero sv-hero">
+    
     <div class="container">
       <div class="page-hero-content">
         <span class="kicker">GEO Freelancer · Essen · DACH</span>
@@ -244,29 +243,34 @@
           <a href="#leistungen" class="btn btn-secondary">Leistungen ansehen</a>
         </div>
       </div>
+      <div class="sv-stage" data-scene="chat" role="img" aria-label="Animation: In einer KI-Antwort rückt dein Unternehmen auf den ersten Platz"></div>
     </div>
   </section>
 
   <!-- KENNZAHLEN -->
+  <section class="facts">
+    <div class="container">
+      <div class="facts-row" style="--cols:3">
+        <div class="fact" data-f="daily"><canvas class="fact-fig" aria-hidden="true"></canvas><div class="fact-num">Täglich</div><div class="fact-txt">GEO- und KI-Praxis, immer auf dem neuesten Stand</div></div>
+        <div class="fact" data-f="years"><canvas class="fact-fig" aria-hidden="true"></canvas><div class="fact-num">10+</div><div class="fact-txt">Jahre SEO und Journalismus</div></div>
+        <div class="fact" data-f="stars"><canvas class="fact-fig" aria-hidden="true"></canvas><div class="fact-num">5,0</div><div class="fact-txt">Sterne bei Google</div></div>
+      </div>
+    </div>
+  </section>
   <section class="who-block">
     <div class="container">
-      <div class="who-grid">
-        <div class="who-stat"><div class="who-number">2+</div><div class="who-label">Jahre GEO- und KI-Praxis</div></div>
-        <div class="who-stat"><div class="who-number">10</div><div class="who-label">Jahre SEO und Journalismus</div></div>
-        <div class="who-stat"><div class="who-number">5,0</div><div class="who-label">Sterne bei Google</div></div>
-      </div>
-      <p class="who-text">GEO ist kein Trick, der SEO ersetzt. KI-Systeme zitieren die Seiten, die Google ohnehin für vertrauenswürdig hält, bevorzugt solche mit klarer Struktur, belegten Fakten und erkennbaren Autoren. Genau das ist seit zehn Jahren mein Handwerk: als <a href="/seo-freelancer/">SEO Freelancer</a>, Journalist und Texter. Seit über zwei Jahren arbeite ich täglich mit ChatGPT, Claude und Perplexity, baue <a href="/prozessautomatisierung/">KI-Workflows</a> und messe, welche Inhalte in Antworten landen. Diese Kombination ist das, was ein <strong>GEO Freelancer</strong> braucht.</p>
+      <p class="who-text">GEO ist kein Trick, der SEO ersetzt. KI-Systeme zitieren die Seiten, die Google ohnehin für vertrauenswürdig hält, bevorzugt solche mit klarer Struktur, belegten Fakten und erkennbaren Autoren. Genau das ist seit zehn Jahren mein Handwerk: als <a href="/seo-freelancer/">SEO Freelancer</a>, Journalist und Texter. Seit Jahren arbeite ich täglich mit ChatGPT, Claude und Perplexity, baue <a href="/prozessautomatisierung/">KI-Workflows</a> und messe, welche Inhalte in Antworten landen. Diese Kombination ist das, was ein <strong>GEO Freelancer</strong> braucht.</p>
     </div>
   </section>
 
   <!-- WAS IST GEO -->
   <section class="advantages">
     <div class="container">
-      <div class="advantages-content">
+      <div class="advantages-content"><div class="sv-head">
         <span class="kicker">Grundlagen</span>
         <h2>Was Generative Engine Optimization bedeutet</h2>
         <p class="advantages-intro">Bei einer klassischen Suche bekommst du zehn Links. Bei ChatGPT, Perplexity, Gemini oder Googles AI Overviews bekommst du eine Antwort, die aus mehreren Quellen zusammengesetzt ist. Ob dein Unternehmen darin vorkommt, entscheidet sich an vier Stellen:</p>
-        <div class="advantages-list">
+        </div><div class="advantages-list">
           <div class="advantage-item"><div class="advantage-number">01</div><div><h3>Wird deine Seite überhaupt gelesen?</h3><p>KI-Crawler müssen Zugriff haben (robots.txt, llms.txt, keine Blockaden), die Seite muss schnell laden und sauber strukturiert sein. Viele Websites sperren KI-Bots aus Reflex aus und wundern sich über fehlende Nennungen.</p></div></div>
           <div class="advantage-item"><div class="advantage-number">02</div><div><h3>Beantwortet dein Inhalt die Frage direkt?</h3><p>KI-Systeme zerlegen eine Frage in Teilfragen und suchen für jede eine klare Antwort. Absätze mit Definition, Zahl, Quelle und Beispiel werden zitiert, Marketing-Fließtext nicht. Wie das funktioniert, erkläre ich in der <a href="/blog/query-fan-out-analyse/">Query Fan-Out-Analyse</a>.</p></div></div>
           <div class="advantage-item"><div class="advantage-number">03</div><div><h3>Wird dein Unternehmen anderswo genannt?</h3><p>KI-Antworten stützen sich stark auf Drittquellen: Verzeichnisse, Vergleichsseiten, Fachartikel, Bewertungen, Reddit und LinkedIn. Wer nur auf der eigenen Website existiert, taucht selten auf. Mehr dazu unter <a href="/blog/seo-everywhere/">SEO Everywhere</a>.</p></div></div>
@@ -277,7 +281,7 @@
   </section>
 
   <!-- LEISTUNGEN -->
-  <section class="services-detail" id="leistungen">
+  <section class="services-detail sv-stack" id="leistungen">
     <div class="container">
       <div class="section-header">
         <span class="kicker">Leistungen</span>
@@ -325,7 +329,7 @@
       <div class="pricing-cta">
         <p>Welches Modell passt, klären wir im kostenlosen Erstgespräch.</p>
         <div class="pricing-cta-buttons">
-          <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Direkt anrufen</a>
+          <a href="tel:+491736133430" class="btn btn-primary btn-arrow">Direkt anrufen</a>
           <a href="/kontakt/" class="btn btn-secondary">Kontaktformular nutzen</a>
         </div>
       </div>
@@ -402,7 +406,7 @@
       <h2>Wird dein Unternehmen in ChatGPT genannt?</h2>
       <p>Im kostenlosen Erstgespräch prüfe ich deine fünf wichtigsten Kundenfragen live in ChatGPT, Perplexity und Google. Du siehst sofort, wo du stehst.</p>
       <div class="cta-banner-buttons">
-        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
+        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">Jetzt anrufen</a>
         <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
       </div>
     </div>
@@ -446,7 +450,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Julian Deutsch. Alle Rechte vorbehalten.</span>
+        <span>&copy; 2027 Julian Deutsch. Alle Rechte vorbehalten.</span>
         <div class="footer-legal">
           <a href="/impressum/">Impressum</a>
           <a href="/datenschutz/">Datenschutz</a>
@@ -482,6 +486,10 @@
   </script>
 
   <script src="/consent.js" defer></script>
-  <script src="/motion.js?v=20261222" defer></script>
+  <script src="/sound.js?v=20261222c" defer></script>
+  <script src="/sky.js?v=20261222a" defer></script>
+  <script src="/motion.js?v=20261222b" defer></script>
+  <script src="/facts.js?v=20261222b" defer></script>
+  <script src="/service.js?v=20261222d" defer></script>
 </body>
 </html>
