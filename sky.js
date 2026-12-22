@@ -35,7 +35,7 @@
     self.size(); return self;
   }
   function tick(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; live.forEach(function (s) { s.draw(now / 1000, dt); }); raf = live.length ? requestAnimationFrame(tick) : 0; }
-  var all = Array.prototype.map.call(document.querySelectorAll('.h-audit, .h-stage, .cta-banner, .footer'), Sky);
+  var all = Array.prototype.map.call(document.querySelectorAll('.h-audit, .h-stage, .h-why, .home .testimonials, .h-regions, .facts, .cta-banner, .footer'), Sky);
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { all.forEach(function (s) { s.size(); }); }); all.forEach(function (s) { ro.observe(s.el); }); }
   if (calm) return;
   var io = new IntersectionObserver(function (es) {
