@@ -4,8 +4,20 @@
  */
 (function () {
   'use strict';
+  /* ---------- 0. Leistungen-Menü: Tastatur + Touch (läuft immer) ---------- */
+  document.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+    var b = dd.querySelector('.nav-dropdown-trigger');
+    if (!b) return;
+    var set = function (on) { dd.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on); };
+    b.addEventListener('click', function () { set(!dd.classList.contains('is-open')); });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) set(false); });
+    dd.addEventListener('mouseleave', function () { set(false); });
+    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+  });
+
   var mm = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
   if (mm('(prefers-reduced-motion: reduce)')) return;
+  var isHome = document.body.classList.contains('home'); // Startseite: eigene Regie in home.js
   var finePointer = mm('(hover: hover) and (pointer: fine)');
   var root = document.documentElement;
   root.classList.add('js-motion');
@@ -20,7 +32,7 @@
     '.cta-banner .container', '.tool-preview', '.tool-form', '.glossar-aside-card',
     '.article-aside-card', '.automation-flow', '.augenhoehe-head', '.augenhoehe-visual', '.kl-svg', '.stein-scene', '.case-chart'
   ].join(',');
-  var els = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function (el) {
+  var els = Array.prototype.slice.call(isHome ? [] : document.querySelectorAll(SEL)).filter(function (el) {
     return !el.closest('.hero-visual, .page-hero, .article-hero, .logos-track');
   });
   // Staffelung: Index unter Geschwistern desselben Typs
@@ -80,7 +92,7 @@
   }
 
   /* ---------- 3. Spotlight auf Karten (folgt der Maus) ---------- */
-  if (finePointer) {
+  if (finePointer && !isHome) {
     document.querySelectorAll('.service-card, .detail-card, .target-card, .insight-card, .blog-card, .related-article-card, .testimonial-card').forEach(function (card) {
       card.classList.add('spot');
       card.addEventListener('pointermove', function (e) {

@@ -3999,7 +3999,7 @@ h1 {
 
 /* ============================================
    MOBILE NAV 2.0 – gruppiertes Burger-Menü
-   Leistungen/Regionen als Akkordeon statt
+   Leistungen als Akkordeon statt
    19 flacher Links.
    ============================================ */
 .nav-mobile-group {
@@ -4334,3 +4334,16 @@ h1 {
 .article-content .article-keyfacts ul { margin: 0; padding-left: 1.1rem; }
 .article-content .article-keyfacts li { color: #e6ebf5; margin: .3rem 0; }
 .article-content .article-keyfacts strong { color: #fff; }
+
+
+/* ==================== NAVIGATION 2026-12: gruppiertes Leistungsmenü ==================== */
+.nav-dropdown-menu.nav-mega { display: grid; grid-template-columns: repeat(3, max-content); gap: 8px 20px; padding: 20px; min-width: 0; }
+.nav-group { display: flex; flex-direction: column; }
+.nav-group-title { padding: 0 12px 8px; font-size: .875rem; font-weight: 700; color: var(--color-primary); }
+.nav-mega .nav-group a { padding: 10px 12px; white-space: nowrap; }
+.nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-dropdown.is-open .nav-dropdown-trigger svg { transform: rotate(180deg); }
+.nav-dropdown::after { content: ""; position: absolute; left: -16px; right: -16px; top: 100%; height: 14px; }
+
+/* Kicker ruhiger: normale Schreibweise, eine Farbe */
+.kicker { text-transform: none; letter-spacing: 0; font-size: .9375rem; background: none; -webkit-text-fill-color: currentColor; color: #2563EB; }
