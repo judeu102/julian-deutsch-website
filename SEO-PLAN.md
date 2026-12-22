@@ -432,6 +432,10 @@ Die Seite muss drei Dinge gleichzeitig leisten:
 ### Nachtrag 21.12.2026
 - **Neu veröffentlicht:** /blog/claude-opus-5-6/ (News zum Release am 21.12., Quelle Anthropic; „claude opus“ 1.400/Mo laut Sistrix). Bilder über Artlist. To-do: unabhängige Tests ergänzen, sobald verfügbar.
 
+### Nachtrag 22.12.2026
+- **Neu:** /blog/ki-singularitaet/ („ki singularität“ 100/Mo laut Sistrix, Fragen wie „was ist singularität einfach erklärt“ deutlich mehr, überwiegend Physik). Bei neuen Aussagen der Labore aktualisieren.
+- **2027:** Startseite, Leistungsseiten und Footer umgestellt. Blogtitel mit „2026“ einzeln im Januar prüfen: erst Inhalt aktualisieren, dann Jahr ändern.
+
 ## Anhang: Begleitdokumente
 
 - **`CLAUDE.md`** – Implementierungsanweisungen für Claude Code (Sitestruktur, Meta-Tags, Schema, Komponenten, Performance-Regeln).
