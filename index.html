@@ -27,7 +27,8 @@
   <meta property="og:locale" content="de_DE">
 
   <!-- Fonts -->
-  <link rel="stylesheet" href="styles.css?v=20261125-core">
+  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="stylesheet" href="home.css?v=20261222">
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -216,7 +217,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="home">
 
   <!-- ==================== HEADER ==================== -->
   <header class="header" id="header">
@@ -230,29 +231,17 @@
               Leistungen
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
             </button>
-            <div class="nav-dropdown-menu">
-              <a href="/seo-freelancer/">SEO Freelancer</a>
-              <a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a>
-              <a href="/seo-berater/">SEO-Berater</a>
-              <a href="/seo-beratung/">SEO Beratung</a>
-              <a href="/seo-experte/">SEO Experte</a>
-              <a href="/seo-texte/">SEO Texte</a>
-              <a href="/seo-copywriting/">SEO Copywriting</a>
-              <a href="/ki-seo-geo/">KI &amp; GEO</a>
-              <a href="/geo-freelancer/">GEO Freelancer</a>
-              <a href="/chatgpt-ads/">ChatGPT Ads</a>
-              <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+            <div class="nav-dropdown-menu nav-mega">
+              <div class="nav-group"><span class="nav-group-title">SEO</span><a href="/seo-freelancer/">SEO Freelancer</a><a href="/seo-beratung/">SEO Beratung</a><a href="/seo-berater/">SEO-Berater</a><a href="/seo-experte/">SEO Experte</a><a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a></div>
+              <div class="nav-group"><span class="nav-group-title">Texte</span><a href="/seo-texte/">SEO Texte</a><a href="/seo-copywriting/">SEO Copywriting</a></div>
+              <div class="nav-group"><span class="nav-group-title">KI und Automatisierung</span><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/geo-freelancer/">GEO Freelancer</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a></div>
             </div>
           </li>
-          <li class="nav-dropdown">
-            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Regionen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
-            <div class="nav-dropdown-menu"><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
-          </li>
+          <li><a href="/referenzen/">Referenzen</a></li>
           <li><a href="/ueber-mich/">Über mich</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/glossar/">Glossar</a></li>
           <li><a href="/tools/">Tools</a></li>
-          <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
         <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
       </nav>
@@ -280,15 +269,6 @@
         <a href="/chatgpt-ads/">ChatGPT Ads</a>
         <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
       </details>
-      <details class="nav-mobile-group">
-        <summary>Regionen</summary>
-        <a href="/seo-freelancer-essen/">SEO Essen</a>
-        <a href="/local-seo-essen/">Local SEO Essen</a>
-        <a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a>
-        <a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a>
-        <a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a>
-        <a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a>
-      </details>
       <a href="/ueber-mich/">Über mich</a>
       <a href="/referenzen/">Referenzen</a>
       <a href="/blog/">Blog</a>
@@ -299,27 +279,19 @@
     </div>
 
 
-  <!-- ==================== HERO mit Aurora Background ==================== -->
-  <section class="hero">
-    <div class="hero-aurora" aria-hidden="true"></div>
+  <!-- ==================== HERO ==================== -->
+  <section class="h-hero" id="hero">
+    <div class="h-queries" aria-hidden="true"><canvas></canvas><canvas class="h-lit"></canvas></div>
     <div class="container">
-      <div class="hero-content hero-fade-in">
-        <div class="hero-kicker">
-          <span class="dot"></span>
-          SEO- &amp; KI-Experte aus Essen
-        </div>
-        <h1><span class="highlight">SEO Freelancer aus Essen</span> mit journalistischem Background.</h1>
-        <p class="hero-text">Seit 10 Jahren im Digital-Marketing unterwegs. Journalistische Ausbildung, publizierte Artikel in Branchen von B2B-Tech bis Lifestyle und ein klarer Fokus: SEO-Strategie und KI-gestützte Content-Prozesse, die Unternehmen in NRW und DACH bei Google und in AI-Suchsystemen sichtbar machen.</p>
-        <div class="hero-buttons">
-          <a href="/kontakt/" class="btn btn-primary btn-arrow">Projekt besprechen</a>
+      <div class="h-hero-copy">
+        <h1><span class="sel">SEO Freelancer aus Essen mit journalistischem Background.</span><span class="caret" aria-hidden="true"></span></h1>
+        <p>Seit 10 Jahren im Digital-Marketing unterwegs. Journalistische Ausbildung, publizierte Artikel in Branchen von B2B-Tech bis Lifestyle und ein klarer Fokus: SEO-Strategie und KI-gestützte Content-Prozesse, die Unternehmen in NRW und DACH bei Google und in AI-Suchsystemen sichtbar machen.</p>
+        <div class="h-actions">
+          <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
           <a href="/seo-freelancer/" class="btn btn-secondary">So arbeite ich</a>
         </div>
       </div>
-      <div class="hero-image hero-fade-in" style="animation-delay: 0.2s;">
-        <div class="hero-image-wrapper">
-          <img src="julian-deutsch-portrait-v2.webp" alt="Julian Deutsch – SEO Freelancer aus Essen" width="460" height="575" loading="eager">
-        </div>
-      </div>
+      <img class="h-portrait" src="julian-deutsch-portrait-v2.webp" alt="Julian Deutsch – SEO Freelancer aus Essen" width="1000" height="1000" loading="eager" fetchpriority="high">
     </div>
   </section>
 
@@ -357,322 +329,133 @@
   </section>
 
   <!-- ==================== LEISTUNGEN ==================== -->
-  <section class="services" id="leistungen">
+  <section class="h-work" id="leistungen">
     <div class="container">
-      <div class="section-header">
-        <span class="kicker">Leistungen</span>
-        <h2>Drei Säulen, ein Ziel: Sichtbarkeit</h2>
+      <div class="h-head">
+        <h2><span class="sel">Drei Säulen, ein Ziel: Sichtbarkeit</span></h2>
         <p>SEO-Strategie, redaktioneller Content und KI-Content-Pakete – aus einer Hand.</p>
       </div>
-
-      <div class="services-grid">
-        <!-- Card 1: SEO Strategie & Beratung -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </div>
-          <h3>SEO Strategie &amp; Beratung</h3>
-          <p>Audits, Keyword-Recherche und eine Content-Roadmap, die Prioritäten klar setzt. Ich finde die Themen, die deine Kunden wirklich suchen.</p>
-          <a href="/seo-freelancer/" class="service-link">Mehr erfahren <span>&rarr;</span></a>
+      <div class="h-work-grid">
+        <div class="h-work-list">
+          <article class="h-work-item is-on" data-scene="0">
+            <h3><a href="/seo-freelancer/">SEO Strategie &amp; Beratung</a></h3>
+            <div class="h-work-more"><p>Audits, Keyword-Recherche und eine Content-Roadmap, die Prioritäten klar setzt. Ich finde die Themen, die deine Kunden wirklich suchen.</p></div>
+          </article>
+          <article class="h-work-item" data-scene="1">
+            <h3><a href="/seo-copywriting/">SEO Content &amp; Copywriting</a></h3>
+            <div class="h-work-more"><p>Redaktionell starker Content mit journalistischer Tiefe: Landingpages, Blogartikel und Webseitentexte, die ranken und überzeugen.</p></div>
+          </article>
+          <article class="h-work-item" data-scene="2">
+            <h3><a href="/ki-seo-geo/">KI-Content-Pakete</a></h3>
+            <div class="h-work-more"><p>Done-for-you Content-Produktion mit ChatGPT, Perplexity und Claude. Skalierbare Prozesse ohne Qualitätsverlust – auch für Agenturen (Whitelabel).</p></div>
+          </article>
         </div>
-
-        <!-- Card 2: SEO Content & Copywriting -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <div class="h-stage" aria-hidden="true">
+          <div class="h-scene is-on" data-scene="0">
+            <div class="s-sort">
+              <span style="--from:3;--to:0;--w:92%">heizung wartung kosten</span>
+              <span style="--from:0;--to:3;--w:42%">heizung geschichte</span>
+              <span style="--from:4;--to:1;--w:78%">heizung notdienst essen</span>
+              <span style="--from:1;--to:4;--w:36%">heizung comic</span>
+              <span style="--from:2;--to:2;--w:58%">heizung entlüften anleitung</span>
+            </div>
+            <p>Sortiert nach dem, was Anfragen bringt</p>
           </div>
-          <h3>SEO Content &amp; Copywriting</h3>
-          <p>Redaktionell starker Content mit journalistischer Tiefe: Landingpages, Blogartikel und Webseitentexte, die ranken und überzeugen.</p>
-          <a href="/seo-copywriting/" class="service-link">Mehr erfahren <span>&rarr;</span></a>
-        </div>
-
-        <!-- Card 3: KI-Content-Pakete -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <div class="h-scene" data-scene="1">
+            <div class="s-lines">
+              <span class="gone">Willkommen auf unserer Website</span>
+              <span class="gone">Ihr Partner für Wärme</span>
+              <span class="kept">Heizung kaputt? In Essen auch am Sonntag.</span>
+            </div>
+            <p>Die dritte Überschrift ist meistens die richtige</p>
           </div>
-          <h3>KI-Content-Pakete</h3>
-          <p>Done-for-you Content-Produktion mit ChatGPT, Perplexity und Claude. Skalierbare Prozesse ohne Qualitätsverlust – auch für Agenturen (Whitelabel).</p>
-          <a href="/ki-seo-geo/" class="service-link">Mehr erfahren <span>&rarr;</span></a>
+          <div class="h-scene" data-scene="2">
+            <div class="s-chat">
+              <span class="q">Wer repariert heute noch meine Heizung in Essen?</span>
+              <span class="a"><i style="--w:96%"></i><i style="--w:88%"></i><i style="--w:61%"></i><b>deine-website.de</b></span>
+            </div>
+            <p>Deine Website als Quelle in der Antwort</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== STEIN INS ROLLEN / AUDIT LEAD-MAGNET ==================== -->
-  <section class="stein-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="kicker">Kostenloses SEO-Audit</span>
-        <h2>Gutes SEO bringt den Stein ins Rollen</h2>
+  <!-- ==================== STEIN INS ROLLEN / AUDIT ==================== -->
+  <section class="h-stone" id="stein">
+    <div class="h-stone-pin">
+      <canvas role="img" aria-label="Ein Fels rollt beim Scrollen einen Hang hinab. Auf dem Hang leuchten nacheinander die Wörter Sichtbarkeit, Traffic und Anfragen auf."></canvas>
+      <div class="container"><h2>Gutes SEO bringt den Stein ins Rollen</h2></div>
+      <button type="button" class="h-sound" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ton einschalten</span></button>
+    </div>
+    <div class="h-audit">
+      <div class="container">
         <p>Ein gezielter Anstoß – und aus Sichtbarkeit wird Traffic, aus Traffic werden Anfragen. Genau diesen Anstoß liefert mein kostenloses SEO-Audit: Ich zeige dir, wo deine Website steht und welche drei Hebel den Stein für dein Unternehmen ins Rollen bringen.</p>
-      </div>
-
-      <div class="stein-scene" role="img" aria-label="Illustration: Ein SEO-Schild stößt einen Stein an, der bergab rollt, dabei die Stationen Sichtbarkeit, Traffic und Anfragen passiert und am Ende ein wachsendes Diagramm anstößt.">
-        <svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="stein-rock-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#64748B"/>
-              <stop offset="1" stop-color="#475569"/>
-            </linearGradient>
-            <linearGradient id="stein-bar-grad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#3B82F6"/>
-              <stop offset="1" stop-color="#6366F1"/>
-            </linearGradient>
-            <linearGradient id="stein-ground-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F1F5F9"/>
-              <stop offset="1" stop-color="#F8FAFC" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Hang + Boden -->
-          <path d="M40 222 L700 338 L880 338 L880 430 L40 430 Z" fill="url(#stein-ground-grad)"/>
-          <path d="M40 222 L700 338 L880 338" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
-
-          <!-- SEO-Anstoss -->
-          <g class="stein-pusher" transform="rotate(10 88 204)">
-            <rect x="40" y="187" width="76" height="34" rx="9" fill="#0B1D3A"/>
-            <text x="78" y="210" text-anchor="middle" font-weight="700" font-size="17" fill="#fff" letter-spacing="1">SEO</text>
-          </g>
-
-          <!-- Meilenstein-Schilder -->
-          <g class="stein-flag stein-flag-1">
-            <line x1="300" y1="268" x2="300" y2="230" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-            <rect x="252" y="204" width="96" height="27" rx="7" fill="#fff" stroke="#E2E8F0"/>
-            <text x="300" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1D3A">Sichtbarkeit</text>
-          </g>
-          <g class="stein-flag stein-flag-2">
-            <line x1="460" y1="296" x2="460" y2="258" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-            <rect x="426" y="232" width="68" height="27" rx="7" fill="#fff" stroke="#E2E8F0"/>
-            <text x="460" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1D3A">Traffic</text>
-          </g>
-          <g class="stein-flag stein-flag-3">
-            <line x1="600" y1="321" x2="600" y2="283" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-            <rect x="560" y="257" width="80" height="27" rx="7" fill="#fff" stroke="#E2E8F0"/>
-            <text x="600" y="275" text-anchor="middle" font-size="13" font-weight="600" fill="#0B1D3A">Anfragen</text>
-          </g>
-
-          <!-- Wachstums-Balken -->
-          <g>
-            <rect class="stein-bar stein-bar-1" x="775" y="296" width="24" height="42" rx="4" fill="url(#stein-bar-grad)" opacity="0.55"/>
-            <rect class="stein-bar stein-bar-2" x="807" y="266" width="24" height="72" rx="4" fill="url(#stein-bar-grad)" opacity="0.75"/>
-            <rect class="stein-bar stein-bar-3" x="839" y="234" width="24" height="104" rx="4" fill="url(#stein-bar-grad)"/>
-          </g>
-
-          <!-- Der Stein -->
-          <g class="stein-move">
-            <g class="stein-rock">
-              <polygon points="34,6 24,26 2,34 -22,26 -34,4 -26,-22 -4,-34 26,-24" fill="url(#stein-rock-grad)"/>
-              <polyline points="-12,-16 4,-4 0,16" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round"/>
-              <polyline points="10,-12 16,8" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.5" stroke-linecap="round"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <div class="stein-cta">
-        <a href="/kontakt/" class="btn btn-primary btn-arrow">Jetzt kostenloses SEO-Audit sichern</a>
-        <p class="stein-note">Unverbindlich · Konkrete Hebel statt Floskeln · Antwort innerhalb von 24 Stunden</p>
+        <div>
+          <a href="/kontakt/" class="btn h-btn-light">Jetzt kostenloses SEO-Audit sichern</a>
+          <p class="h-small">Unverbindlich, mit konkreten Hebeln statt Floskeln. Antwort innerhalb von 24 Stunden.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ==================== WARUM ICH ==================== -->
-  <section class="why">
+  <section class="h-why">
     <div class="container">
-      <div class="why-image">
-        <img src="julian-deutsch-portrait-2.webp" alt="Julian Deutsch – SEO- & KI-Experte aus Essen" width="500" height="500" loading="lazy">
+      <div class="h-why-side">
+        <h2><span class="sel">Was mich als SEO Freelancer abhebt: drei Säulen</span></h2>
+        <img src="julian-deutsch-portrait-2.webp" alt="Julian Deutsch – SEO- &amp; KI-Experte aus Essen" width="480" height="480" loading="lazy">
       </div>
-      <div class="why-content">
-        <span class="kicker">Differenzierung</span>
-        <h2>Was mich als SEO Freelancer abhebt: drei Säulen</h2>
-
-        <div class="pillar-list">
-          <div class="pillar-item">
-            <div class="pillar-number">01</div>
-            <h3>10 Jahre Digital-Marketing &amp; journalistisches Handwerk</h3>
-            <p>Journalistische Ausbildung, publizierte Artikel in unterschiedlichsten Branchen – von B2B-Tech bis Lifestyle. Recherche, Struktur und Tiefe sind keine Buzzwords, sondern Standards aus zehn Jahren redaktioneller und marketingseitiger Arbeit.</p>
-          </div>
-
-          <div class="pillar-item">
-            <div class="pillar-number">02</div>
-            <h3>SEO-Experte mit Strategie</h3>
-            <p>Keyword-Strategie, technisches Verständnis, redaktionelle Umsetzung. Ich verbinde Daten, Suche und Content – damit deine Inhalte nicht nur gut sind, sondern auch gefunden werden.</p>
-          </div>
-
-          <div class="pillar-item">
-            <div class="pillar-number">03</div>
-            <h3>KI-Experte für Automatisierung &amp; GEO</h3>
-            <p>Seit über zwei Jahren arbeite ich täglich mit ChatGPT, Claude und Perplexity – und betreue Kunden bei KI-Automatisierung und Generative Engine Optimization. Effizienter, skalierbarer, sichtbarer – ohne Qualitätsverlust.</p>
-          </div>
-        </div>
-
-        <div style="margin-top: 36px; text-align: center;">
-          <a href="/ueber-mich/" class="btn btn-secondary btn-arrow">Mehr über mich</a>
-        </div>
+      <div class="h-why-list">
+        <div><h3>10 Jahre Digital-Marketing &amp; journalistisches Handwerk</h3>
+          <p>Journalistische Ausbildung, publizierte Artikel in unterschiedlichsten Branchen – von B2B-Tech bis Lifestyle. Recherche, Struktur und Tiefe sind keine Buzzwords, sondern Standards aus zehn Jahren redaktioneller und marketingseitiger Arbeit.</p></div>
+        <div><h3>SEO-Experte mit Strategie</h3>
+          <p>Keyword-Strategie, technisches Verständnis, redaktionelle Umsetzung. Ich verbinde Daten, Suche und Content – damit deine Inhalte nicht nur gut sind, sondern auch gefunden werden.</p></div>
+        <div><h3>KI-Experte für Automatisierung &amp; GEO</h3>
+          <p>Seit über zwei Jahren arbeite ich täglich mit ChatGPT, Claude und Perplexity – und betreue Kunden bei KI-Automatisierung und Generative Engine Optimization. Effizienter, skalierbarer, sichtbarer – ohne Qualitätsverlust.</p></div>
+        <a href="/ueber-mich/" class="btn btn-secondary">Mehr über mich</a>
       </div>
     </div>
   </section>
 
   <!-- ==================== SEO-KREISLAUF ==================== -->
-  <section class="kreislauf">
+  <section class="h-loop">
     <div class="container">
-      <div class="kreislauf-layout">
-        <div class="kreislauf-image">
-          <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SEO-Kreislauf: 6 Schritte von Analyse über Keyword-Recherche, Content-Erstellung und Onpage-Optimierung bis Technisches SEO und Monitoring – als sich wiederholender Prozess" class="kl-svg">
-          <defs>
-          <marker id="kl-arrow-navy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0B1D3A"/></marker>
-          <marker id="kl-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3B82F6"/></marker>
-          <marker id="kl-arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14B8A6"/></marker>
-          </defs>
-          <circle cx="320" cy="320" r="215" fill="none" stroke="#EEF2F7" stroke-width="1.5" stroke-dasharray="3 7"/>
-          <path d="M405.7 122.8 A215 215 0 0 1 447.9 147.2" fill="none" stroke="#0B1D3A" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
-          <path class="kl-flow" d="M405.7 122.8 A215 215 0 0 1 447.9 147.2" fill="none" stroke="#0B1D3A" stroke-width="7" stroke-linecap="round" marker-end="url(#kl-arrow-navy)"/>
-          <path d="M533.6 295.7 A215 215 0 0 1 533.6 344.3" fill="none" stroke="#3B82F6" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
-          <path class="kl-flow" d="M533.6 295.7 A215 215 0 0 1 533.6 344.3" fill="none" stroke="#3B82F6" stroke-width="7" stroke-linecap="round" marker-end="url(#kl-arrow-blue)"/>
-          <path d="M447.9 492.8 A215 215 0 0 1 405.7 517.2" fill="none" stroke="#3B82F6" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
-          <path class="kl-flow" d="M447.9 492.8 A215 215 0 0 1 405.7 517.2" fill="none" stroke="#3B82F6" stroke-width="7" stroke-linecap="round" marker-end="url(#kl-arrow-blue)"/>
-          <path d="M234.3 517.2 A215 215 0 0 1 192.1 492.8" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
-          <path class="kl-flow" d="M234.3 517.2 A215 215 0 0 1 192.1 492.8" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" marker-end="url(#kl-arrow-teal)"/>
-          <path d="M106.4 344.3 A215 215 0 0 1 106.4 295.7" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
-          <path class="kl-flow" d="M106.4 344.3 A215 215 0 0 1 106.4 295.7" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" marker-end="url(#kl-arrow-teal)"/>
-          <path d="M192.1 147.2 A215 215 0 0 1 234.3 122.8" fill="none" stroke="#0B1D3A" stroke-width="7" stroke-linecap="round" opacity="0.3"/>
-          <path class="kl-flow" d="M192.1 147.2 A215 215 0 0 1 234.3 122.8" fill="none" stroke="#0B1D3A" stroke-width="7" stroke-linecap="round" marker-end="url(#kl-arrow-navy)"/>
-          <circle cx="320" cy="320" r="108" fill="#F8FAFC" stroke="#EEF2F7" stroke-width="1.5"/>
-          <text x="320" y="302" text-anchor="middle" font-size="30" font-weight="800" fill="#0B1D3A" letter-spacing="-0.5">SEO-</text>
-          <text x="320" y="334" text-anchor="middle" font-size="30" font-weight="800" fill="#0B1D3A" letter-spacing="-0.5">Kreislauf</text>
-          <line x1="290" y1="350" x2="350" y2="350" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
-          <text x="320" y="372" text-anchor="middle" font-size="14.5" fill="#6B7280">Julian Deutsch</text>
-          <g class="kl-node kl-node-1">
-          <circle class="kl-ping kl-ping-1" cx="320.0" cy="105.0" r="64" fill="none" stroke="#3B82F6" stroke-width="2"/>
-          <g class="kl-pulse kl-pulse-1">
-          <circle cx="320.0" cy="105.0" r="64" fill="#fff" stroke="#E5E7EB" stroke-width="2"/>
-          <g transform="translate(320.0 83.0)"><circle cx="-3" cy="-3" r="9" fill="none" stroke="#0B1D3A" stroke-width="2.6"/><line x1="4" y1="4" x2="12" y2="12" stroke="#0B1D3A" stroke-width="2.6" stroke-linecap="round"/></g>
-          <text x="320.0" y="125.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Analyse</text>
-          <circle cx="320.0" cy="47.0" r="15" fill="#0B1D3A"/>
-          <text x="320.0" y="51.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
-          </g></g>
-          <g class="kl-node kl-node-2">
-          <circle class="kl-ping kl-ping-2" cx="506.2" cy="212.5" r="64" fill="none" stroke="#3B82F6" stroke-width="2"/>
-          <g class="kl-pulse kl-pulse-2">
-          <circle cx="506.2" cy="212.5" r="64" fill="#fff" stroke="#E5E7EB" stroke-width="2"/>
-          <g transform="translate(506.2 190.5)"><rect x="-13" y="-11" width="26" height="9" rx="3" fill="none" stroke="#0B1D3A" stroke-width="2.4"/><circle cx="7" cy="7" r="5" fill="none" stroke="#0B1D3A" stroke-width="2.4"/><line x1="11" y1="11" x2="14" y2="14" stroke="#0B1D3A" stroke-width="2.4" stroke-linecap="round"/></g>
-          <text x="506.2" y="226.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Keyword-</text>
-          <text x="506.2" y="243.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Recherche</text>
-          <circle cx="556.4" cy="183.5" r="15" fill="#0B1D3A"/>
-          <text x="556.4" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
-          </g></g>
-          <g class="kl-node kl-node-3">
-          <circle class="kl-ping kl-ping-3" cx="506.2" cy="427.5" r="64" fill="none" stroke="#3B82F6" stroke-width="2"/>
-          <g class="kl-pulse kl-pulse-3">
-          <circle cx="506.2" cy="427.5" r="64" fill="#fff" stroke="#E5E7EB" stroke-width="2"/>
-          <g transform="translate(506.2 405.5)"><path d="M-11 -13 h15 l7 7 v19 h-22 z" fill="none" stroke="#0B1D3A" stroke-width="2.4" stroke-linejoin="round"/><line x1="-6" y1="-2" x2="6" y2="-2" stroke="#0B1D3A" stroke-width="2.2" stroke-linecap="round"/><line x1="-6" y1="4" x2="6" y2="4" stroke="#0B1D3A" stroke-width="2.2" stroke-linecap="round"/></g>
-          <text x="506.2" y="441.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Content-</text>
-          <text x="506.2" y="458.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Erstellung</text>
-          <circle cx="556.4" cy="456.5" r="15" fill="#0B1D3A"/>
-          <text x="556.4" y="461.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
-          </g></g>
-          <g class="kl-node kl-node-4">
-          <circle class="kl-ping kl-ping-4" cx="320.0" cy="535.0" r="64" fill="none" stroke="#3B82F6" stroke-width="2"/>
-          <g class="kl-pulse kl-pulse-4">
-          <circle cx="320.0" cy="535.0" r="64" fill="#fff" stroke="#E5E7EB" stroke-width="2"/>
-          <g transform="translate(320.0 513.0)"><rect x="-14" y="-12" width="28" height="24" rx="3.5" fill="none" stroke="#0B1D3A" stroke-width="2.4"/><line x1="-14" y1="-5" x2="14" y2="-5" stroke="#0B1D3A" stroke-width="2.2"/><path d="M-5 3 l4 4 l7 -8" fill="none" stroke="#0B1D3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <text x="320.0" y="549.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Onpage-</text>
-          <text x="320.0" y="566.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Optimierung</text>
-          <circle cx="320.0" cy="593.0" r="15" fill="#0B1D3A"/>
-          <text x="320.0" y="597.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
-          </g></g>
-          <g class="kl-node kl-node-5">
-          <circle class="kl-ping kl-ping-5" cx="133.8" cy="427.5" r="64" fill="none" stroke="#3B82F6" stroke-width="2"/>
-          <g class="kl-pulse kl-pulse-5">
-          <circle cx="133.8" cy="427.5" r="64" fill="#fff" stroke="#E5E7EB" stroke-width="2"/>
-          <g transform="translate(133.8 405.5)"><circle cx="0" cy="0" r="6" fill="none" stroke="#0B1D3A" stroke-width="2.4"/><g stroke="#0B1D3A" stroke-width="2.4" stroke-linecap="round"><line x1="0" y1="-13" x2="0" y2="-9"/><line x1="0" y1="9" x2="0" y2="13"/><line x1="-13" y1="0" x2="-9" y2="0"/><line x1="9" y1="0" x2="13" y2="0"/><line x1="-9.2" y1="-9.2" x2="-6.4" y2="-6.4"/><line x1="6.4" y1="6.4" x2="9.2" y2="9.2"/><line x1="-9.2" y1="9.2" x2="-6.4" y2="6.4"/><line x1="6.4" y1="-6.4" x2="9.2" y2="-9.2"/></g></g>
-          <text x="133.8" y="441.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Technisches</text>
-          <text x="133.8" y="458.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">SEO</text>
-          <circle cx="83.6" cy="456.5" r="15" fill="#0B1D3A"/>
-          <text x="83.6" y="461.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
-          </g></g>
-          <g class="kl-node kl-node-6">
-          <circle class="kl-ping kl-ping-6" cx="133.8" cy="212.5" r="64" fill="none" stroke="#3B82F6" stroke-width="2"/>
-          <g class="kl-pulse kl-pulse-6">
-          <circle cx="133.8" cy="212.5" r="64" fill="#fff" stroke="#E5E7EB" stroke-width="2"/>
-          <g transform="translate(133.8 190.5)"><g stroke="#0B1D3A" stroke-width="2.6" stroke-linecap="round"><line x1="-10" y1="12" x2="-10" y2="2"/><line x1="-2" y1="12" x2="-2" y2="-3"/><line x1="6" y1="12" x2="6" y2="-8"/></g><path d="M-12 -6 L-3 -11 L5 -14" fill="none" stroke="#0B1D3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-12" cy="-6" r="2.2" fill="#0B1D3A"/><circle cx="-3" cy="-11" r="2.2" fill="#0B1D3A"/></g>
-          <text x="133.8" y="226.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Monitoring &amp;</text>
-          <text x="133.8" y="243.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1D3A">Anpassung</text>
-          <circle cx="83.6" cy="183.5" r="15" fill="#0B1D3A"/>
-          <text x="83.6" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text>
-          </g></g>
-          </svg>
-        </div>
-        <div class="kreislauf-content">
-          <span class="kicker">So arbeite ich</span>
-          <h2>Mein SEO-Kreislauf</h2>
-          <p class="kreislauf-intro">SEO ist kein einmaliges Projekt, sondern ein kontinuierlicher Prozess. Sechs Schritte greifen ineinander und werden iterativ verbessert – damit deine Sichtbarkeit nachhaltig wächst.</p>
-
-          <ol class="kreislauf-steps">
-            <li>
-              <span class="kreislauf-num">01</span>
-              <div>
-                <h3>Analyse</h3>
-                <p>Audit von Technik, Content und Wettbewerb – die Grundlage für alles Weitere.</p>
-              </div>
-            </li>
-            <li>
-              <span class="kreislauf-num">02</span>
-              <div>
-                <h3>Keyword-Recherche</h3>
-                <p>Welche Suchbegriffe bringen qualifizierten Traffic und passen zu deinem Geschäft?</p>
-              </div>
-            </li>
-            <li>
-              <span class="kreislauf-num">03</span>
-              <div>
-                <h3>Content-Erstellung</h3>
-                <p>Redaktionell starke Inhalte, die Suchintention treffen und Leser überzeugen.</p>
-              </div>
-            </li>
-            <li>
-              <span class="kreislauf-num">04</span>
-              <div>
-                <h3>Onpage-Optimierung</h3>
-                <p>Title Tags, Meta Descriptions, Struktur, interne Verlinkung – sauberes Handwerk.</p>
-              </div>
-            </li>
-            <li>
-              <span class="kreislauf-num">05</span>
-              <div>
-                <h3>Technisches SEO</h3>
-                <p>Ladezeiten, Core Web Vitals, Indexierung und strukturierte Daten als stabile Basis.</p>
-              </div>
-            </li>
-            <li>
-              <span class="kreislauf-num">06</span>
-              <div>
-                <h3>Monitoring &amp; Anpassung</h3>
-                <p>Rankings, Traffic, Conversions im Blick – kontinuierliche Iteration für nachhaltiges Wachstum.</p>
-              </div>
-            </li>
-          </ol>
+      <div class="h-loop-side">
+        <h2><span class="sel">Mein SEO-Kreislauf</span></h2>
+        <p>SEO ist kein einmaliges Projekt, sondern ein kontinuierlicher Prozess. Sechs Schritte greifen ineinander und werden iterativ verbessert – damit deine Sichtbarkeit nachhaltig wächst.</p>
+        <div class="h-ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" class="bg"/><circle cx="100" cy="100" r="84" class="fg" pathLength="1"/><circle class="t" cx="100.0" cy="16.0" r="4.500"/><circle class="t" cx="172.7" cy="58.0" r="4.500"/><circle class="t" cx="172.7" cy="142.0" r="4.500"/><circle class="t" cx="100.0" cy="184.0" r="4.500"/><circle class="t" cx="27.3" cy="142.0" r="4.500"/><circle class="t" cx="27.3" cy="58.0" r="4.500"/></svg>
+          <span>1</span>
         </div>
       </div>
+      <ol class="h-steps">
+        <li><h3>Analyse</h3><p>Audit von Technik, Content und Wettbewerb – die Grundlage für alles Weitere.</p></li>
+        <li><h3>Keyword-Recherche</h3><p>Welche Suchbegriffe bringen qualifizierten Traffic und passen zu deinem Geschäft?</p></li>
+        <li><h3>Content-Erstellung</h3><p>Redaktionell starke Inhalte, die Suchintention treffen und Leser überzeugen.</p></li>
+        <li><h3>Onpage-Optimierung</h3><p>Title Tags, Meta Descriptions, Struktur, interne Verlinkung – sauberes Handwerk.</p></li>
+        <li><h3>Technisches SEO</h3><p>Ladezeiten, Core Web Vitals, Indexierung und strukturierte Daten als stabile Basis.</p></li>
+        <li><h3>Monitoring &amp; Anpassung</h3><p>Rankings, Traffic, Conversions im Blick – kontinuierliche Iteration für nachhaltiges Wachstum.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ==================== AUF AUGENHOEHE MIT KI ==================== -->
-  <section class="augenhoehe" aria-labelledby="augenhoehe-title">
-    <div class="container">
-      <div class="augenhoehe-head">
-        <span class="kicker">Mensch und Maschine</span>
-        <h2 id="augenhoehe-title">Auf Augenhöhe mit KI – und mit dir</h2>
-        <p>Ich arbeite mit den modernsten Werkzeugen: KI-gestützte Recherche, Automatisierung, Sichtbarkeit in ChatGPT und Google AI Overviews. Die Entscheidungen treffen trotzdem Menschen. Du sprichst mit mir, nicht mit einem Tool – und bekommst eine Strategie, die Technologie nutzt, statt sich von ihr treiben zu lassen.</p>
-      </div>
-      <figure class="augenhoehe-visual">
-        <img src="img/augenhoehe-ki-1800.webp" srcset="img/augenhoehe-ki-900.webp 900w, img/augenhoehe-ki-1800.webp 1800w" sizes="(max-width: 1200px) 100vw, 1140px" width="1800" height="1013" alt="Julian Deutsch im Profil blickt einem leuchtenden KI-Kopf aus blauen Lichtpartikeln in die Augen – Symbol für die Zusammenarbeit von Mensch und KI" loading="lazy" decoding="async">
-        <span class="hero-ai">KI-generierte Illustration</span>
-      </figure>
-      <div class="augenhoehe-cta">
-        <a href="/ki-seo-geo/" class="btn btn-primary btn-arrow">Wie ich KI einsetze</a>
-        <a href="/kontakt/" class="btn btn-secondary btn-light">Erstgespräch vereinbaren</a>
+  <!-- ==================== MENSCH UND KI ==================== -->
+  <section class="h-edit" aria-labelledby="edit-title">
+    <div class="h-edit-pin">
+      <div class="container">
+        <div class="h-edit-head">
+          <h2 id="edit-title">Auf Augenhöhe mit KI – und mit dir</h2>
+          <p>Ich arbeite mit den modernsten Werkzeugen: KI-gestützte Recherche, Automatisierung, Sichtbarkeit in ChatGPT und Google AI Overviews. Die Entscheidungen treffen trotzdem Menschen. Du sprichst mit mir, nicht mit einem Tool – und bekommst eine Strategie, die Technologie nutzt, statt sich von ihr treiben zu lassen.</p>
+          <div class="h-actions"><a href="/ki-seo-geo/" class="btn h-btn-light">Wie ich KI einsetze</a><a href="/kontakt/" class="btn h-btn-ghost">Erstgespräch vereinbaren</a></div>
+        </div>
+        <div class="h-draft-track"><div class="h-draft" role="img" aria-label="Beispiel: Ein umständlicher KI-Entwurf über Heizungswartung wird auf einen kurzen Satz gekürzt: Lass deine Heizung prüfen, bevor es friert.">
+          <div class="h-draft-label" aria-hidden="true"><span>KI-Entwurf</span><span>Nach meiner Redaktion</span></div>
+          <div class="h-draft-text" aria-hidden="true">
+            <p class="raw"><span class="cut">In der heutigen digitalen Welt ist</span> <span class="add">Lass</span> <span class="cut">eine professionelle Heizungswartung</span> <span class="add">deine Heizung prüfen,</span> <span class="cut">von entscheidender Bedeutung, um nachhaltige Effizienz ganzheitlich zu gewährleisten.</span> <span class="add">bevor es friert.</span></p>
+            <p class="final">Lass deine Heizung prüfen, bevor es friert.</p>
+          </div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -681,28 +464,25 @@
   <section class="insights">
     <div class="container">
       <div class="section-header">
-        <span class="kicker">Aktuelle Entwicklung</span>
-        <h2>Warum SEO 2026 wichtiger ist als je zuvor</h2>
+        <h2><span class="sel">Warum SEO 2026 wichtiger ist als je zuvor</span></h2>
         <p>Suchmaschinen verändern sich gerade so schnell wie nie. Wer jetzt versteht, was passiert, gewinnt einen Vorsprung, der schwer aufzuholen ist.</p>
       </div>
 
       <div class="insights-grid">
         <article class="insight-card">
-          <span class="insight-tag">SEO &amp; KI</span>
           <h3>Die Suche wird zur Antwort-Maschine</h3>
           <p>Mit <strong>Google AI Overviews</strong>, <strong>ChatGPT Search</strong> und <strong>Perplexity</strong> haben sich die Spielregeln verschoben. Nutzer bekommen Antworten direkt in der Suchergebnisseite – ohne klicken zu müssen. Studien sprechen mittlerweile von 50 bis 60 Prozent <a href="/glossar/serp/">Zero-Click-Searches</a>: Suchanfragen, bei denen die klassische Website gar nicht mehr erreicht wird.</p>
           <p>Das verändert SEO grundlegend. Wer heute sichtbar bleiben will, braucht zwei Dinge: <strong>klassisches SEO als Fundament</strong> – also <a href="/glossar/title-tag/">Title Tags</a>, <a href="/glossar/core-web-vitals/">Core Web Vitals</a>, <a href="/glossar/topical-authority/">Topical Authority</a> – und parallel dazu <a href="/ki-seo-geo/">Generative Engine Optimization (GEO)</a>: Inhalte so strukturieren, dass KI-Suchsysteme sie als zitierfähige Quellen erkennen.</p>
           <p>Die Unternehmen, die jetzt umbauen, sichern sich die Plätze in den AI-Antworten von morgen. Die anderen verlieren Reichweite, ohne es zunächst zu merken – weil ihre Rankings stabil aussehen, der Klick aber ausbleibt.</p>
-          <a href="/ki-seo-geo/" class="insight-link">KI &amp; GEO im Detail <span aria-hidden="true">→</span></a>
+          <a href="/ki-seo-geo/" class="insight-link">KI &amp; GEO im Detail</a>
         </article>
 
         <article class="insight-card">
-          <span class="insight-tag">Local SEO</span>
           <h3>Lokale Sichtbarkeit entscheidet, wer den Kunden bekommt</h3>
           <p>Fast die <strong>Hälfte aller Google-Suchen</strong> hat einen lokalen Bezug – und der Anteil wächst weiter. „SEO Freelancer Essen", „Steuerberater in der Nähe", „Friseur Rüttenscheid" – wer in solchen Suchanfragen nicht in der oberen Sichtbarkeitszone auftaucht, verliert qualifizierte Anfragen direkt an die Konkurrenz vor Ort.</p>
           <p>Besonders kritisch ist das <strong>Local Pack</strong>: die Box mit drei Unternehmen samt Karte, die Google bei lokalen Suchanfragen oben einblendet. Wer dort nicht steht, ist faktisch unsichtbar – egal wie gut die eigene Website ist. Entscheidende Hebel sind ein vollständiges <strong>Google Business Profile</strong>, konsistente <a href="/glossar/local-seo/">NAP-Daten</a> in allen Verzeichnissen, kontinuierliche Bewertungen und lokal verankerte Inhalte auf der Website.</p>
           <p>Für Unternehmen in <a href="/seo-freelancer-essen/">Essen, NRW und dem Ruhrgebiet</a> bedeutet das: Local SEO ist kein Nice-to-have, sondern direkter Vertriebskanal. Jeder Tag, an dem ein Wettbewerber lokal sichtbarer ist, kostet bare Aufträge.</p>
-          <a href="/seo-freelancer-essen/" class="insight-link">SEO Freelancer Essen <span aria-hidden="true">→</span></a>
+          <a href="/seo-freelancer-essen/" class="insight-link">SEO Freelancer Essen</a>
         </article>
       </div>
 
@@ -710,7 +490,7 @@
         <h3>Was das für dich bedeutet</h3>
         <p>Suchmaschinenoptimierung ist 2026 zweidimensional: Du brauchst <strong>klassisches SEO</strong> für Google und gleichzeitig <strong>GEO</strong> für KI-Suchsysteme. Wenn dein Geschäft regional arbeitet, kommt <strong>Local SEO</strong> als dritte Dimension dazu. Diese drei Felder müssen ineinandergreifen – sonst verschenkst du Reichweite an die Konkurrenz, die schon umbaut.</p>
         <p>Genau dort setze ich als <a href="/seo-freelancer/">SEO Freelancer</a> an: Ich bringe diese Felder zusammen, mit redaktionell starkem Content, klarer Strategie und KI-gestützten Prozessen, die Skalierung erlauben, ohne Qualität zu verlieren.</p>
-        <a href="/glossar/" class="insight-link">Mehr Begriffe im SEO Glossar <span aria-hidden="true">→</span></a>
+        <a href="/glossar/" class="insight-link">Mehr Begriffe im SEO Glossar</a>
       </div>
     </div>
   </section>
@@ -720,10 +500,9 @@
     <div class="container">
       <div class="automation-preview-grid">
         <div class="automation-preview-content">
-          <span class="kicker">Neu · Prozessautomatisierung</span>
-          <h2>Weniger Handarbeit, mehr Fokus – mit KI-Automatisierung</h2>
+          <h2><span class="sel">Weniger Handarbeit, mehr Fokus – mit KI-Automatisierung</span></h2>
           <p>Ich helfe Unternehmen, wiederkehrende Abläufe zu screenen und durch fortlaufende Automatisierung zu optimieren. Ein klarer Workflow: erfassen, analysieren, automatisieren, skalieren – und danach kontinuierlich nachschärfen.</p>
-          <a href="/prozessautomatisierung/" class="btn btn-primary btn-arrow">Mehr zur Prozessautomatisierung</a>
+          <a href="/prozessautomatisierung/" class="btn btn-primary">Mehr zur Prozessautomatisierung</a>
         </div>
 
         <div class="automation-flow" role="img" aria-label="Workflow der Prozessautomatisierung: Ein Vorgang durchläuft die vier Stationen Erfassen, Analysieren, Automatisieren und Skalieren – als kontinuierlicher Kreislauf.">
@@ -783,41 +562,31 @@
   <section class="testimonials">
     <div class="container">
       <div class="section-header">
-        <span class="kicker">Kundenstimmen</span>
-        <h2>Was meine Kunden über die Zusammenarbeit sagen</h2>
+        <h2><span class="sel">Was meine Kunden über die Zusammenarbeit sagen</span></h2>
         <p>Stimmen aus unterschiedlichen Branchen – und was Kunden öffentlich auf Google schreiben.</p>
       </div>
 
-      <div class="testimonials-grid">
-        <figure class="testimonial-card">
-          <img src="testimonials/testimonial-mueller.webp" alt="Testimonial von Artur Müller, amr security solutions GmbH: Die Zusammenarbeit ist sehr vertrauenswürdig und durchweg professionell. Absprachen sind klar, Umsetzungen zuverlässig und sensibel für unsere Branche." loading="lazy" width="400" height="500">
-          <figcaption class="sr-only">
-            <blockquote>„Die Zusammenarbeit ist sehr vertrauenswürdig und durchweg professionell. Absprachen sind klar, Umsetzungen zuverlässig und sensibel für unsere Branche."</blockquote>
-            <cite>Artur Müller, amr security solutions GmbH</cite>
-          </figcaption>
+      <div class="h-voices">
+        <figure class="h-voice">
+          <blockquote>„Die Zusammenarbeit ist sehr vertrauenswürdig und durchweg professionell. Absprachen sind klar, Umsetzungen zuverlässig und sensibel für unsere Branche.“</blockquote>
+          <figcaption><img src="testimonials/portrait-mueller.webp" alt="Artur Müller" loading="lazy" width="64" height="64"><span><cite>Artur Müller</cite>amr security solutions GmbH</span></figcaption>
         </figure>
 
-        <figure class="testimonial-card">
-          <img src="testimonials/testimonial-erdinc.webp" alt="Testimonial von Christian Erdinc, Erb- und Nachlassabwicklung: Meine Anforderungen werden zu 100 Prozent verstanden und pragmatisch umgesetzt. Genau das macht die Zusammenarbeit für mich wertvoll." loading="lazy" width="400" height="500">
-          <figcaption class="sr-only">
-            <blockquote>„Meine Anforderungen werden zu 100 % verstanden und pragmatisch umgesetzt. Genau das macht die Zusammenarbeit für mich wertvoll."</blockquote>
-            <cite>Christian Erdinc, Erb- und Nachlassabwicklung</cite>
-          </figcaption>
+        <figure class="h-voice">
+          <blockquote>„Meine Anforderungen werden zu 100 % verstanden und pragmatisch umgesetzt. Genau das macht die Zusammenarbeit für mich wertvoll.“</blockquote>
+          <figcaption><img src="testimonials/portrait-erdinc.webp" alt="Christian Erdinc" loading="lazy" width="64" height="64"><span><cite>Christian Erdinc</cite>Erb- und Nachlassabwicklung</span></figcaption>
         </figure>
 
-        <figure class="testimonial-card">
-          <img src="testimonials/testimonial-heiter.webp" alt="Testimonial von Kevin Heiter, Allianz Heiter Generalvertretung: Julian Deutsch ist im Digitalmarketing zuhause und immer up to date! Klare Weiterempfehlung!" loading="lazy" width="400" height="500">
-          <figcaption class="sr-only">
-            <blockquote>„Julian Deutsch ist im Digitalmarketing zuhause und immer up to date! Klare Weiterempfehlung!"</blockquote>
-            <cite>Kevin Heiter, Allianz Heiter Generalvertretung</cite>
-          </figcaption>
+        <figure class="h-voice">
+          <blockquote>„Julian Deutsch ist im Digitalmarketing zuhause und immer up to date! Klare Weiterempfehlung!“</blockquote>
+          <figcaption><img src="testimonials/portrait-heiter.webp" alt="Kevin Heiter" loading="lazy" width="64" height="64"><span><cite>Kevin Heiter</cite>Allianz Heiter Generalvertretung</span></figcaption>
         </figure>
       </div>
       <div class="google-reviews">
         <div class="gr-summary">
           <span class="gr-score">5,0</span>
           <div><span class="gr-stars gr-stars-lg" aria-hidden="true">★★★★★</span><span class="gr-count">Bewertung bei Google</span></div>
-          <a class="service-link" href="https://www.google.com/maps/search/?api=1&amp;query=Julian%20Deutsch%20I%20SEO%20%26%20Copywriting" target="_blank" rel="noopener">Alle Bewertungen auf Google ansehen <span>&rarr;</span></a>
+          <a class="service-link" href="https://www.google.com/maps/search/?api=1&amp;query=Julian%20Deutsch%20I%20SEO%20%26%20Copywriting" target="_blank" rel="noopener">Alle Bewertungen auf Google ansehen</a>
         </div>
         <div class="gr-grid">
           <figure class="gr-card">
@@ -872,12 +641,34 @@
     </div>
   </section>
 
+  <!-- ==================== REGIONEN ==================== -->
+  <section class="h-regions" id="regionen">
+    <div class="container">
+      <div>
+        <h2><span class="sel">SEO vor Ort, zwischen Rhein und&nbsp;Ruhr</span></h2>
+        <p>Mein Sitz ist in Essen. Für Workshops und Kickoffs komme ich in NRW persönlich vorbei, der Rest läuft remote und deutschlandweit.</p>
+        <ul class="h-places">
+          <li><a href="/seo-freelancer-essen/" data-c="essen">SEO Essen</a></li>
+          <li><a href="/seo-freelancer-dortmund/" data-c="dortmund">SEO Freelancer Dortmund</a></li>
+          <li><a href="/seo-freelancer-duesseldorf/" data-c="duesseldorf">SEO Freelancer Düsseldorf</a></li>
+          <li><a href="/seo-freelancer-koeln/" data-c="koeln">SEO Freelancer Köln</a></li>
+          <li><a href="/seo-freelancer-nrw/" data-c="all">SEO Freelancer NRW</a></li>
+          <li><a href="/local-seo-essen/" data-c="essen">Local SEO Essen</a></li>
+        </ul>
+      </div>
+      <svg class="h-map" viewBox="30 30 540 575" role="img" aria-label="Karte: Essen, Dortmund, Düsseldorf und Köln an Rhein und Ruhr">
+        <path class="river rhein" id="p-rhein" pathLength="1" d="M362 593C357 587 343 571 334 559C325 547 314 531 310 520C306 509 313 501 310 492C307 483 295 475 292 466C289 457 295 445 293 437C291 429 287 426 282 419C277 412 266 403 264 396C262 389 270 383 267 377C264 371 250 364 244 359C238 354 231 350 230 345C229 340 237 334 236 330C235 326 226 327 224 322C222 317 226 307 224 299C222 291 210 284 210 276C210 268 223 261 224 253C225 245 219 240 218 230C217 220 218 203 216 193C214 183 209 180 204 170C199 160 196 145 187 136C178 127 159 124 149 115C139 106 136 95 126 85C116 75 99 62 86 55C73 48 55 43 49 41"/><path class="river ruhr" pathLength="1" d="M218 230C222 231 236 233 244 235C252 237 261 239 267 244C273 249 276 262 279 267C282 272 284 276 288 274C292 272 296 262 302 258C308 254 318 257 322 253C326 249 323 236 328 235C333 234 345 245 351 248C357 251 359 254 365 253C371 252 382 240 388 239C394 238 398 240 402 244C406 248 408 261 414 262C420 263 428 252 437 248C446 244 454 241 466 237C478 233 495 226 509 225C523 224 542 229 549 230"/>
+        <text class="rl" x="118" y="140">Rhein</text><text class="rl" x="500" y="258">Ruhr</text>
+        <path class="to" data-c="dortmund" pathLength="1" d="M305 228Q370 180 436 201"/><path class="to" data-c="duesseldorf" pathLength="1" d="M305 228Q299 280 237 333"/><path class="to" data-c="koeln" pathLength="1" d="M305 228Q326 347 290 466"/><g class="c" data-c="essen"><circle cx="305" cy="228" r="9"/><text x="317" y="212">Essen</text></g><g class="c" data-c="dortmund"><circle cx="436" cy="201" r="6"/><text x="450" y="189">Dortmund</text></g><g class="c" data-c="duesseldorf"><circle cx="237" cy="333" r="6"/><text x="253" y="339">Düsseldorf</text></g><g class="c" data-c="koeln"><circle cx="290" cy="466" r="6"/><text x="306" y="472">Köln</text></g>
+      </svg>
+    </div>
+  </section>
+
   <!-- ==================== FAQ ==================== -->
   <section class="faq">
     <div class="container">
       <div class="section-header">
-        <span class="kicker">FAQ</span>
-        <h2>Häufige Fragen an einen SEO Freelancer</h2>
+        <h2><span class="sel">Häufige Fragen an einen SEO Freelancer</span></h2>
       </div>
       <div class="faq-list">
         <details class="faq-item">
@@ -914,8 +705,8 @@
       <h2>Bereit für mehr Sichtbarkeit?</h2>
       <p>Du willst mit SEO, Content oder KI sichtbarer werden? Lass uns sprechen – unverbindlich und direkt.</p>
       <div class="cta-banner-buttons">
-        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
-        <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
+        <a href="tel:+491736133430" class="btn h-btn-light">Jetzt anrufen</a>
+        <a href="/kontakt/" class="btn h-btn-ghost">Kontaktformular</a>
       </div>
     </div>
   </section>
@@ -937,7 +728,7 @@
           <a href="/ki-seo-geo/">KI &amp; GEO</a>
           <a href="/chatgpt-ads/">ChatGPT Ads</a>
           <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
-        </div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div><div class="footer-col">
+        </div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/local-seo-essen/">Local SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div><div class="footer-col">
           <h4>Mehr</h4>
           <a href="/ueber-mich/">Über mich</a>
           
@@ -998,6 +789,7 @@
   </script>
 
   <script src="/consent.js" defer></script>
-  <script src="/motion.js" defer></script>
+  <script src="/home.js?v=20261222" defer></script>
+  <script src="/motion.js?v=20261222" defer></script>
 </body>
 </html>
