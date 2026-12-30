@@ -24,7 +24,7 @@
   <meta property="og:url" content="https://juliandeutsch.de/kontakt/">
   <meta property="og:image" content="https://juliandeutsch.de/img/kontakt-brief-og.jpg">
   <meta property="og:locale" content="de_DE">
-  <link rel="stylesheet" href="../styles.css?v=20261222f">
+  <link rel="stylesheet" href="../styles.css?v=20261230a">
 
   <script type="application/ld+json">
   {
@@ -200,16 +200,18 @@
         </div>
 
         <div class="contact-form-wrapper">
-          <form class="contact-form" id="contactForm" action="https://formspree.io/f/meebzgoz" method="POST" novalidate>
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/meebzgoz" method="POST">
             <!-- Honeypot gegen Spam -->
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
             <div class="form-group">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" required placeholder="Dein Name" autocomplete="name">
+              <input type="text" id="name" name="name" required placeholder="Dein Name" autocomplete="name" aria-describedby="name-error">
+              <p class="field-error" id="name-error" hidden></p>
             </div>
             <div class="form-group">
               <label for="email">E-Mail</label>
-              <input type="email" id="email" name="email" required placeholder="deine@email.de" autocomplete="email">
+              <input type="email" id="email" name="email" required placeholder="deine@email.de" autocomplete="email" aria-describedby="email-error">
+              <p class="field-error" id="email-error" hidden></p>
             </div>
             <div class="form-group">
               <label for="company">Unternehmen <span class="optional">(optional)</span></label>
@@ -217,7 +219,8 @@
             </div>
             <div class="form-group">
               <label for="message">Nachricht</label>
-              <textarea id="message" name="message" rows="5" required placeholder="Erzähl mir von deinem Projekt..."></textarea>
+              <textarea id="message" name="message" rows="5" required placeholder="Erzähl mir von deinem Projekt..." aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error" hidden></p>
             </div>
             <div id="formError" role="alert" aria-live="polite" style="display:none;color:#c0392b;margin-bottom:12px;font-size:.9rem;"></div>
             <button type="submit" class="btn btn-primary btn-arrow" id="submitBtn" style="width:100%;">Nachricht senden</button>
@@ -286,9 +289,34 @@
     const formError = document.getElementById('formError');
 
     if (form) {
+      // Mit JavaScript eigene Meldungen, ohne JavaScript prueft der Browser (required)
+      form.noValidate = true;
+      const checks = {
+        name: el => el.value.trim() ? '' : 'Bitte gib deinen Namen ein.',
+        email: el => !el.value.trim() ? 'Bitte gib deine E-Mail-Adresse ein.' : (el.validity.typeMismatch ? 'Bitte prüfe deine E-Mail-Adresse, zum Beispiel name@firma.de.' : ''),
+        message: el => el.value.trim() ? '' : 'Bitte schreib kurz, worum es geht. Ein Satz reicht.'
+      };
+      const checkField = id => {
+        const el = document.getElementById(id), out = document.getElementById(id + '-error'), msg = checks[id](el);
+        out.textContent = msg;
+        out.hidden = !msg;
+        if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+        return !msg;
+      };
+      Object.keys(checks).forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) checkField(id); });
+      });
+
       form.addEventListener('submit', async function(e) {
         e.preventDefault();
         formError.style.display = 'none';
+        const invalid = Object.keys(checks).filter(id => !checkField(id));
+        if (invalid.length) {
+          e.stopPropagation(); // nicht als Anfrage zaehlen
+          document.getElementById(invalid[0]).focus();
+          return;
+        }
         submitBtn.disabled = true;
         submitBtn.textContent = 'Wird gesendet…';
 

@@ -3106,6 +3106,17 @@ section {
   box-shadow: 0 0 0 3px rgba(11, 29, 58, 0.08);
 }
 
+.form-group [aria-invalid="true"] {
+  border-color: #c0392b;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: #c0392b;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
 .form-group input::placeholder,
 .form-group textarea::placeholder {
   color: var(--color-subtext);
