@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>KI-Texte von der Website entfernen: noindex oder 404?</title>
+  <meta name="description" content="Schwache KI-Texte loswerden, ohne Fehler zu machen: Was John Mueller von Google rät, wann noindex, 404 oder 301 passt und warum robots.txt bremst.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Julian Deutsch">
+  <link rel="canonical" href="https://juliandeutsch.de/blog/ki-texte-entfernen/">
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0B1D3A">
+  <meta property="og:title" content="KI-Texte von der Website entfernen: noindex, 404 oder überarbeiten?">
+  <meta property="og:description" content="Schwache KI-Texte loswerden, ohne Fehler zu machen: Was John Mueller von Google rät, wann noindex, 404 oder 301 passt und warum robots.txt bremst.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://juliandeutsch.de/blog/ki-texte-entfernen/">
+  <meta property="og:image" content="https://juliandeutsch.de/img/ki-texte-entfernen-papier-og.jpg">
+  <meta property="og:locale" content="de_DE">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:author" content="Julian Deutsch">
+  <meta property="article:section" content="SEO-Wissen">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=20261222f">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "KI-Texte von der Website entfernen: noindex, 404 oder überarbeiten?",
+  "description": "Schwache KI-Texte loswerden, ohne Fehler zu machen: Was John Mueller von Google rät, wann noindex, 404 oder 301 passt und warum robots.txt bremst.",
+  "image": "https://juliandeutsch.de/img/ki-texte-entfernen-papier-og.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de/ueber-mich/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Julian Deutsch",
+    "url": "https://juliandeutsch.de"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://juliandeutsch.de/blog/ki-texte-entfernen/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://juliandeutsch.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://juliandeutsch.de/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KI-Texte entfernen",
+      "item": "https://juliandeutsch.de/blog/ki-texte-entfernen/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ist noindex oder 404 besser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für Google führen beide zum selben Ergebnis: Die Seite fällt aus dem Index. Nimm 404 oder 410, wenn niemand die Seite mehr braucht, und noindex, wenn Besucher sie weiter aufrufen sollen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bestraft Google KI-Texte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht, weil sie von einer KI stammen. Gegen die Spamrichtlinien verstößt es, massenhaft Seiten ohne Mehrwert für das Ranking zu erstellen, unabhängig davon, wie sie entstanden sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich KI-Seiten einfach per robots.txt sperren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht als ersten Schritt. Google kann dann ein noindex auf der Seite nicht lesen, und sie kann im Index bleiben. Sperren ist erst sinnvoll, wenn die Seiten schon verschwunden sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie lange dauert es, bis gelöschte Seiten aus Google verschwinden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das hängt davon ab, wann Google die Seite wieder besucht. Laut John Mueller können dazwischen Monate liegen. Für dringende Fälle gibt es das Tool zum Entfernen in der Search Console, das eine Seite rund sechs Monate ausblendet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Steigen meine Rankings, wenn ich schwache Seiten lösche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Darauf gibt es keine Garantie. Löschen entfernt nur das Schwache. Besser werden muss der Rest, und zwar sichtbar."
+      }
+    }
+  ]
+}
+  </script>
+  <script>
+    // GitHub-Pages Path-Rewriter: macht /foo/ zu /julian-deutsch-website/foo/
+    // Aktiviert sich NUR auf judeu102.github.io – bei localhost und custom domain passiert nichts
+    (function(){
+      if (location.hostname !== 'judeu102.github.io') return;
+      var base = '/julian-deutsch-website';
+      function fix(){
+        document.querySelectorAll('a[href^="/"]:not([href^="//"])').forEach(function(a){
+          var h = a.getAttribute('href');
+          if (h && !h.startsWith(base + '/') && h !== base) a.setAttribute('href', base + h);
+        });
+        document.querySelectorAll('img[src^="/"]:not([src^="//"]), link[href^="/"]:not([href^="//"])').forEach(function(el){
+          var attr = el.hasAttribute('src') ? 'src' : 'href';
+          var v = el.getAttribute(attr);
+          if (v && !v.startsWith(base + '/') && v !== base) el.setAttribute(attr, base + v);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
+      else fix();
+    })();
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <a href="/" class="logo">Julian Deutsch</a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">Leistungen <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></button>
+            <div class="nav-dropdown-menu nav-mega">
+              <div class="nav-group"><span class="nav-group-title">SEO und Texte</span><a href="/seo-freelancer/">SEO Freelancer</a><a href="/seo-beratung/">Beratung</a><a href="/seo-texte/">Texte</a><a href="/seo-copywriting/">Copywriting</a></div>
+              <div class="nav-group"><span class="nav-group-title">KI und Automatisierung</span><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/geo-freelancer/">GEO Freelancer</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a></div>
+            </div>
+          </li>
+          <li><a href="/referenzen/">Referenzen</a></li>
+          <li><a href="/ueber-mich/">Über mich</a></li>
+          <li><a href="/blog/" class="active">Blog</a></li>
+          <li><a href="/glossar/">Glossar</a></li>
+          <li><a href="/tools/">Tools</a></li>
+        </ul>
+        <a href="/kontakt/" class="btn btn-primary">Projekt besprechen</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+    <div class="nav-mobile" id="navMobile">
+      <details class="nav-mobile-group">
+        <summary>Leistungen</summary>
+        <a href="/seo-freelancer/">SEO Freelancer</a>
+        <a href="/seo-beratung/">Beratung</a>
+        <a href="/seo-texte/">Texte</a>
+        <a href="/seo-copywriting/">Copywriting</a>
+        <a href="/ki-seo-geo/">KI &amp; GEO</a>
+        <a href="/geo-freelancer/">GEO Freelancer</a>
+        <a href="/chatgpt-ads/">ChatGPT Ads</a>
+        <a href="/prozessautomatisierung/">Prozessautomatisierung</a>
+      </details>
+      <a href="/ueber-mich/">Über mich</a>
+      <a href="/referenzen/">Referenzen</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossar/">Glossar</a>
+      <a href="/tools/">Tools</a>
+      <a href="/kontakt/">Kontakt</a>
+      <a href="/kontakt/" class="btn btn-primary" style="margin-top:16px;text-align:center;">Projekt besprechen</a>
+    </div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="/">Start</a><span class="breadcrumb-sep">/</span><a href="/blog/">Blog</a><span class="breadcrumb-sep">/</span><span>KI-Texte entfernen</span>
+    </div>
+  </div>
+
+  <section class="article-hero hero-visual">
+    <div class="hero-media">
+      <img class="hero-media-img" src="../../img/ki-texte-entfernen-papier-1600.webp" srcset="../../img/ki-texte-entfernen-papier-800.webp 800w, ../../img/ki-texte-entfernen-papier-1600.webp 1600w" sizes="100vw" width="1600" height="914" alt="Hoher Stapel gleicher cremefarbener Blätter, von dem Seiten in einen Messing-Papierkorb gleiten, obenauf liegt ein einzelnes blaues Blatt" loading="eager" fetchpriority="high" decoding="async">
+      <span class="hero-ai">KI-generierte Illustration</span>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="kicker">Blog · SEO-Wissen</span>
+        <h1>KI-Texte von der Website entfernen: noindex, 404 oder überarbeiten?</h1>
+        <div class="article-meta">
+          <span class="article-category">SEO-Wissen</span>
+          <span>Veröffentlicht: 1. Januar 2027</span>
+          <span class="article-meta-sep">·</span>
+          <span>7 min Lesezeit</span>
+          <span class="article-meta-sep">·</span>
+          <span>von Julian Deutsch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-detail">
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-content">
+          <p>Über 100.000 Seiten mit fast gleichem KI-Text hat ein Websitebetreiber im Frühjahr 2026 online gestellt. Im Herbst wollte er sie wieder loswerden und fragte Ende Dezember bei Google nach, ob sie seiner Website noch schaden. John Mueller aus dem Search-Team <a href="https://bsky.app/profile/johnmu.com/post/3n5ur7qwbat2l" target="_blank" rel="noopener">antwortete öffentlich auf Bluesky</a>. Seine Antwort hilft auch, wenn es bei dir nicht um 100.000 Seiten geht, sondern um 40 Blogartikel aus dem letzten Jahr.</p>
+          <div class="article-keyfacts">
+            <h4>Das Wichtigste in 30 Sekunden</h4>
+            <ul>
+              <li><strong>noindex und 404 funktionieren beide.</strong> In beiden Fällen nimmt Google die Seite aus dem Index.</li>
+              <li><strong>robots.txt nicht zuerst.</strong> Wer das Crawling sperrt, verhindert, dass Google das noindex überhaupt liest.</li>
+              <li><strong>Es dauert.</strong> Manche Seiten besucht Google laut Mueller erst nach Monaten wieder.</li>
+              <li><strong>Löschen allein reicht nicht.</strong> Was übrig bleibt, muss deutlich besser werden.</li>
+              <li><strong>Nicht jeder KI-Text muss weg.</strong> Entscheidend ist, ob er jemandem hilft.</li>
+            </ul>
+          </div>
+
+          <div class="article-toc">
+            <h4>Inhalt</h4>
+            <ol>
+              <li><a href="#fall">Der Fall: 100.000 KI-Seiten</a></li>
+              <li><a href="#muss-weg">Müssen KI-Texte weg?</a></li>
+              <li><a href="#entscheiden">Überarbeiten oder löschen?</a></li>
+              <li><a href="#robots">Der Fehler mit robots.txt</a></li>
+              <li><a href="#anleitung">Anleitung in fünf Schritten</a></li>
+              <li><a href="#dauer">Wie lange es dauert</a></li>
+              <li><a href="#fazit">Fazit</a></li>
+            </ol>
+          </div>
+          <h2 id="fall">Der Fall: 100.000 KI-Seiten, und Google indexiert nur noch die Startseite</h2>
+          <p>Der Betreiber hatte am 27. Oktober fast alle Seiten auf noindex gesetzt. Einen guten Monat später sperrte er den Googlebot zusätzlich per robots.txt aus. Die Folge: Google konnte das noindex nicht mehr sehen. Diese Sperre hat er inzwischen aufgehoben. In der Search Console standen trotzdem noch rund 18.000 Seiten als „gecrawlt, zurzeit nicht indexiert“, und von den offenen Seiten war nur die Startseite im Index. Eine manuelle Maßnahme gab es nicht.</p>
+          <p>Mueller nahm es erst mit Humor: Andere kämpften darum, 1.000 Seiten in den Index zu bekommen, und hier wolle Google 100.000 holen und bekomme „AI fluff“. Dann wurde er konkret. Zusammengefasst sagt er:</p>
+          <ul>
+            <li>noindex ist gut, 404 ist genauso gut. Beides führt dazu, dass der Inhalt aus dem Index fällt.</li>
+            <li>Die Behauptung, noindex entferne nichts aus dem Index, ist falsch.</li>
+            <li>Eine Sperre per robots.txt ist in Ordnung, wenn die meisten Seiten schon verschwunden sind.</li>
+            <li>Wer die Qualität der Website verbessern will, sollte nicht das Minimum tun, sondern große, sichtbare Verbesserungen machen.</li>
+          </ul>
+          <p>Gefunden habe ich den Fall bei Barry Schwartz, der ihn im <a href="https://www.seroundtable.com/google-ai-content-removal-42875.html" target="_blank" rel="noopener">Search Engine Roundtable</a> aufgegriffen hat.</p>
+
+          <h2 id="muss-weg">Müssen KI-Texte überhaupt weg?</h2>
+          <p>Nein, nicht weil sie von einer KI stammen. Googles <a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=de" target="_blank" rel="noopener">Spamrichtlinien</a> verbieten etwas anderes: viele Seiten, die vor allem für das Ranking entstehen und Lesern wenig oder nichts bringen. Dabei ist es ausdrücklich egal, wie sie erstellt wurden. Generative KI steht dort als ein Beispiel von mehreren.</p>
+          <p>Drei Fragen trennen brauchbare von schwachen Texten:</p>
+          <ol>
+            <li>Steht etwas drin, das nicht auch in den ersten drei Suchergebnissen steht?</li>
+            <li>Würdest du den Text einer Kundin ausdrucken und mitgeben?</li>
+            <li>Kam in den letzten zwölf Monaten jemand über Google auf die Seite?</li>
+          </ol>
+          <p>Dreimal Nein heißt: handeln. Was bei Google mit KI-Texten funktioniert, habe ich in <a href="/blog/ai-content-google-ranking/">AI-generierter Content: Rankt das noch bei Google?</a> beschrieben.</p>
+
+          <h2 id="entscheiden">Überarbeiten, zusammenlegen, noindex oder löschen?</h2>
+          <p>Löschen ist der letzte Schritt, nicht der erste. Auch Google rät in seinen <a href="https://developers.google.com/search/docs/appearance/core-updates?hl=de" target="_blank" rel="noopener">Hinweisen zu Core Updates</a>, Inhalte nur zu entfernen, wenn sie sich nicht verbessern lassen.</p>
+<figure class="article-figure">
+  <div class="figure-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="kwt" font-family="Inter, Arial, sans-serif">
+  <title id="kwt">Entscheidungshilfe für schwache KI-Seiten: überarbeiten, zusammenlegen mit 301, auf noindex setzen oder löschen mit 404 oder 410</title>
+  <rect width="960" height="430" rx="18" fill="#F1F6FD"/>
+  <text x="32" y="44" font-size="18" font-weight="700" fill="#0B1D3A">Vier Fragen für jede schwache Seite, von oben nach unten</text>
+  <rect x="32" y="72" width="470" height="64" rx="12" fill="#FFFFFF" stroke="#C9D6EA"/><text x="267.0" y="100" font-size="15" font-weight="700" text-anchor="middle" fill="#0B1D3A">Kannst du sie wirklich gut machen?</text><text x="267.0" y="120" font-size="12.5" text-anchor="middle" fill="#0B1D3A">mit eigener Erfahrung, Zahlen, Beispielen</text><path d="M502 104 H612" stroke="#2563EB" stroke-width="2"/><path d="M606 98 L614 104 L606 110" fill="none" stroke="#2563EB" stroke-width="2"/><text x="556" y="96" font-size="13" font-weight="700" text-anchor="middle" fill="#2563EB">ja</text><rect x="618" y="72" width="310" height="64" rx="12" fill="#1E40AF" stroke="#1E40AF"/><text x="773.0" y="100" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Überarbeiten</text><text x="773.0" y="120" font-size="12.5" text-anchor="middle" fill="#FFFFFF">Adresse behalten</text><path d="M267 136 V160" stroke="#8A99B5" stroke-width="2"/><text x="280" y="153" font-size="12" fill="#42506A">nein</text><rect x="32" y="160" width="470" height="64" rx="12" fill="#FFFFFF" stroke="#C9D6EA"/><text x="267.0" y="188" font-size="15" font-weight="700" text-anchor="middle" fill="#0B1D3A">Gibt es eine bessere Seite zum Thema?</text><text x="267.0" y="208" font-size="12.5" text-anchor="middle" fill="#0B1D3A">auf deiner eigenen Website</text><path d="M502 192 H612" stroke="#2563EB" stroke-width="2"/><path d="M606 186 L614 192 L606 198" fill="none" stroke="#2563EB" stroke-width="2"/><text x="556" y="184" font-size="13" font-weight="700" text-anchor="middle" fill="#2563EB">ja</text><rect x="618" y="160" width="310" height="64" rx="12" fill="#1E40AF" stroke="#1E40AF"/><text x="773.0" y="188" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Zusammenlegen</text><text x="773.0" y="208" font-size="12.5" text-anchor="middle" fill="#FFFFFF">301 auf die bessere Seite</text><path d="M267 224 V248" stroke="#8A99B5" stroke-width="2"/><text x="280" y="241" font-size="12" fill="#42506A">nein</text><rect x="32" y="248" width="470" height="64" rx="12" fill="#FFFFFF" stroke="#C9D6EA"/><text x="267.0" y="276" font-size="15" font-weight="700" text-anchor="middle" fill="#0B1D3A">Brauchen Besucher die Seite trotzdem?</text><text x="267.0" y="296" font-size="12.5" text-anchor="middle" fill="#0B1D3A">zum Beispiel aus Newsletter oder Menü</text><path d="M502 280 H612" stroke="#2563EB" stroke-width="2"/><path d="M606 274 L614 280 L606 286" fill="none" stroke="#2563EB" stroke-width="2"/><text x="556" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="#2563EB">ja</text><rect x="618" y="248" width="310" height="64" rx="12" fill="#1E40AF" stroke="#1E40AF"/><text x="773.0" y="276" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">noindex</text><text x="773.0" y="296" font-size="12.5" text-anchor="middle" fill="#FFFFFF">online, aber nicht bei Google</text><path d="M267 312 V336" stroke="#8A99B5" stroke-width="2"/><text x="280" y="329" font-size="12" fill="#42506A">nein</text><rect x="32" y="336" width="470" height="64" rx="12" fill="#FFFFFF" stroke="#C9D6EA"/><text x="267.0" y="364" font-size="15" font-weight="700" text-anchor="middle" fill="#0B1D3A">Nichts davon trifft zu?</text><text x="267.0" y="384" font-size="12.5" text-anchor="middle" fill="#0B1D3A">dann fehlt sie niemandem</text><path d="M502 368 H612" stroke="#2563EB" stroke-width="2"/><path d="M606 362 L614 368 L606 374" fill="none" stroke="#2563EB" stroke-width="2"/><text x="556" y="360" font-size="13" font-weight="700" text-anchor="middle" fill="#2563EB">ja</text><rect x="618" y="336" width="310" height="64" rx="12" fill="#1E40AF" stroke="#1E40AF"/><text x="773.0" y="364" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Löschen</text><text x="773.0" y="384" font-size="12.5" text-anchor="middle" fill="#FFFFFF">404 oder 410</text>
+</svg>
+  </div>
+  <figcaption>Die erste Frage, die du mit Ja beantwortest, entscheidet. Eigene Darstellung.</figcaption>
+</figure>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Methode</th><th>Was passiert</th><th>Wann sie passt</th></tr></thead>
+            <tbody>
+              <tr><td>404 oder 410</td><td>Seite ist weg, für Besucher und für Google</td><td>Niemand braucht sie mehr</td></tr>
+              <tr><td>noindex</td><td>Seite bleibt erreichbar, verschwindet aber aus der Suche</td><td>Besucher brauchen sie, Google nicht</td></tr>
+              <tr><td>301-Weiterleitung</td><td>Besucher und Signale gehen zur neuen Adresse</td><td>Es gibt eine wirklich passende Nachfolgeseite</td></tr>
+              <tr><td>robots.txt</td><td>Google besucht die Seite nicht mehr, sie kann aber im Index bleiben</td><td>Erst, wenn die Seiten schon draußen sind</td></tr>
+              <tr><td>Tool zum Entfernen</td><td>Blendet die Seite rund sechs Monate aus</td><td>Nur im Notfall, immer zusammen mit noindex oder Löschen</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Leite gelöschte Seiten nicht pauschal auf die Startseite um. Wer einen Artikel über Dachrinnen sucht und auf deiner Startseite landet, ist genauso verloren wie auf einer Fehlerseite, nur ohne Erklärung.</p>
+
+          <h2 id="robots">Der häufigste Fehler: noindex und robots.txt gleichzeitig</h2>
+          <p>noindex steht im Code der Seite. Um es zu lesen, muss Google die Seite aufrufen. Sperrst du sie in der <a href="/glossar/robots-txt/">robots.txt</a>, bleibt Google draußen und erfährt nie, dass die Seite aus dem Index soll. <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=de" target="_blank" rel="noopener">Googles Dokumentation</a> sagt das deutlich: Damit noindex wirkt, darf die Seite nicht per robots.txt blockiert sein.</p>
+          <p>Die richtige Reihenfolge:</p>
+          <ol>
+            <li>noindex setzen oder die Seiten löschen.</li>
+            <li>Crawling offen lassen und warten, bis die Seiten aus dem Index sind.</li>
+            <li>Erst danach sperren, und nur, wenn das Crawling deinen Server wirklich belastet. Bei den meisten Websites ist das unnötig.</li>
+          </ol>
+
+          <h2 id="anleitung">So räumst du auf: fünf Schritte</h2>
+          <ol>
+            <li><strong>Liste ziehen.</strong> Exportiere in der <a href="/glossar/google-search-console/">Search Console</a> unter „Leistung“ alle Seiten mit Klicks und Impressionen der letzten zwölf Monate. Vergleiche sie mit deiner Sitemap. Seiten, die nur in der Sitemap stehen, sind deine Kandidaten.</li>
+            <li><strong>Backlinks prüfen.</strong> Verlinkt eine andere Website auf die Seite, lösche sie nicht einfach. Überarbeite sie oder leite sie auf eine passende Seite weiter.</li>
+            <li><strong>Entscheiden.</strong> Geh jede Seite mit den vier Fragen oben durch und schreib das Ergebnis in die Liste.</li>
+            <li><strong>Umsetzen und aufräumen.</strong> Entfernte Seiten auch aus Sitemap, Menü und internen Links nehmen. Sonst schickst du Besucher und Google weiter dorthin.</li>
+            <li><strong>Datum notieren.</strong> Ohne Datum weißt du in drei Monaten nicht, ob eine Bewegung von dir kommt oder von einem der <a href="/blog/google-updates-2026/">Google-Updates</a>.</li>
+          </ol>
+
+          <h2 id="dauer">Wie lange dauert es, bis Google reagiert?</h2>
+          <p>Einen festen Zeitraum nennt Google nicht. Laut Mueller vergehen bei manchen Seiten Monate zwischen zwei Besuchen. Die Search Console hinkt also hinterher, und „gecrawlt, zurzeit nicht indexiert“ ist bei entfernten Seiten kein Alarmzeichen: Nicht indexiert ist ja genau das, was du wolltest.</p>
+          <p>Eine Erholung der übrigen Seiten ist damit nicht versprochen. Aus dem Index zu nehmen, was schwach ist, macht den Rest nicht automatisch stark.</p>
+
+          <h2 id="fazit">Fazit</h2>
+          <p>Ob du noindex oder 404 nimmst, ist fast egal. Wichtig ist, dass Google die Anweisung lesen kann und dass du die gewonnene Zeit in die Seiten steckst, die bleiben. Zehn Texte mit deiner Erfahrung sind mehr wert als hundert, die jede KI genauso schreiben würde. Wenn du nicht sicher bist, welche Seiten bleiben sollten, gehen wir die Liste in einer <a href="/seo-beratung/">SEO Beratung</a> gemeinsam durch.</p>
+
+          <div class="author-box">
+            <img src="../../julian-deutsch-portrait-2.webp" alt="Julian Deutsch">
+            <div class="author-box-content">
+              <h4>Über den Autor</h4>
+              <h5>Julian Deutsch</h5>
+              <p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background. 10 Jahre Digital-Marketing, 1.500+ publizierte Artikel quer durch alle Branchen. <a href="/ueber-mich/">Mehr über mich →</a></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="article-aside">
+          <div class="article-aside-card">
+            <h4>Verwandte Begriffe</h4>
+            <ul>
+              <li><a href="/glossar/indexierung/">Indexierung</a></li>
+              <li><a href="/glossar/crawling/">Crawling</a></li>
+              <li><a href="/glossar/robots-txt/">robots.txt</a></li>
+              <li><a href="/glossar/duplicate-content/">Duplicate Content</a></li>
+            </ul>
+          </div>
+          <div class="article-aside-card">
+            <h4>Service</h4>
+            <ul>
+              <li><a href="/geo-freelancer/">GEO Freelancer</a></li>
+              <li><a href="/seo-freelancer/">SEO Freelancer buchen</a></li>
+              <li><a href="/seo-beratung/">SEO Beratung</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">FAQ</span>
+        <h2>Häufige Fragen zum Entfernen von KI-Texten</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary class="faq-question">Ist noindex oder 404 besser?</summary><div class="faq-answer"><p>Für Google führen beide zum selben Ergebnis: Die Seite fällt aus dem Index. Nimm 404 oder 410, wenn niemand die Seite mehr braucht, und noindex, wenn Besucher sie weiter aufrufen sollen.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Bestraft Google KI-Texte?</summary><div class="faq-answer"><p>Nicht, weil sie von einer KI stammen. Gegen die Spamrichtlinien verstößt es, massenhaft Seiten ohne Mehrwert für das Ranking zu erstellen, unabhängig davon, wie sie entstanden sind.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Kann ich KI-Seiten einfach per robots.txt sperren?</summary><div class="faq-answer"><p>Nicht als ersten Schritt. Google kann dann ein noindex auf der Seite nicht lesen, und sie kann im Index bleiben. Sperren ist erst sinnvoll, wenn die Seiten schon verschwunden sind.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Wie lange dauert es, bis gelöschte Seiten aus Google verschwinden?</summary><div class="faq-answer"><p>Das hängt davon ab, wann Google die Seite wieder besucht. Laut John Mueller können dazwischen Monate liegen. Für dringende Fälle gibt es das Tool zum Entfernen in der Search Console, das eine Seite rund sechs Monate ausblendet.</p></div></details>
+        <details class="faq-item"><summary class="faq-question">Steigen meine Rankings, wenn ich schwache Seiten lösche?</summary><div class="faq-answer"><p>Darauf gibt es keine Garantie. Löschen entfernt nur das Schwache. Besser werden muss der Rest, und zwar sichtbar.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-articles">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Weiterlesen</span>
+        <h2>Mehr zu Inhalten und Google</h2>
+      </div>
+      <div class="related-articles-grid">
+        <a href="/blog/ai-content-google-ranking/" class="related-article-card"><span class="insight-tag">KI &amp; GEO</span><h3>AI-generierter Content</h3><p>Was mit KI-Texten bei Google funktioniert und was nicht.</p></a>
+        <a href="/blog/google-updates-2026/" class="related-article-card"><span class="insight-tag">Google-Updates</span><h3>Alle Google-Updates 2026</h3><p>Zehn Updates mit Datum und Dauer im Überblick.</p></a>
+        <a href="/blog/seo-texte-schreiben/" class="related-article-card"><span class="insight-tag">SEO-Texte</span><h3>SEO-Texte schreiben</h3><p>Anleitung in neun Schritten für Texte, die bleiben dürfen.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Welche deiner Seiten sollten bleiben?</h2>
+      <p>Im kostenlosen Erstgespräch schauen wir auf deine Inhalte und finden heraus, was sich lohnt zu überarbeiten und was weg kann.</p>
+      <div class="cta-banner-buttons">
+        <a href="tel:+491736133430" class="btn btn-primary btn-arrow">📞 Jetzt anrufen</a>
+        <a href="/kontakt/" class="btn btn-secondary btn-light">Kontaktformular</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="/" class="logo" style="color:#fff;">Julian Deutsch</a><p>SEO- &amp; KI-Experte aus Essen mit journalistischem Background – für Unternehmen, die mit starkem Content und modernen Prozessen sichtbarer werden wollen.</p></div>
+        <div class="footer-col"><h4>Leistungen</h4><a href="/seo-freelancer/">SEO Freelancer</a><a href="/freelancer-suchmaschinenoptimierung/">Freelancer Suchmaschinenoptimierung</a><a href="/seo-berater/">SEO-Berater</a><a href="/seo-beratung/">SEO Beratung</a><a href="/seo-experte/">SEO Experte</a><a href="/seo-texte/">SEO Texte</a><a href="/seo-copywriting/">SEO Copywriting</a><a href="/ki-seo-geo/">KI &amp; GEO</a><a href="/chatgpt-ads/">ChatGPT Ads</a><a href="/prozessautomatisierung/">Prozessautomatisierung</a><a href="/local-seo-essen/">Local SEO Essen</a></div><div class="footer-col"><h4>Regionen</h4><a href="/seo-freelancer-nrw/">SEO Freelancer NRW</a><a href="/seo-freelancer-essen/">SEO Essen</a><a href="/seo-freelancer-koeln/">SEO Freelancer Köln</a><a href="/seo-freelancer-duesseldorf/">SEO Freelancer Düsseldorf</a><a href="/seo-freelancer-dortmund/">SEO Freelancer Dortmund</a></div>
+        <div class="footer-col"><h4>Mehr</h4><a href="/ueber-mich/">Über mich</a><a href="/blog/">Blog</a><a href="/glossar/">Glossar</a><a href="/tools/">Tools</a><a href="/kontakt/">Kontakt</a></div>
+        <div class="footer-col"><h4>Kontakt</h4><a href="mailto:kontakt@juliandeutsch.de">kontakt@juliandeutsch.de</a><a href="tel:+491736133430">+49 (0) 173 6133430</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2027 Julian Deutsch. Alle Rechte vorbehalten.</span><div class="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="#" data-consent-open>Cookie-Einstellungen</a></div></div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 10); });
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      document.body.classList.toggle('nav-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+      const spans = navToggle.querySelectorAll('span');
+      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      spans[1].style.opacity = isOpen ? '0' : '';
+      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('.nav-mobile a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        document.body.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        const spans = navToggle.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <script src="/sound.js?v=20261222c" defer></script>
+  <script src="/sky.js?v=20261222b" defer></script>
+  <script src="/motion.js?v=20261222" defer></script>
+</body>
+</html>
